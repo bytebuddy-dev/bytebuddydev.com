@@ -15,6 +15,7 @@ import hlToml from 'highlight.js/lib/languages/ini';
 import hlJs from 'highlight.js/lib/languages/javascript';
 import { SERVERS as MCP_SERVERS, CHECKED as MCP_CHECKED } from './src/tools/mcp-servers.js';
 import { CHECKED as HOOKS_CHECKED } from './src/tools/hooks-recipes.js';
+import { RULES as SECRET_RULES } from './src/tools/secret-rules.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
 const ORIGIN = 'https://bytebuddydev.com';
@@ -215,12 +216,21 @@ const TOOLS = [
     blurb: 'Notifications, auto-format, blocked dangerous commands, tests before Claude finishes: pick them, copy one settings.json. macOS, Linux and Windows.',
     art: ['hooks', 'Generator + checker'],
   },
+  {
+    url: '/tools/secret-leak-checker/',
+    name: 'Secret leak checker',
+    short: 'Secret leak checker',
+    blurb: 'Paste code or a .env, or scan a whole folder: see which API keys and passwords would end up on GitHub, and where to revoke them. Nothing leaves your browser.',
+    art: ['.env', 'Leak checker'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-11-30', 'Secret leak checker', '/tools/secret-leak-checker/', 'Tool'],
+  ['2026-11-30', 'Guide: pushed your .env to GitHub? Do this now', '/blog/pushed-env-to-github/', 'Guide'],
   ['2026-11-27', 'Claude Code hooks generator & checker', '/tools/claude-code-hooks-generator/', 'Tool'],
   ['2026-11-27', 'The blog, with 3 guides and a reading mode', '/blog/', 'Guides'],
   ['2026-11-27', 'Ask Bugsy: the bug in the corner now answers questions', null, 'Feature'],
@@ -281,7 +291,7 @@ pages.push({
     <div class="play-panel" id="pp-keys" role="tabpanel" aria-labelledby="pt-keys" hidden>
       <p class="play-q">Paste a <code>.env</code>, a config or an error log. We point at anything that would leak if you pushed it to GitHub.</p>
       <div class="play-duo"><label><span class="sr">Text to check</span><textarea id="pl-keys" rows="7" spellcheck="false"></textarea></label><div class="verdict" id="pl-keys-v" aria-live="polite"></div></div>
-      <a class="play-go" href="/tools/agents-md-generator/#check">The full secret leak checker is next. Bookmark so you catch it →</a>
+      <a class="play-go" href="/tools/secret-leak-checker/">Scan a whole project folder in the secret leak checker →</a>
     </div>
     <div class="play-panel" id="pp-hooks" role="tabpanel" aria-labelledby="pt-hooks" hidden>
       <p class="play-q">Click what you want Claude Code to do on its own. Your <code>settings.json</code> writes itself.</p>
@@ -296,7 +306,7 @@ pages.push({
   <div class="section-head"><div><span class="kicker">Free tools</span><h2>Set up your AI coding agent in minutes</h2></div><p>Generators and checkers built on the official specs.</p></div>
   <div class="bento">
 ${[TOOLS.at(-1), ...TOOLS.slice(0, -1)].map((t, i) => toolCard(t, i === 0)).join('\n')}
-    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>🔐 Secret leak checker</li><li>🔁 Cursor rules ↔ CLAUDE.md converter</li><li>📄 llms.txt generator</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
+    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>🔁 Cursor rules ↔ CLAUDE.md converter</li><li>📄 llms.txt generator</li><li>💸 AI API cost calculator</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
   </div>
 </div></section>
 
@@ -324,7 +334,7 @@ ${[TOOLS.at(-1), ...TOOLS.slice(0, -1)].map((t, i) => toolCard(t, i === 0)).join
   <div>
     <span class="kicker">Always shipping</span><h2 id="shipped-h">Something new every week</h2>
     <ol class="ship-log">
-      <li class="next"><time>Up next</time><span><strong>Secret leak checker</strong> · paste code or a .env, see what would leak</span></li>
+      <li class="next"><time>Up next</time><span><strong>Cursor rules ↔ CLAUDE.md converter</strong> · move your rules between Cursor, Claude Code and AGENTS.md</span></li>
 ${SHIPPED.map(([d, t, u, k]) => `      <li><time datetime="${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time><span>${u ? `<a href="${u}">${esc(t)}</a>` : u === null ? `<button type="button" class="link-btn" data-open-chat>${esc(t)}</button>` : esc(t)} <em>${k}</em></span></li>`).join('\n')}
     </ol>
   </div>
@@ -505,7 +515,7 @@ pages.push({
 <div class="cards">
 ${TOOLS.map(toolCard).join('\n')}
 </div>
-<p class="meta" style="margin-top:28px">More on the way: a secret leak checker, a Cursor rules ↔ CLAUDE.md converter and an llms.txt generator.</p>
+<p class="meta" style="margin-top:28px">More on the way: a Cursor rules ↔ CLAUDE.md converter, an llms.txt generator and an AI API cost calculator.</p>
 </div>`,
 });
 
@@ -1080,6 +1090,133 @@ ${HOOKS_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </article>`,
 });
 
+const LEAK_KINDS = SECRET_RULES.length + 2; // + hard-coded passwords and secrets by name
+const LEAK_FAQ = [
+  ['Is it safe to paste my real keys here?', 'Yes. The checker is plain JavaScript that runs in this page. Nothing you paste or pick is uploaded, stored or logged. You can turn off your internet after the page loads and it still works. When you scan a folder, your browser may call it an "upload": the files are only read by this page.'],
+  ['What does it find?', `${LEAK_KINDS} kinds of secrets: API keys from OpenAI, Anthropic, Groq, Hugging Face, Stripe, AWS, Google, GitHub, GitLab, Slack, Discord, SendGrid, Twilio, npm and more, private keys, database URLs with passwords, Supabase service_role keys, and any variable named like a password, secret or token that has a real-looking value.`],
+  ['Why does it ignore OPENAI_API_KEY=your_api_key_here?', 'Placeholders such as your_api_key_here, changeme, xxx, <token> or \${SECRET} aren\'t secrets, so they are skipped. So are references like process.env.OPENAI_API_KEY, which is exactly how keys should be read.'],
+  ['I already pushed a key to GitHub. What now?', 'Revoke the key first and make a new one: that is the only step that makes the leaked key useless. Deleting the file or making the repo private doesn\'t remove it from Git history or from forks. Then move the key to an environment variable and add .env to .gitignore. Our guide walks through it step by step.'],
+  ['Does .gitignore remove a file I already committed?', 'No. .gitignore only affects files Git isn\'t tracking yet. Run git rm --cached .env to stop tracking it (your local file stays), commit, and revoke any keys it contained, because they are still in the old commits.'],
+  ['Is a key in a VITE_ or NEXT_PUBLIC_ variable safe?', 'No, not if it\'s a secret. Variables with those prefixes are copied into the JavaScript your visitors download, so anyone can read them in the browser. Publishable keys (Stripe pk_, Supabase anon, Firebase web config) are designed for that. Secret keys must stay on a server.'],
+  ['Does this replace GitHub secret scanning?', 'No, it complements it. GitHub scans public repositories after you push, and push protection blocks many keys at push time. This checker works before you commit, on any file, for any host, and also tells you whether your .gitignore actually covers the file.'],
+];
+pages.push({
+  url: '/tools/secret-leak-checker/',
+  title: 'Secret Leak Checker: Find API Keys in Code & .env (Free)',
+  description: `Paste code or a .env, or scan a whole folder, and see which API keys and passwords would leak to GitHub. ${LEAK_KINDS} key types. Runs in your browser.`,
+  type: 'article',
+  scripts: ['tool-secrets.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/secret-leak-checker/', 'Secret leak checker']]),
+    {
+      '@type': 'WebApplication',
+      name: 'Secret Leak Checker',
+      url: `${ORIGIN}/tools/secret-leak-checker/`,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${ORIGIN}/#org` },
+    },
+    { '@type': 'FAQPage', mainEntity: LEAK_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/secret-leak-checker/', 'Secret leak checker']])}
+<span class="eyebrow">🔐 Free tool</span>
+<h1>Would your <span class="hl">API keys leak?</span></h1>
+<p class="lead">Paste code or a <code>.env</code>, or scan a whole project folder, before you push. See every key and password that would end up on GitHub, and where to revoke it. Nothing leaves your browser.</p>
+</div>
+<div class="wrap tool simple">
+  <div class="tabs" role="tablist" aria-label="What do you want to check?">
+    <button type="button" role="tab" id="t-paste" aria-controls="tab-paste" aria-selected="true">Paste code</button>
+    <button type="button" role="tab" id="t-folder" aria-controls="tab-folder" aria-selected="false" tabindex="-1">Scan a folder</button>
+    <button type="button" role="tab" id="t-gi" aria-controls="tab-gi" aria-selected="false" tabindex="-1">Check .gitignore</button>
+  </div>
+
+  <section id="tab-paste" class="duo" role="tabpanel" aria-labelledby="t-paste">
+    <div class="panel pick-panel">
+      <div class="step-head"><h2>Paste code, a .env or a config</h2><button type="button" id="sc-ex-btn" class="link-btn">Load an example</button></div>
+      <label class="sr" for="sc-in">Code, .env or config to check</label>
+      <textarea id="sc-in" class="leak-in" rows="16" spellcheck="false" autocomplete="off" placeholder="OPENAI_API_KEY=…&#10;const db = 'postgres://…'&#10;&#10;Or drop files here"></textarea>
+      <p class="hint">🔒 Checked as you type, in this page. Nothing is sent anywhere.</p>
+    </div>
+    <div class="panel result" id="sc-result" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-folder" class="duo" role="tabpanel" aria-labelledby="t-folder" hidden>
+    <div class="panel pick-panel">
+      <div class="step-head"><h2>Scan your project before you push</h2></div>
+      <div class="drop" id="fd-drop">
+        <span class="drop-ic" aria-hidden="true">📁</span>
+        <p><strong>Drop your project folder here</strong></p>
+        <button type="button" class="btn btn-primary" id="fd-btn">Choose a folder</button>
+        <input type="file" id="fd-pick" webkitdirectory multiple hidden>
+      </div>
+      <ul class="hint-list">
+        <li>Reads your <code>.gitignore</code> files and shows which secrets <strong>would be committed</strong> and which stay on your machine.</li>
+        <li>Skips <code>node_modules</code>, <code>.git</code>, images and big files.</li>
+        <li>Your browser may say "upload". The files are only read by this page; nothing is sent.</li>
+      </ul>
+    </div>
+    <div class="panel result" id="fd-result" aria-live="polite"><div class="res-empty"><span>📁</span><p>Pick or drop a folder. You'll see every key in it, and whether Git would commit it.</p></div></div>
+  </section>
+
+  <section id="tab-gi" class="duo" role="tabpanel" aria-labelledby="t-gi" hidden>
+    <div class="panel pick-panel">
+      <div class="step-head"><h2>Paste your .gitignore</h2><button type="button" id="gi-ex-btn" class="link-btn">Load a typical one</button></div>
+      <label class="sr" for="gi-in">Your .gitignore</label>
+      <textarea id="gi-in" class="leak-in" rows="14" spellcheck="false" autocomplete="off" placeholder="node_modules/&#10;.env"></textarea>
+    </div>
+    <div class="panel result" id="gi-result" aria-live="polite"></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>Why leaked keys are a big deal</h2>
+<p>Bots read every public commit on GitHub, looking for keys. In a 2023 test by Orca Security, an AWS key planted on GitHub was used <strong>within 2 minutes</strong>. Palo Alto's Unit 42 saw attackers find and use exposed AWS keys within five minutes to start crypto-mining. With an AI key, the bill is for someone else's tokens; with a cloud key, it's for their servers.</p>
+<p>And it's common. GitGuardian counted about 28.6 million new secrets in public GitHub commits in 2025, and AI-service keys were the fastest-growing kind.</p>
+
+<h2>What this checker looks for</h2>
+<ul>
+<li><strong>Known key formats</strong> (${LEAK_KINDS - 2} of them): OpenAI <code>sk-…</code>, Anthropic <code>sk-ant-…</code>, GitHub <code>ghp_…</code>, AWS <code>AKIA…</code>, Stripe <code>sk_live_…</code>, Google <code>AIza…</code>, Slack and Discord webhooks, private keys and more.</li>
+<li><strong>Passwords in URLs</strong>, like <code>postgres://admin:…@host</code>.</li>
+<li><strong>Anything named like a secret</strong> (<code>password</code>, <code>SECRET_KEY</code>, <code>client_secret</code>, <code>token</code>) with a real-looking value. Placeholders like <code>your_api_key_here</code> or <code>\${SECRET}</code> are skipped.</li>
+<li><strong>Secrets your frontend would ship</strong>: a secret in a <code>VITE_</code>, <code>NEXT_PUBLIC_</code> or <code>REACT_APP_</code> variable gets built into the page, where anyone can read it.</li>
+<li><strong>Supabase keys</strong>, told apart: the public anon key is fine, the <code>service_role</code> key is not.</li>
+</ul>
+
+<h2>Already pushed a key? Do this now</h2>
+<ol>
+<li><strong>Revoke the key and make a new one.</strong> Each finding above links to the page where you do that. This is the only step that makes the leaked key useless.</li>
+<li><strong>Check for damage</strong>: your provider's usage and billing pages, and for AWS, CloudTrail.</li>
+<li><strong>Stop tracking the file</strong>: add it to <code>.gitignore</code>, then <code>git rm --cached .env</code> and commit.</li>
+<li><strong>Clean the history</strong> if the repo is public: GitHub recommends <code>git filter-repo</code>. Do it after step 1, never instead of it.</li>
+</ol>
+<p>Deleting the file in a new commit doesn't help: it's still in the history. Making the repo private doesn't either: forks stay public. The full walkthrough is in our guide <a href="/blog/pushed-env-to-github/">Pushed your .env to GitHub?</a></p>
+
+<h2>Keep keys out of git for good</h2>
+<pre><code># .gitignore
+.env
+.env.*
+!.env.example</code></pre>
+<ul>
+<li>Keep real values in <code>.env</code>, and commit a <code>.env.example</code> with the names only, so others know what to set. Paste a .env above and the checker writes the example for you.</li>
+<li>In code, read keys from the environment: <code>process.env.OPENAI_API_KEY</code> in Node, <code>os.environ["OPENAI_API_KEY"]</code> in Python.</li>
+<li>GitHub's push protection is on by default for your account when you push to public repos, and blocks many key types before they land. It doesn't cover private repos on free plans, or other hosts. Running a check before you commit covers both.</li>
+<li>Using Claude Code? Our <a href="/tools/claude-code-hooks-generator/?hooks=secrets,protect">hooks generator</a> can block prompts that contain keys and stop Claude from editing <code>.env</code>.</li>
+</ul>
+
+<h2>How the folder scan decides "would be committed"</h2>
+<p>It reads every <code>.gitignore</code> in the folder and applies Git's rules: the last matching line wins, <code>!</code> brings a file back, a <code>/</code> at the start or in the middle ties a pattern to that folder, and a file inside an ignored folder can't be brought back. Files Git already tracks are the exception: ignoring them changes nothing until you run <code>git rm --cached</code>.</p>
+<p class="meta">Sources: <a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning" rel="noopener">GitHub: About secret scanning</a>, <a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection" rel="noopener">GitHub: About push protection</a>, <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" rel="noopener">GitHub: Removing sensitive data</a>, <a href="https://git-scm.com/docs/gitignore" rel="noopener">git: gitignore</a>, <a href="https://orca.security/wp-content/uploads/2023/06/Orca-Security-2023-Honeypotting-in-the-Cloud-Report-Attacker-Tactics-and-Techniques-Revealed.pdf" rel="noopener">Orca Security: Honeypotting in the Cloud (2023)</a>, <a href="https://unit42.paloaltonetworks.com/malicious-operations-of-exposed-iam-keys-cryptojacking/" rel="noopener">Unit 42: EleKtra-Leak</a>, <a href="https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/" rel="noopener">GitGuardian: State of Secrets Sprawl 2026</a>. Checked November 2026.</p>
+
+<h2>FAQ</h2>
+${LEAK_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -1354,6 +1491,7 @@ fs.writeFileSync(
 await build({ entryPoints: ['src/scene.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/scene.js`, legalComments: 'none' });
 await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-skill-md.js` });
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
+await build({ entryPoints: ['src/tools/secrets.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-secrets.js` });
 await build({ entryPoints: ['src/tools/hooks.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-hooks.js` });
 await build({ entryPoints: ['src/tools/agents-md.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-agents-md.js` });
 await build({ entryPoints: ['src/home.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/home.js` });

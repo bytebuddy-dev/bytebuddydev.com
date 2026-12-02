@@ -4,7 +4,6 @@ description: "Ten tested Claude Code hooks: notifications, auto-format, blocking
 date: 2026-11-27
 tool: /tools/claude-code-hooks-generator/
 emoji: 🪝
-featured: true
 tldr: "Hooks are commands Claude Code runs by itself at set moments, every time. CLAUDE.md can only ask. | Put them in `~/.claude/settings.json` (all projects) or `.claude/settings.json` (one repo). | A hook that exits with code 2 blocks the action and tells Claude why. That’s how the safety hooks below work. | Type `/hooks` in Claude Code to see which hooks loaded."
 ---
 

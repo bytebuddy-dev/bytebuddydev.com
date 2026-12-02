@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=mwyv75m4">
+<link rel="stylesheet" href="/assets/site.css?v=mx62u86t">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"WebSite","@id":"https://bytebuddydev.com/#site","url":"https://bytebuddydev.com/","name":"Byte Buddy","publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
 </head>
 <body>
@@ -79,7 +79,7 @@
     <div class="play-panel" id="pp-keys" role="tabpanel" aria-labelledby="pt-keys" hidden>
       <p class="play-q">Paste a <code>.env</code>, a config or an error log. We point at anything that would leak if you pushed it to GitHub.</p>
       <div class="play-duo"><label><span class="sr">Text to check</span><textarea id="pl-keys" rows="7" spellcheck="false"></textarea></label><div class="verdict" id="pl-keys-v" aria-live="polite"></div></div>
-      <a class="play-go" href="/tools/agents-md-generator/#check">The full secret leak checker is next. Bookmark so you catch it →</a>
+      <a class="play-go" href="/tools/secret-leak-checker/">Scan a whole project folder in the secret leak checker →</a>
     </div>
     <div class="play-panel" id="pp-hooks" role="tabpanel" aria-labelledby="pt-hooks" hidden>
       <p class="play-q">Click what you want Claude Code to do on its own. Your <code>settings.json</code> writes itself.</p>
@@ -93,17 +93,18 @@
 <section id="tools"><div class="wrap">
   <div class="section-head"><div><span class="kicker">Free tools</span><h2>Set up your AI coding agent in minutes</h2></div><p>Generators and checkers built on the official specs.</p></div>
   <div class="bento">
-<a class="card big" href="/tools/claude-code-hooks-generator/"><div class="art art-tool" aria-hidden="true"><span>hooks</span><small>Generator + checker</small></div><div class="body"><span class="tag new">New · free tool</span><h3>Claude Code hooks generator &amp; checker</h3><p>Notifications, auto-format, blocked dangerous commands, tests before Claude finishes: pick them, copy one settings.json. macOS, Linux and Windows.</p><span class="go">Open the tool →</span></div></a>
+<a class="card big" href="/tools/secret-leak-checker/"><div class="art art-tool" aria-hidden="true"><span>.env</span><small>Leak checker</small></div><div class="body"><span class="tag new">New · free tool</span><h3>Secret leak checker</h3><p>Paste code or a .env, or scan a whole folder: see which API keys and passwords would end up on GitHub, and where to revoke them. Nothing leaves your browser.</p><span class="go">Open the tool →</span></div></a>
 <a class="card" href="/tools/skill-md-generator/"><div class="art art-tool" aria-hidden="true"><span>SKILL.md</span><small>Generator + validator</small></div><div class="body"><span class="tag">Free tool</span><h3>SKILL.md generator &amp; validator</h3><p>Make a Claude / Agent Skill in a minute, or paste one to check it against the official rules.</p><span class="go">Open the tool →</span></div></a>
 <a class="card" href="/tools/agents-md-generator/"><div class="art art-tool" aria-hidden="true"><span>AGENTS.md</span><small>Generator + checker</small></div><div class="body"><span class="tag">Free tool</span><h3>AGENTS.md &amp; CLAUDE.md generator</h3><p>Pick your stack, tick your rules, get an AGENTS.md and CLAUDE.md. Plus a checker for leaked secrets and vague rules.</p><span class="go">Open the tool →</span></div></a>
 <a class="card" href="/tools/mcp-config-generator/"><div class="art art-tool" aria-hidden="true"><span>mcp.json</span><small>Generator + converter</small></div><div class="body"><span class="tag">Free tool</span><h3>MCP config generator &amp; converter</h3><p>The exact MCP config for Claude Code, Cursor, VS Code, Codex and 6 more apps, or convert one app's config to another.</p><span class="go">Open the tool →</span></div></a>
-    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>🔐 Secret leak checker</li><li>🔁 Cursor rules ↔ CLAUDE.md converter</li><li>📄 llms.txt generator</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
+<a class="card" href="/tools/claude-code-hooks-generator/"><div class="art art-tool" aria-hidden="true"><span>hooks</span><small>Generator + checker</small></div><div class="body"><span class="tag">Free tool</span><h3>Claude Code hooks generator &amp; checker</h3><p>Notifications, auto-format, blocked dangerous commands, tests before Claude finishes: pick them, copy one settings.json. macOS, Linux and Windows.</p><span class="go">Open the tool →</span></div></a>
+    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>🔁 Cursor rules ↔ CLAUDE.md converter</li><li>📄 llms.txt generator</li><li>💸 AI API cost calculator</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
   </div>
 </div></section>
 
 <section id="guides"><div class="wrap">
   <div class="section-head"><div><span class="kicker">From the blog</span><h2>Short guides that actually work</h2></div><a class="head-link" href="/blog/">All guides →</a></div>
-  <div class="cards"><a class="card post-card" href="/blog/claude-code-hooks-examples/" data-slug="claude-code-hooks-examples"><div class="post-art" aria-hidden="true"><span>🪝</span><small>hooks</small></div><div class="body"><span class="tag">4 min read</span><h3>Claude Code Hooks: 10 Copy-Paste Examples That Actually Work</h3><p>Ten tested Claude Code hooks: notifications, auto-format, blocking rm -rf and force-push, protecting .env, running tests before Claude stops. Windows too.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/add-mcp-server-to-cursor/" data-slug="add-mcp-server-to-cursor"><div class="post-art" aria-hidden="true"><span>🔌</span><small>mcp.json</small></div><div class="body"><span class="tag">2 min read</span><h3>How to Add an MCP Server to Cursor (and Fix It When It Won't Start)</h3><p>Where Cursor's mcp.json lives, the exact format for local and remote servers, how to keep API keys out of it, and the 5 mistakes that stop servers.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/agents-md-vs-claude-md/" data-slug="agents-md-vs-claude-md"><div class="post-art" aria-hidden="true"><span>🤖</span><small>AGENTS.md</small></div><div class="body"><span class="tag">3 min read</span><h3>AGENTS.md vs CLAUDE.md: Which One Do You Need?</h3><p>AGENTS.md is read by most coding agents, CLAUDE.md by Claude Code. How they differ, and the one-line setup that keeps both in sync.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div>
+  <div class="cards"><a class="card post-card" href="/blog/pushed-env-to-github/" data-slug="pushed-env-to-github"><div class="post-art" aria-hidden="true"><span>🔑</span><small>.env</small></div><div class="body"><span class="tag">4 min read</span><h3>Pushed Your .env to GitHub? Do These 4 Things Now</h3><p>Leaked an API key in a commit? Deleting the file doesn't fix it. Revoke the key, check for damage, untrack .env, then clean the history. Step by step.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/add-mcp-server-to-cursor/" data-slug="add-mcp-server-to-cursor"><div class="post-art" aria-hidden="true"><span>🔌</span><small>mcp.json</small></div><div class="body"><span class="tag">2 min read</span><h3>How to Add an MCP Server to Cursor (and Fix It When It Won't Start)</h3><p>Where Cursor's mcp.json lives, the exact format for local and remote servers, how to keep API keys out of it, and the 5 mistakes that stop servers.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/agents-md-vs-claude-md/" data-slug="agents-md-vs-claude-md"><div class="post-art" aria-hidden="true"><span>🤖</span><small>AGENTS.md</small></div><div class="body"><span class="tag">3 min read</span><h3>AGENTS.md vs CLAUDE.md: Which One Do You Need?</h3><p>AGENTS.md is read by most coding agents, CLAUDE.md by Claude Code. How they differ, and the one-line setup that keeps both in sync.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div>
 </div></section>
 
 <section id="new"><div class="wrap">
@@ -128,7 +129,9 @@
   <div>
     <span class="kicker">Always shipping</span><h2 id="shipped-h">Something new every week</h2>
     <ol class="ship-log">
-      <li class="next"><time>Up next</time><span><strong>Secret leak checker</strong> · paste code or a .env, see what would leak</span></li>
+      <li class="next"><time>Up next</time><span><strong>Cursor rules ↔ CLAUDE.md converter</strong> · move your rules between Cursor, Claude Code and AGENTS.md</span></li>
+      <li><time datetime="2026-11-30">Nov 30</time><span><a href="/tools/secret-leak-checker/">Secret leak checker</a> <em>Tool</em></span></li>
+      <li><time datetime="2026-11-30">Nov 30</time><span><a href="/blog/pushed-env-to-github/">Guide: pushed your .env to GitHub? Do this now</a> <em>Guide</em></span></li>
       <li><time datetime="2026-11-27">Nov 27</time><span><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator &amp; checker</a> <em>Tool</em></span></li>
       <li><time datetime="2026-11-27">Nov 27</time><span><a href="/blog/">The blog, with 3 guides and a reading mode</a> <em>Guides</em></span></li>
       <li><time datetime="2026-11-27">Nov 27</time><span><button type="button" class="link-btn" data-open-chat>Ask Bugsy: the bug in the corner now answers questions</button> <em>Feature</em></span></li>
@@ -153,7 +156,7 @@
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
-<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/">All tools</a></nav></div>
 <div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
 <div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
 </div>
@@ -169,9 +172,9 @@
   <div class="chat-chips"></div>
   <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
 </section>
-<script type="module" src="/assets/site.js?v=mwyv75m4"></script>
-<script type="module" src="/assets/chat.js?v=mwyv75m4"></script>
-<script type="module" src="/assets/home.js?v=mwyv75m4"></script>
-<script type="module" src="/assets/blog.js?v=mwyv75m4"></script>
+<script type="module" src="/assets/site.js?v=mx62u86t"></script>
+<script type="module" src="/assets/chat.js?v=mx62u86t"></script>
+<script type="module" src="/assets/home.js?v=mx62u86t"></script>
+<script type="module" src="/assets/blog.js?v=mx62u86t"></script>
 </body>
 </html>

@@ -859,3 +859,50 @@ html.reading-focus .toc:hover ol, html.reading-focus .toc:focus-within ol { opac
 main > section.reveal > .wrap { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
 main > section.reveal.in > .wrap { opacity: 1; transform: none; }
 .bookmark-card .bm-phone { margin: 14px auto 0; padding: 12px 16px; border-radius: 12px; background: var(--tag-bg); color: var(--tag-ink); font-weight: 600; font-size: 15px; }
+
+/* ---------- secret leak checker ---------- */
+#sc-in, #gi-in { font: 13.5px/1.6 var(--mono); min-height: 300px; resize: vertical; }
+.pick-panel .hint { margin: 0; font-size: 13.5px; color: var(--muted); }
+.leak-verdict { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); }
+.leak-verdict .big { font-size: 34px; line-height: 1; }
+.leak-verdict strong { display: block; font: 800 21px/1.2 var(--heading); }
+.leak-verdict p { margin: 6px 0 0; font-size: 15px; color: var(--ink-soft); }
+.leak-verdict.bad { border-color: rgba(255, 59, 48, 0.5); background: rgba(255, 59, 48, 0.09); animation: shake 0.35s; }
+.leak-verdict.good { border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.08); }
+.leak-verdict.meh { border-color: var(--chip-line); background: var(--tag-bg); }
+.leaks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.leak { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); border-left: 4px solid var(--bad); background: var(--card); font-size: 14.5px; }
+.leak.medium { border-left-color: var(--yellow); }
+.leak-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.leak .ln { font: 700 12.5px var(--mono); color: var(--pink-ink); min-width: 54px; }
+.leak .lv { font: 700 11px var(--body); letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; background: var(--tag-bg); border: 1px solid var(--chip-line); }
+.leak .peek { justify-self: start; max-width: 100%; overflow-wrap: anywhere; font-size: 13px; }
+.leak p { margin: 0; color: var(--ink-soft); }
+.leak .warn { color: var(--ink); }
+.leak .fix a { font-weight: 700; }
+.steps { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-soft); }
+.drop { display: grid; justify-items: center; gap: 10px; padding: 34px 18px; border: 2px dashed var(--chip-line); border-radius: 16px; text-align: center; background: var(--surface-2); transition: border-color 0.15s, background-color 0.15s; }
+.drop.over { border-color: var(--yellow); background: var(--tag-bg); }
+.drop-ic { font-size: 40px; line-height: 1; }
+.drop p { margin: 0; }
+.hint-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.scan-meta { margin: 0; font-size: 13.5px; color: var(--muted); }
+.fgroups { display: grid; gap: 8px; }
+.fgroup { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface-2); }
+.fgroup.exposed { border-color: rgba(255, 59, 48, 0.45); }
+.fgroup summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.fgroup summary code { overflow-wrap: anywhere; }
+.fgroup summary small { color: var(--muted); margin-left: auto; }
+.fgroup[open] summary { margin-bottom: 10px; }
+.badge { font: 700 11.5px var(--body); padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+.badge.bad { background: rgba(255, 59, 48, 0.14); color: var(--bad); border: 1px solid rgba(255, 59, 48, 0.4); }
+.badge.ok { background: rgba(34, 197, 94, 0.12); color: var(--good); border: 1px solid rgba(34, 197, 94, 0.4); }
+.gi-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.gi-list li { display: grid; grid-template-columns: 18px minmax(120px, auto) 1fr; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.gi-list li.ok span { color: var(--good); font-weight: 800; }
+.gi-list li.miss span { color: var(--bad); font-weight: 800; }
+.gi-list small { color: var(--muted); font-size: 13px; }
+.spin { display: inline-block; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 560px) { .gi-list li { grid-template-columns: 18px 1fr; } .gi-list small { grid-column: 2; } }
+@media (prefers-reduced-motion: reduce) { .leak-verdict.bad, .spin { animation: none; } }

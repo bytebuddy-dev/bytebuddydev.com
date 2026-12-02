@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Pushed Your .env to GitHub? Do These 4 Things Now</title>
+<meta name="description" content="Leaked an API key in a commit? Deleting the file doesn't fix it. Revoke the key, check for damage, untrack .env, then clean the history. Step by step.">
+<link rel="canonical" href="https://bytebuddydev.com/blog/pushed-env-to-github/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pushed Your .env to GitHub? Do These 4 Things Now">
+<meta property="og:description" content="Leaked an API key in a commit? Deleting the file doesn't fix it. Revoke the key, check for damage, untrack .env, then clean the history. Step by step.">
+<meta property="og:url" content="https://bytebuddydev.com/blog/pushed-env-to-github/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mx62u86t">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bytebuddydev.com/blog/"},{"@type":"ListItem","position":3,"name":"Pushed Your .env to GitHub? Do These 4 Things Now","item":"https://bytebuddydev.com/blog/pushed-env-to-github/"}]},{"@type":"BlogPosting","headline":"Pushed Your .env to GitHub? Do These 4 Things Now","description":"Leaked an API key in a commit? Deleting the file doesn't fix it. Revoke the key, check for damage, untrack .env, then clean the history. Step by step.","datePublished":"2026-11-30","dateModified":"2026-11-30","url":"https://bytebuddydev.com/blog/pushed-env-to-github/","mainEntityOfPage":"https://bytebuddydev.com/blog/pushed-env-to-github/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Pushed Your .env to GitHub? Do These 4 Things Now</nav>
+<span class="eyebrow">🔑 Guide</span>
+<h1>Pushed Your .env to GitHub? Do These 4 Things Now</h1>
+<p class="lead">Leaked an API key in a commit? Deleting the file doesn't fix it. Revoke the key, check for damage, untrack .env, then clean the history. Step by step.</p>
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-11-30">November 30, 2026</time> · 4 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>🔑</span><small>.env</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="pushed-env-to-github" data-minutes="4" data-total="4">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>Revoke every key in the file and make new ones. Do it first: it&#39;s the only step that makes the leaked keys useless.</li><li>Deleting the file in a new commit doesn&#39;t remove it. It&#39;s still in your Git history.</li><li>Add <code>.env</code> to <code>.gitignore</code>, run <code>git rm --cached .env</code>, and commit a <code>.env.example</code> with names only.</li><li>Rewriting history is the last step, not the first, and it can&#39;t reach forks or other people&#39;s clones.</li></ul></aside>
+<p>You ran <code>git add .</code>, pushed, and then saw it: <code>.env</code> is on GitHub. Your API keys, your database password, all of it.</p>
+<p>Don&#39;t panic, but don&#39;t wait either. Bots read new public commits all day looking for exactly this. In a 2023 honeypot test by Orca Security, a key planted on GitHub was used <strong>within 2 minutes</strong>. Palo Alto&#39;s Unit 42 watched attackers find exposed AWS keys and start crypto-mining with them within five minutes.</p>
+<p>Here&#39;s what to do, in this order.</p>
+<blockquote>
+<p><strong>Not sure what was in it?</strong> Paste the file into our <a href="/tools/secret-leak-checker/">secret leak checker</a>. It lists every key and links to the page where you revoke it. It runs in your browser, so the keys go nowhere.</p>
+</blockquote>
+<h2 id="1-revoke-every-key-and-make-new-ones">1. Revoke every key and make new ones<a class="anchor" href="#1-revoke-every-key-and-make-new-ones" aria-label="Link to this section">#</a></h2>
+<p>This is the step that matters. Once a key is revoked, it doesn&#39;t matter who copied it. Everything else on this page is cleanup.</p>
+<p>Go through the file line by line. For each key, open the provider&#39;s dashboard, create a new key, put it in your local <code>.env</code>, then delete the old one:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Where to revoke it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OpenAI</td>
+<td><a href="https://platform.openai.com/api-keys" rel="noopener">platform.openai.com/api-keys</a></td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td><a href="https://platform.claude.com/settings/keys" rel="noopener">platform.claude.com/settings/keys</a></td>
+</tr>
+<tr>
+<td>GitHub token</td>
+<td><a href="https://github.com/settings/tokens" rel="noopener">github.com/settings/tokens</a></td>
+</tr>
+<tr>
+<td>AWS</td>
+<td>IAM → Users → your user → Security credentials → Access keys</td>
+</tr>
+<tr>
+<td>Google Cloud</td>
+<td><a href="https://console.cloud.google.com/apis/credentials" rel="noopener">console.cloud.google.com/apis/credentials</a></td>
+</tr>
+<tr>
+<td>Stripe</td>
+<td><a href="https://dashboard.stripe.com/apikeys" rel="noopener">dashboard.stripe.com/apikeys</a></td>
+</tr>
+<tr>
+<td>Database password</td>
+<td>Change the user&#39;s password at your database host</td>
+</tr>
+</tbody></table>
+</div><p>Some providers act on their own when the repo is public. GitHub&#39;s secret scanning reports many key types to the company that issued them. GitHub revokes its own personal access tokens automatically. Anthropic deactivates the exposed key and emails you. AWS attaches a quarantine policy (<code>AWSCompromisedKeyQuarantineV3</code>) that blocks risky actions, but the key itself still works, so you must still deactivate and delete it yourself.</p>
+<p>Don&#39;t count on any of that. Revoke everything yourself, including keys from providers you think are safe.</p>
+<h2 id="2-check-for-damage">2. Check for damage<a class="anchor" href="#2-check-for-damage" aria-label="Link to this section">#</a></h2>
+<p>A revoked key can&#39;t be used again, but someone may have used it before you got there.</p>
+<ul>
+<li><strong>AI APIs:</strong> open the usage page and look for spikes since the push.</li>
+<li><strong>AWS:</strong> check billing, and look for EC2 instances you didn&#39;t start, in every region. CloudTrail shows what the key did.</li>
+<li><strong>GitHub:</strong> check your account&#39;s security log and the repos the token could reach.</li>
+<li><strong>Database:</strong> look for new users, dropped tables or unusual connections.</li>
+</ul>
+<p>If you see charges you didn&#39;t make, contact the provider&#39;s support and tell them the key leaked. Report it quickly: some providers will review charges caused by a leaked key.</p>
+<h2 id="3-stop-tracking-env-and-never-commit-it-again">3. Stop tracking .env, and never commit it again<a class="anchor" href="#3-stop-tracking-env-and-never-commit-it-again" aria-label="Link to this section">#</a></h2>
+<p>Deleting <code>.env</code> from GitHub in a new commit doesn&#39;t help: anyone can still open the old commit. Making the repo private doesn&#39;t help either: forks of a public repo stay public. First, make sure the file can&#39;t come back.</p>
+<p>Add these lines to <code>.gitignore</code>:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-comment"># secrets never leave your machine</span>
+.<span class="hljs-built_in">env</span>
+.<span class="hljs-built_in">env</span>.*
+!.env.example</code></pre></figure>
+<p><code>.gitignore</code> only affects files Git isn&#39;t tracking yet. Because <code>.env</code> is already committed, tell Git to stop tracking it. Your local copy stays where it is:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">git <span class="hljs-built_in">rm</span> --cached .<span class="hljs-built_in">env</span>
+git commit -m <span class="hljs-string">&quot;Stop tracking .env&quot;</span>
+git push</code></pre></figure>
+<p>Then commit a <code>.env.example</code> with the variable names and no values, so anyone who clones the repo knows what to set:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">OPENAI_API_KEY=
+DATABASE_URL=
+PORT=3000</code></pre></figure>
+<p>The <a href="/tools/secret-leak-checker/">secret leak checker</a> writes this file for you: paste your <code>.env</code> and copy the example. Its <strong>Check .gitignore</strong> tab tells you if your <code>.gitignore</code> misses <code>.env.local</code>, private keys and the other usual suspects.</p>
+<h2 id="4-clean-the-history-optional-after-step-1">4. Clean the history (optional, after step 1)<a class="anchor" href="#4-clean-the-history-optional-after-step-1" aria-label="Link to this section">#</a></h2>
+<p>Your new keys are safe and the old ones are dead, so the old commit is now harmless. If you still want it gone, for example because the repo is public, GitHub recommends <a href="https://github.com/newren/git-filter-repo" rel="noopener">git-filter-repo</a>. Work in a fresh clone:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">git <span class="hljs-built_in">clone</span> https://github.com/YOUR-USERNAME/YOUR-REPOSITORY
+<span class="hljs-built_in">cd</span> YOUR-REPOSITORY
+git-filter-repo --sensitive-data-removal --invert-paths --path .<span class="hljs-built_in">env</span>
+git push --force --mirror origin</code></pre></figure>
+<p>Know the limits before you start:</p>
+<ul>
+<li>It rewrites every commit hash after the leak. Everyone else on the repo has to re-clone or rebase.</li>
+<li>Forks and other people&#39;s clones keep the old history. You can&#39;t reach those.</li>
+<li>GitHub keeps cached views of old commits and pull request refs. Removing those takes a request to GitHub Support.</li>
+<li>If branch protection blocks force-pushes, you have to turn it off for the push.</li>
+</ul>
+<p>That&#39;s why rewriting history is step 4 and not step 1: it can&#39;t guarantee the key is gone. Revoking it can.</p>
+<h2 id="how-to-catch-it-next-time">How to catch it next time<a class="anchor" href="#how-to-catch-it-next-time" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Before you commit:</strong> run the <a href="/tools/secret-leak-checker/">secret leak checker</a> on your project folder. It reads your <code>.gitignore</code> files and shows which secrets <em>would be committed</em>, before they are.</li>
+<li><strong>When you push:</strong> GitHub&#39;s push protection is on by default for your account when you push to public repos. It blocks many key types and tells you which line they&#39;re on. Don&#39;t click &quot;bypass&quot; unless you&#39;re sure it&#39;s a false alarm.</li>
+<li><strong>With AI coding tools:</strong> our <a href="/tools/claude-code-hooks-generator/?hooks=secrets,protect">Claude Code hooks</a> can stop Claude from editing <code>.env</code> and block prompts that contain a key.</li>
+<li><strong>In frontend code:</strong> variables starting with <code>VITE_</code>, <code>NEXT_PUBLIC_</code> or <code>REACT_APP_</code> are built into the page your visitors download. Never put a secret key in one.</li>
+</ul>
+<p><em>Sources: <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" rel="noopener">GitHub: Removing sensitive data from a repository</a>, <a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning" rel="noopener">GitHub: About secret scanning</a>, <a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection" rel="noopener">GitHub: About push protection</a>, <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation" rel="noopener">GitHub: Token expiration and revocation</a>, <a href="https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure" rel="noopener">Anthropic: API key best practices</a>, <a href="https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV3.html" rel="noopener">AWS: AWSCompromisedKeyQuarantineV3</a>, <a href="https://git-scm.com/docs/git-rm" rel="noopener">git rm</a>, <a href="https://orca.security/wp-content/uploads/2023/06/Orca-Security-2023-Honeypotting-in-the-Cloud-Report-Attacker-Tactics-and-Techniques-Revealed.pdf" rel="noopener">Orca Security: Honeypotting in the Cloud (2023)</a>, <a href="https://unit42.paloaltonetworks.com/malicious-operations-of-exposed-iam-keys-cryptojacking/" rel="noopener">Unit 42: EleKtra-Leak</a>. Checked November 2026.</em></p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Pushed%20Your%20.env%20to%20GitHub%3F%20Do%20These%204%20Things%20Now&amp;url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fpushed-env-to-github%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fpushed-env-to-github%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>Secret leak checker</strong><p>Paste code or a .env, or scan a whole folder: see which API keys and passwords would end up on GitHub, and where to revoke them. Nothing leaves your browser.</p></div><a class="btn btn-primary" href="/tools/secret-leak-checker/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">4 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#1-revoke-every-key-and-make-new-ones" data-id="1-revoke-every-key-and-make-new-ones">1. Revoke every key and make new ones</a></li><li><a href="#2-check-for-damage" data-id="2-check-for-damage">2. Check for damage</a></li><li><a href="#3-stop-tracking-env-and-never-commit-it-again" data-id="3-stop-tracking-env-and-never-commit-it-again">3. Stop tracking .env, and never commit it again</a></li><li><a href="#4-clean-the-history-optional-after-step-1" data-id="4-clean-the-history-optional-after-step-1">4. Clean the history (optional, after step 1)</a></li><li><a href="#how-to-catch-it-next-time" data-id="how-to-catch-it-next-time">How to catch it next time</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/blog/">All guides →</a></div><div class="cards"><a class="card post-card next" href="/blog/add-mcp-server-to-cursor/" data-slug="add-mcp-server-to-cursor"><div class="post-art" aria-hidden="true"><span>🔌</span><small>mcp.json</small></div><div class="body"><span class="tag">2 min read</span><h3>How to Add an MCP Server to Cursor (and Fix It When It Won't Start)</h3><p>Where Cursor's mcp.json lives, the exact format for local and remote servers, how to keep API keys out of it, and the 5 mistakes that stop servers.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/agents-md-vs-claude-md/" data-slug="agents-md-vs-claude-md"><div class="post-art" aria-hidden="true"><span>🤖</span><small>AGENTS.md</small></div><div class="body"><span class="tag">3 min read</span><h3 id="agents-md-vs-claude-md-which-one-do-you-need">AGENTS.md vs CLAUDE.md: Which One Do You Need?</h3><p>AGENTS.md is read by most coding agents, CLAUDE.md by Claude Code. How they differ, and the one-line setup that keeps both in sync.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/claude-code-hooks-examples/" data-slug="claude-code-hooks-examples"><div class="post-art" aria-hidden="true"><span>🪝</span><small>hooks</small></div><div class="body"><span class="tag">4 min read</span><h3>Claude Code Hooks: 10 Copy-Paste Examples That Actually Work</h3><p>Ten tested Claude Code hooks: notifications, auto-format, blocking rm -rf and force-push, protecting .env, running tests before Claude stops. Windows too.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mx62u86t"></script>
+<script type="module" src="/assets/chat.js?v=mx62u86t"></script>
+<script type="module" src="/assets/blog.js?v=mx62u86t"></script>
+</body>
+</html>
