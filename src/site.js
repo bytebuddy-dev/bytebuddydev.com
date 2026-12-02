@@ -137,3 +137,37 @@ if (!saveData && document.getElementById('bugsy-canvas')) {
   dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   list?.addEventListener('click', (e) => { if (e.target.closest('a')) dlg.close(); });
 }
+
+// written guides on tool pages: highlight where you are in "In this guide"
+{
+  const toc = document.querySelector('.guide-toc');
+  if (toc) {
+    const links = [...toc.querySelectorAll('ol a')];
+    const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+    let raf = 0;
+    const spy = () => {
+      raf = 0;
+      let i = -1;
+      heads.forEach((h, k) => { if (h && h.getBoundingClientRect().top < 160) i = k; });
+      links.forEach((a, k) => { a.classList.toggle('on', k === i); a.classList.toggle('passed', k < i); });
+      const on = links[i];
+      // keep the active item visible in the (scrollable) list
+      if (on) {
+        const ol = on.closest('ol'), box = toc;
+        if (getComputedStyle(ol).display === 'flex') ol.scrollTo({ left: on.offsetLeft - 16, behavior: 'smooth' });
+        else if (on.offsetTop < box.scrollTop || on.offsetTop > box.scrollTop + box.clientHeight - 40) box.scrollTo({ top: on.offsetTop - 60, behavior: 'smooth' });
+      }
+    };
+    addEventListener('scroll', () => { raf ||= requestAnimationFrame(spy); }, { passive: true });
+    spy();
+  }
+  // a link to a FAQ question (#…) opens its card
+  const openHash = () => {
+    let el = null;
+    try { el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch {}
+    const d = el?.closest('details.faq-item');
+    if (d) { d.open = true; el.scrollIntoView(); }
+  };
+  addEventListener('hashchange', openHash);
+  openHash();
+}

@@ -1451,6 +1451,30 @@ fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
 // plain <h2>Text</h2> headings get an id (linkable sections; the search index points at them)
 const slug = (t) => t.toLowerCase().replace(/&amp;/g, 'and').replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').trim();
+// FAQ: each <h3>question?</h3><p>answer</p> after <h2 id="faq"> becomes an open/close card.
+// The question stays an <h3> with its id, so search links (#question) and Google still see it.
+const faqCards = (body) =>
+  body.replace(/(<h2 id="faq">FAQ<\/h2>)([\s\S]*?)(<\/article>)/, (m, h, list, end) => {
+    const items = [...list.matchAll(/<h3 id="([^"]+)">([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)];
+    if (!items.length) return m;
+    const cards = items.map(([, id, q, a]) => `<details class="faq-item"><summary><h3 id="${id}">${q}</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>${a}</p></div></details>`);
+    return `<div class="faq-head"><span class="kicker">Quick answers</span>${h}<p>${items.length} questions people ask. Click one to open it.</p></div><div class="faq-list">${cards.join('')}</div>\n${end}`;
+  });
+// Tool pages: the written guide gets a reading layout: numbered sections, a sticky "In this guide" list, reading time.
+const guideLayout = (body) => {
+  const at = body.lastIndexOf('<article class="wrap article">');
+  const end = body.indexOf('</article>', at);
+  if (at < 0 || end < 0) return body;
+  const inner = body.slice(at + '<article class="wrap article">'.length, end);
+  const heads = [...inner.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, t]) => [id, plain(t)]);
+  const words = plain(inner.replace(/<[^>]+>/g, ' ')).split(/\s+/).length;
+  const min = Math.max(1, Math.round(words / 220));
+  const toc = heads.map(([id, t], i) => `<li><a href="#${id}"><span>${id === 'faq' ? '?' : String(i + 1).padStart(2, '0')}</span>${esc(t)}</a></li>`).join('');
+  const layout = `<div class="wrap guide-layout"><article class="article guide" id="guide">${inner}</article><aside class="guide-side"><nav class="guide-toc" aria-label="In this guide"><p class="toc-h">In this guide <small>${min} min read</small></p><ol>${toc}</ol><a class="toc-top" href="#tool">↑ Back to the tool</a></nav></aside></div>`;
+  return (body.slice(0, at) + layout + body.slice(end + '</article>'.length))
+    .replace('<div class="wrap guide-divider"><span>Guide</span></div>', `<div class="wrap guide-divider"><span>📖 The guide · ${min} min read</span></div>`)
+    .replace(/<div class="wrap tool\b/, '<div id="tool" class="wrap tool');
+};
 const search = [];
 for (const p of pages) {
   const used = new Set();
@@ -1465,6 +1489,8 @@ for (const p of pages) {
   if (at >= 0) p.body = p.body.slice(0, at) + p.body.slice(at).replace(/<h2>((?:(?!<span class="num">)[\s\S])*?)<\/h2>/g, addId('h2')).replace(/<h3>([^<]+\?)<\/h3>/g, addId('h3'));
   const short = plain(p.title.split(/ · |: | \(/)[0]);
   const tool = TOOLS.find((t) => t.url === p.url);
+  if (at >= 0) p.body = faqCards(p.body);
+  if (tool) p.body = guideLayout(p.body);
   search.push({ k: tool ? 'Tool' : p.post ? 'Guide' : 'Page', t: tool ? tool.name : p.post ? p.title : short, d: p.description, u: p.url, x: p.title });
   if (p.url !== '/' && p.url !== '/privacy/' && at >= 0) {
     const art = p.body.slice(at);

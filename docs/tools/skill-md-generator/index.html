@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=mx62u86t">
+<link rel="stylesheet" href="/assets/site.css?v=mx63fteq">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://bytebuddydev.com/tools/"},{"@type":"ListItem","position":3,"name":"SKILL.md generator","item":"https://bytebuddydev.com/tools/skill-md-generator/"}]},{"@type":"WebApplication","name":"SKILL.md Generator & Validator","url":"https://bytebuddydev.com/tools/skill-md-generator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://bytebuddydev.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a SKILL.md file?","acceptedAnswer":{"@type":"Answer","text":"A SKILL.md is the main file of an Agent Skill: a folder of instructions (and optional scripts and resources) that an AI agent such as Claude loads only when a task needs it. The file starts with YAML frontmatter (name and description) followed by Markdown instructions."}},{"@type":"Question","name":"Where do I put a SKILL.md for Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Personal skills go in ~/.claude/skills/<skill-name>/SKILL.md and work in every project. Project skills go in .claude/skills/<skill-name>/SKILL.md inside the repo, so your team gets them too."}},{"@type":"Question","name":"How long can the description be?","acceptedAnswer":{"@type":"Answer","text":"Up to 1,024 characters in the Agent Skills spec. It must not be empty, and it should say both what the skill does and when to use it, because that is what the agent reads to decide whether to load the skill."}},{"@type":"Question","name":"Why does my skill never trigger?","acceptedAnswer":{"@type":"Answer","text":"Almost always the description. Make it specific: name the task, the file types or tools involved, and the phrases a user would say (\"Use when the user asks to…\"). A vague description like \"Helps with PDFs\" gives the agent nothing to match."}},{"@type":"Question","name":"Can I use the same SKILL.md with other AI agents?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you stick to the standard fields (name, description, license, compatibility, metadata, allowed-tools). Claude Code adds extra fields such as argument-hint and disable-model-invocation that other agents may ignore or reject."}},{"@type":"Question","name":"Does this tool upload my skill anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The generator and validator run entirely in your browser. Nothing you type is sent to a server."}}]}]}</script>
 </head>
 <body>
@@ -44,7 +44,7 @@
 <h1><span class="hl">SKILL.md</span> generator &amp; validator</h1>
 <p class="lead">Pick a skill, copy the SKILL.md. Or paste yours and check it against the official rules. Free, and nothing leaves your browser.</p>
 </div>
-<div class="wrap tool simple">
+<div id="tool" class="wrap tool simple">
   <div class="tabs" role="tablist" aria-label="What do you want to do?">
     <button type="button" role="tab" id="t-create" aria-controls="tab-create" aria-selected="true">Create</button>
     <button type="button" role="tab" id="t-check" aria-controls="tab-check" aria-selected="false" tabindex="-1">Check a SKILL.md</button>
@@ -88,9 +88,9 @@
   </section>
 </div>
 
-<div class="wrap guide-divider"><span>Guide</span></div>
+<div class="wrap guide-divider"><span>📖 The guide · 3 min read</span></div>
 
-<article class="wrap article">
+<div class="wrap guide-layout"><article class="article guide" id="guide">
 <h2 id="what-is-a-skill-md">What is a SKILL.md?</h2>
 <p>An <strong>Agent Skill</strong> is a folder that teaches an AI agent how to do one job well. Its only required file is <code>SKILL.md</code>: a few lines of YAML frontmatter, then Markdown instructions. Agents such as Claude load only each skill's name and description at startup (about 100 tokens each), then read the full file when a task matches. That is why one agent can carry dozens of skills without filling its context window.</p>
 <pre><code>commit-messages/
@@ -131,14 +131,8 @@
 <h2 id="free-skills-to-learn-from">Free skills to learn from</h2>
 <p>Reading good skills is the fastest way to write one. Our list of <a href="/skills/">10 Claude Skills repos that feel illegal to know</a> includes Anthropic's own skills and the 300K+ star superpowers collection.</p>
 
-<h2 id="faq">FAQ</h2>
-<h3 id="what-is-a-skill-md-file">What is a SKILL.md file?</h3><p>A SKILL.md is the main file of an Agent Skill: a folder of instructions (and optional scripts and resources) that an AI agent such as Claude loads only when a task needs it. The file starts with YAML frontmatter (name and description) followed by Markdown instructions.</p>
-<h3 id="where-do-i-put-a-skill-md-for-claude-code">Where do I put a SKILL.md for Claude Code?</h3><p>Personal skills go in ~/.claude/skills/&lt;skill-name&gt;/SKILL.md and work in every project. Project skills go in .claude/skills/&lt;skill-name&gt;/SKILL.md inside the repo, so your team gets them too.</p>
-<h3 id="how-long-can-the-description-be">How long can the description be?</h3><p>Up to 1,024 characters in the Agent Skills spec. It must not be empty, and it should say both what the skill does and when to use it, because that is what the agent reads to decide whether to load the skill.</p>
-<h3 id="why-does-my-skill-never-trigger">Why does my skill never trigger?</h3><p>Almost always the description. Make it specific: name the task, the file types or tools involved, and the phrases a user would say ("Use when the user asks to…"). A vague description like "Helps with PDFs" gives the agent nothing to match.</p>
-<h3 id="can-i-use-the-same-skill-md-with-other-ai-agents">Can I use the same SKILL.md with other AI agents?</h3><p>Yes, if you stick to the standard fields (name, description, license, compatibility, metadata, allowed-tools). Claude Code adds extra fields such as argument-hint and disable-model-invocation that other agents may ignore or reject.</p>
-<h3 id="does-this-tool-upload-my-skill-anywhere">Does this tool upload my skill anywhere?</h3><p>No. The generator and validator run entirely in your browser. Nothing you type is sent to a server.</p>
-</article>
+<div class="faq-head"><span class="kicker">Quick answers</span><h2 id="faq">FAQ</h2><p>6 questions people ask. Click one to open it.</p></div><div class="faq-list"><details class="faq-item"><summary><h3 id="what-is-a-skill-md-file">What is a SKILL.md file?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>A SKILL.md is the main file of an Agent Skill: a folder of instructions (and optional scripts and resources) that an AI agent such as Claude loads only when a task needs it. The file starts with YAML frontmatter (name and description) followed by Markdown instructions.</p></div></details><details class="faq-item"><summary><h3 id="where-do-i-put-a-skill-md-for-claude-code">Where do I put a SKILL.md for Claude Code?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Personal skills go in ~/.claude/skills/&lt;skill-name&gt;/SKILL.md and work in every project. Project skills go in .claude/skills/&lt;skill-name&gt;/SKILL.md inside the repo, so your team gets them too.</p></div></details><details class="faq-item"><summary><h3 id="how-long-can-the-description-be">How long can the description be?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Up to 1,024 characters in the Agent Skills spec. It must not be empty, and it should say both what the skill does and when to use it, because that is what the agent reads to decide whether to load the skill.</p></div></details><details class="faq-item"><summary><h3 id="why-does-my-skill-never-trigger">Why does my skill never trigger?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Almost always the description. Make it specific: name the task, the file types or tools involved, and the phrases a user would say ("Use when the user asks to…"). A vague description like "Helps with PDFs" gives the agent nothing to match.</p></div></details><details class="faq-item"><summary><h3 id="can-i-use-the-same-skill-md-with-other-ai-agents">Can I use the same SKILL.md with other AI agents?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes, if you stick to the standard fields (name, description, license, compatibility, metadata, allowed-tools). Claude Code adds extra fields such as argument-hint and disable-model-invocation that other agents may ignore or reject.</p></div></details><details class="faq-item"><summary><h3 id="does-this-tool-upload-my-skill-anywhere">Does this tool upload my skill anywhere?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>No. The generator and validator run entirely in your browser. Nothing you type is sent to a server.</p></div></details></div>
+</article><aside class="guide-side"><nav class="guide-toc" aria-label="In this guide"><p class="toc-h">In this guide <small>3 min read</small></p><ol><li><a href="#what-is-a-skill-md"><span>01</span>What is a SKILL.md?</a></li><li><a href="#the-rules-this-validator-checks"><span>02</span>The rules this validator checks</a></li><li><a href="#where-to-save-it"><span>03</span>Where to save it</a></li><li><a href="#write-a-description-that-actually-triggers"><span>04</span>Write a description that actually triggers</a></li><li><a href="#free-skills-to-learn-from"><span>05</span>Free skills to learn from</a></li><li><a href="#faq"><span>?</span>FAQ</a></li></ol><a class="toc-top" href="#tool">↑ Back to the tool</a></nav></aside></div>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
@@ -159,8 +153,8 @@
   <div class="chat-chips"></div>
   <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
 </section>
-<script type="module" src="/assets/site.js?v=mx62u86t"></script>
-<script type="module" src="/assets/chat.js?v=mx62u86t"></script>
-<script type="module" src="/assets/tool-skill-md.js?v=mx62u86t"></script>
+<script type="module" src="/assets/site.js?v=mx63fteq"></script>
+<script type="module" src="/assets/chat.js?v=mx63fteq"></script>
+<script type="module" src="/assets/tool-skill-md.js?v=mx63fteq"></script>
 </body>
 </html>

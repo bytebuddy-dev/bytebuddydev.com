@@ -906,3 +906,85 @@ main > section.reveal.in > .wrap { opacity: 1; transform: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 560px) { .gi-list li { grid-template-columns: 18px 1fr; } .gi-list small { grid-column: 2; } }
 @media (prefers-reduced-motion: reduce) { .leak-verdict.bad, .spin { animation: none; } }
+
+/* ---------- written guides (all .article pages) ---------- */
+.article p, .article li { font-size: 17.5px; line-height: 1.78; }
+.article strong { color: var(--ink); }
+.article > ul, .article > ol { padding-left: 0; list-style: none; margin: 18px 0 22px; }
+.article > ul > li, .article > ol > li { position: relative; padding-left: 30px; }
+.article > ul > li + li, .article > ol > li + li { margin-top: 12px; }
+.article > ul > li::before { content: ''; position: absolute; left: 6px; top: 0.72em; width: 8px; height: 8px; border-radius: 2px; background: var(--yellow); transform: rotate(45deg); }
+.article > ol { counter-reset: li; }
+.article > ol > li { counter-increment: li; padding-left: 40px; }
+.article > ol > li::before { content: counter(li); position: absolute; left: 0; top: 0.2em; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 800 13px var(--body); color: #000; background: var(--yellow); }
+.article table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); margin: 22px 0 26px; }
+.article th { background: var(--surface-2); padding: 12px 16px; }
+.article td { padding: 13px 16px; font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+.article tr:last-child td { border-bottom: 0; }
+.article tbody tr:nth-child(even) td { background: var(--card-hi); }
+.article pre { margin: 22px 0 26px; }
+.article .meta { position: relative; margin-top: 40px; padding: 16px 20px 16px 52px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; line-height: 1.75; }
+.article .meta::before { content: '📚'; position: absolute; left: 18px; top: 15px; font-size: 18px; }
+
+/* tool pages: numbered sections + sticky contents */
+.guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 72px; align-items: start; }
+.guide-layout .article.guide { width: auto; margin: 0; }
+.article.guide > * { max-width: 720px; }
+.article.guide { counter-reset: sec; }
+.article.guide > h2 { position: relative; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; line-height: 1.15; scroll-margin-top: 90px; }
+.article.guide > h2:first-child { margin-top: 8px; padding-top: 0; border-top: 0; }
+.article.guide > h2::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); display: block; margin-bottom: 12px; font: 700 13px var(--mono); letter-spacing: 0.14em; color: var(--pink-ink); }
+.article.guide > h2:first-child + p { font-size: 19.5px; line-height: 1.7; color: var(--ink); }
+.article.guide > h3 { font-size: 20px; margin-top: 34px; }
+.guide-side { position: sticky; top: 96px; }
+.guide-toc { padding: 18px 16px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); max-height: calc(100vh - 300px); overflow-y: auto; scrollbar-width: thin; }
+.guide-toc .toc-h small { font: 600 12px var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.guide-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.guide-toc a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: 14px; line-height: 1.4; transition: color 0.15s, background-color 0.15s; }
+.guide-toc a span { font: 700 11.5px/1.7 var(--mono); color: var(--muted); opacity: 0.7; min-width: 18px; }
+.guide-toc a:hover { color: var(--ink); background: var(--hover); }
+.guide-toc a.passed { color: var(--ink-soft); }
+.guide-toc a.on { color: var(--ink); background: var(--tag-bg); font-weight: 600; }
+.guide-toc a.on span { color: var(--pink-ink); opacity: 1; }
+.guide-toc .toc-top { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--link); text-decoration: none; }
+.guide-divider span { padding: 7px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); letter-spacing: 0.08em; }
+#tool { scroll-margin-top: 90px; }
+@media (max-width: 1080px) {
+  .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .guide-side { min-width: 0; }
+  .guide-side { position: static; order: -1; margin-top: 24px; }
+  .guide-toc { max-height: none; }
+  .guide-toc ol { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+  .guide-toc li { flex-shrink: 0; }
+  .guide-toc a { border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; white-space: nowrap; }
+  .guide-toc .toc-top { display: none; }
+}
+@media (max-width: 640px) { .article p, .article li { font-size: 16.5px; } .article.guide > h2 { margin-top: 48px; padding-top: 32px; } .article.guide > h2:first-child + p { font-size: 18px; } }
+
+/* FAQ as open/close cards */
+.faq-head { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
+.faq-head h2 { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: clamp(26px, 3vw, 34px); }
+.faq-head h2::before { display: none !important; }
+.faq-head p { margin: 8px 0 0; color: var(--muted); font-size: 15.5px !important; }
+.faq-list { display: grid; gap: 12px; margin-top: 24px; max-width: 720px; }
+.faq-item { border: 1px solid var(--line); border-radius: 16px; background: var(--card); transition: border-color 0.2s, box-shadow 0.2s; }
+.faq-item:hover { border-color: var(--chip-line); }
+.faq-item[open] { border-color: var(--chip-line); box-shadow: var(--shadow); }
+.faq-item summary { display: flex; align-items: center; gap: 16px; padding: 18px 20px 18px 22px; cursor: pointer; list-style: none; border-radius: 16px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.faq-item h3 { flex: 1; margin: 0 !important; font-size: 18px !important; line-height: 1.4; scroll-margin-top: 100px; }
+.faq-ic { position: relative; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); transition: background-color 0.2s, border-color 0.2s, transform 0.25s; }
+.faq-ic::before, .faq-ic::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 2px; background: var(--ink); transition: transform 0.25s; }
+.faq-ic::after { transform: rotate(90deg); }
+.faq-item[open] .faq-ic { background: var(--yellow); border-color: var(--yellow); transform: rotate(180deg); }
+.faq-item[open] .faq-ic::before, .faq-item[open] .faq-ic::after { background: #000; }
+.faq-item[open] .faq-ic::after { transform: rotate(0deg); }
+.faq-a { padding: 0 22px 20px; }
+.faq-a p { margin: 0; font-size: 16.5px !important; }
+.faq-item[open] .faq-a { animation: faq-in 0.25s ease-out; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .faq-item[open] .faq-a { animation: none; } .faq-ic, .faq-ic::before, .faq-ic::after { transition: none; } }
+.article td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+.faq-item { min-width: 0; }
+.faq-item h3, .faq-a p { overflow-wrap: anywhere; }
