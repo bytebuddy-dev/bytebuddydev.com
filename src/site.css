@@ -1021,3 +1021,19 @@ main > section.reveal.in > .wrap { opacity: 1; transform: none; }
 .article.guide table.wide code { font-size: 12.5px; white-space: normal; }
 .article.guide td code { overflow-wrap: normal; word-break: normal; }
 html, body { overflow-x: clip; }
+
+/* ---- llms.txt generator ---- */
+.lt-files li { justify-content: space-between; }
+.lt-files li small { margin-left: 4px; }
+.lt-fields, .lt-field { margin-top: 4px; }
+#lt-in, #lc-in { font: 13px/1.55 var(--mono); }
+.lt-stats { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+.lt-stats span[title] { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+.lt-secs { display: flex; flex-wrap: wrap; gap: 6px; }
+.panel .lt-sec { flex-direction: row; align-items: center; gap: 6px; font: 600 13px var(--body); padding: 5px 11px 5px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); cursor: pointer; user-select: none; }
+.panel .lt-sec input { width: 15px; height: 15px; margin: 0; accent-color: var(--yellow); }
+.panel .lt-sec small { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.panel .lt-sec.on { color: var(--ink); border-color: var(--chip-line); background: var(--tag-bg); }
+.lt-nudge { margin: 0; font-size: 14px; color: var(--ink-soft); padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--line); }
+.lt-outline .lt-o-title { margin: 0; font: 700 18px var(--display, var(--body)); }
+.lt-outline .lt-o-sum { margin: 0; font-size: 14px; color: var(--ink-soft); overflow-wrap: anywhere; }

@@ -1,0 +1,30 @@
+# Byte Buddy
+
+> Free tools and practical guides for AI coding: Claude Code, Cursor, MCP, AGENTS.md and agent skills. Every tool runs in the browser.
+
+## Tools
+
+- [SKILL.md generator & validator](https://bytebuddydev.com/tools/skill-md-generator/): Make a Claude / Agent Skill in a minute, or paste one to check it against the official rules.
+- [AGENTS.md & CLAUDE.md generator](https://bytebuddydev.com/tools/agents-md-generator/): Pick your stack, tick your rules, get an AGENTS.md and CLAUDE.md. Plus a checker for leaked secrets and vague rules.
+- [MCP config generator & converter](https://bytebuddydev.com/tools/mcp-config-generator/): The exact MCP config for Claude Code, Cursor, VS Code, Codex and 6 more apps, or convert one app's config to another.
+- [Claude Code hooks generator & checker](https://bytebuddydev.com/tools/claude-code-hooks-generator/): Notifications, auto-format, blocked dangerous commands, tests before Claude finishes: pick them, copy one settings.json. macOS, Linux and Windows.
+- [Secret leak checker](https://bytebuddydev.com/tools/secret-leak-checker/): Paste code or a .env, or scan a whole folder: see which API keys and passwords would end up on GitHub, and where to revoke them. Nothing leaves your browser.
+- [Cursor rules ↔ CLAUDE.md converter](https://bytebuddydev.com/tools/cursor-rules-converter/): Move your AI rules between Cursor, Claude Code, AGENTS.md, Copilot and Windsurf. Drop the folder, pick a tool, download the files. Globs and rule types come along.
+- [llms.txt generator & checker](https://bytebuddydev.com/tools/llms-txt-generator/): Paste your sitemap or drop your site folder: get an llms.txt sorted into sections, so AI agents find your important pages. Or check one against the spec.
+
+## Guides
+
+- [Pushed Your .env to GitHub? Do These 4 Things Now](https://bytebuddydev.com/blog/pushed-env-to-github/): Leaked an API key in a commit? Deleting the file doesn't fix it. Revoke the key, check for damage, untrack .env, then clean the history. Step by step.
+- [How to Add an MCP Server to Cursor (and Fix It When It Won't Start)](https://bytebuddydev.com/blog/add-mcp-server-to-cursor/): Where Cursor's mcp.json lives, the exact format for local and remote servers, how to keep API keys out of it, and the 5 mistakes that stop servers.
+- [AGENTS.md vs CLAUDE.md: Which One Do You Need?](https://bytebuddydev.com/blog/agents-md-vs-claude-md/): AGENTS.md is read by most coding agents, CLAUDE.md by Claude Code. How they differ, and the one-line setup that keeps both in sync.
+- [Claude Code Hooks: 10 Copy-Paste Examples That Actually Work](https://bytebuddydev.com/blog/claude-code-hooks-examples/): Ten tested Claude Code hooks: notifications, auto-format, blocking rm -rf and force-push, protecting .env, running tests before Claude stops. Windows too.
+
+## Lists
+
+- [Claude Skills](https://bytebuddydev.com/skills/): Skills repos worth installing, with what each one does
+- [GitHub repos](https://bytebuddydev.com/repos/): The repos from our videos
+
+## About
+
+- [About Byte Buddy](https://bytebuddydev.com/about/)
+- [Contact](https://bytebuddydev.com/contact/)

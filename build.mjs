@@ -17,6 +17,7 @@ import { SERVERS as MCP_SERVERS, CHECKED as MCP_CHECKED } from './src/tools/mcp-
 import { CHECKED as HOOKS_CHECKED } from './src/tools/hooks-recipes.js';
 import { RULES as SECRET_RULES } from './src/tools/secret-rules.js';
 import { CHECKED as RULES_CHECKED } from './src/tools/rules-convert.js';
+import { CHECKED as LLMS_CHECKED, emit as llmsEmit, check as llmsCheck } from './src/tools/llms-txt.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
 const ORIGIN = 'https://bytebuddydev.com';
@@ -231,12 +232,20 @@ const TOOLS = [
     blurb: 'Move your AI rules between Cursor, Claude Code, AGENTS.md, Copilot and Windsurf. Drop the folder, pick a tool, download the files. Globs and rule types come along.',
     art: ['.mdc → .md', 'Rules converter'],
   },
+  {
+    url: '/tools/llms-txt-generator/',
+    name: 'llms.txt generator & checker',
+    short: 'llms.txt generator',
+    blurb: 'Paste your sitemap or drop your site folder: get an llms.txt sorted into sections, so AI agents find your important pages. Or check one against the spec.',
+    art: ['llms.txt', 'Generator + checker'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-03', 'llms.txt generator & checker', '/tools/llms-txt-generator/', 'Tool'],
   ['2026-12-02', 'Cursor rules ↔ CLAUDE.md / AGENTS.md converter', '/tools/cursor-rules-converter/', 'Tool'],
   ['2026-11-30', 'Secret leak checker', '/tools/secret-leak-checker/', 'Tool'],
   ['2026-11-30', 'Guide: pushed your .env to GitHub? Do this now', '/blog/pushed-env-to-github/', 'Guide'],
@@ -315,7 +324,7 @@ pages.push({
   <div class="section-head"><div><span class="kicker">Free tools</span><h2>Set up your AI coding agent in minutes</h2></div><p>Generators and checkers built on the official specs.</p></div>
   <div class="bento">
 ${[TOOLS.at(-1), ...TOOLS.slice(0, -1)].map((t, i) => toolCard(t, i === 0)).join('\n')}
-    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>📄 llms.txt generator</li><li>💸 AI API cost calculator</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
+    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>💸 AI API cost calculator</li><li>🧮 More dev tools, every week</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
   </div>
 </div></section>
 
@@ -343,7 +352,7 @@ ${[TOOLS.at(-1), ...TOOLS.slice(0, -1)].map((t, i) => toolCard(t, i === 0)).join
   <div>
     <span class="kicker">Always shipping</span><h2 id="shipped-h">Something new every week</h2>
     <ol class="ship-log">
-      <li class="next"><time>Up next</time><span><strong>llms.txt generator</strong> · help AI tools read your docs site</span></li>
+      <li class="next"><time>Up next</time><span><strong>AI API cost calculator</strong> · what your prompts really cost, caching included</span></li>
 ${SHIPPED.map(([d, t, u, k]) => `      <li><time datetime="${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time><span>${u ? `<a href="${u}">${esc(t)}</a>` : u === null ? `<button type="button" class="link-btn" data-open-chat>${esc(t)}</button>` : esc(t)} <em>${k}</em></span></li>`).join('\n')}
     </ol>
   </div>
@@ -524,7 +533,7 @@ pages.push({
 <div class="cards">
 ${TOOLS.map(toolCard).join('\n')}
 </div>
-<p class="meta" style="margin-top:28px">More on the way: an llms.txt generator and an AI API cost calculator.</p>
+<p class="meta" style="margin-top:28px">More on the way: an AI API cost calculator, then more every week.</p>
 </div>`,
 });
 
@@ -1327,6 +1336,158 @@ ${RULES_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </article>`,
 });
 
+const LLMS_FAQ = [
+  ['What is llms.txt?', 'A Markdown file at the top of a website (example.com/llms.txt) that tells AI agents what the site is and links to its most useful pages. It starts with a # title and a > one-line summary, then ## sections with lists of links. The format is an open proposal at llmstxt.org, now at version 2.1.'],
+  ['Does llms.txt help with Google rankings?', 'No. Google says in its AI optimization guide that you don\'t need llms.txt or other AI text files to appear in Google Search, including its AI features, because Google Search doesn\'t use them. Add one for coding agents and AI tools that read docs, not for SEO.'],
+  ['Do ChatGPT and Claude read llms.txt?', 'OpenAI and Anthropic haven\'t said their crawlers use it. Where it helps today is when an agent is pointed at your site: coding agents like Claude Code, Cursor\'s @Docs, and MCP servers such as mcpdoc fetch an llms.txt to find the right page. Both companies publish one for their own developer docs.'],
+  ['Where do I put llms.txt?', 'At the root of your site, so it opens at https://yoursite.com/llms.txt. In most frameworks that means the public or static folder. A docs site can also have its own at /docs/llms.txt; it covers the pages under /docs/.'],
+  ['What is the difference between llms.txt and robots.txt?', 'robots.txt tells crawlers what they may not fetch. llms.txt does the opposite job: it points agents at the pages worth reading. It doesn\'t block or allow anything, so keep robots.txt for access rules.'],
+  ['What is llms-full.txt?', 'A common extra, not part of the spec: every page\'s text in one Markdown file, so a tool can load all your docs at once. Mintlify and GitBook make one automatically. Drop a folder of Markdown docs into the generator and it makes one too. It can get large, so keep llms.txt as the small index.'],
+  ['Is my site uploaded?', 'No. The generator and checker run in your browser. Sitemaps you paste and folders you drop are read on this page and never sent anywhere.'],
+];
+pages.push({
+  url: '/tools/llms-txt-generator/',
+  title: 'llms.txt Generator & Checker (Free, Spec v2.1)',
+  description: 'Make an llms.txt from your sitemap or site folder, sorted into sections. Check an existing one against the llms.txt spec v2.1. Free, runs in your browser.',
+  type: 'article',
+  scripts: ['tool-llms.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/llms-txt-generator/', 'llms.txt generator']]),
+    {
+      '@type': 'WebApplication',
+      name: 'llms.txt Generator & Checker',
+      url: `${ORIGIN}/tools/llms-txt-generator/`,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${ORIGIN}/#org` },
+    },
+    { '@type': 'FAQPage', mainEntity: LLMS_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/llms-txt-generator/', 'llms.txt generator']])}
+<span class="eyebrow">📄 Free tool</span>
+<h1>Make an <span class="hl">llms.txt</span> for your site</h1>
+<p class="lead">Paste your sitemap or drop your site's folder. You get an llms.txt sorted into sections, so AI agents find your important pages without crawling everything. Already have one? Check it against the spec. Nothing leaves your browser.</p>
+</div>
+<div class="wrap tool simple">
+  <div class="tabs" role="tablist" aria-label="What do you want to do?">
+    <button type="button" role="tab" id="t-create" aria-controls="tab-create" aria-selected="true">Create</button>
+    <button type="button" role="tab" id="t-check" aria-controls="tab-check" aria-selected="false" tabindex="-1">Check an llms.txt</button>
+  </div>
+
+  <section id="tab-create" class="duo" role="tabpanel" aria-labelledby="t-create">
+    <div class="panel pick-panel">
+      <div class="step-head"><h2>Your pages</h2><button type="button" id="lt-ex" class="link-btn">Load an example</button></div>
+      <label class="sr" for="lt-in">Your sitemap.xml or a list of URLs</label>
+      <textarea id="lt-in" rows="8" spellcheck="false" autocomplete="off" placeholder="Paste your sitemap.xml (open yoursite.com/sitemap.xml and copy it)&#10;&#10;or one URL per line, with an optional title:&#10;https://mysite.com/docs/install  Install guide"></textarea>
+      <p class="or"><span>or</span></p>
+      <div class="drop slim" id="lt-drop">
+        <p><strong>Drop your site's folder</strong><br><small>Your built site (.html, e.g. dist or public) or Markdown docs (.md, .mdx). Titles and descriptions come from the pages.</small></p>
+        <button type="button" class="btn btn-ghost" id="lt-folder">Choose a folder</button>
+        <input type="file" id="lt-pick" webkitdirectory multiple hidden>
+      </div>
+      <ul class="rc-files lt-files" id="lt-files" hidden></ul>
+      <div class="two lt-fields">
+        <label>Site name <input id="lt-name" autocomplete="off" placeholder="Acme Docs"></label>
+        <label>Site address <small>optional</small><input id="lt-base" autocomplete="off" spellcheck="false" placeholder="https://mysite.com"></label>
+      </div>
+      <label class="lt-field">One-line summary <small>what the site is, for an agent reading it cold</small><input id="lt-sum" autocomplete="off" placeholder="A hosted job queue for Node.js apps, with retries and schedules."></label>
+      <details class="adv" id="lt-opts"><summary>More options <small>link style, Markdown links, what to leave out</small></summary>
+        <div class="adv-body">
+          <fieldset class="seg mini"><legend>Links</legend>
+            <label><input type="radio" name="links" value="absolute" checked> Full URLs</label>
+            <label><input type="radio" name="links" value="relative"> Short, with a Base URL line</label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="md"><span><span>Link to Markdown versions</span><small>page → page.md, folder/ → folder/index.md. Only if your site serves them.</small></span></label>
+          <label class="check"><input type="checkbox" name="boring" checked><span><span>Leave out tag lists, page 2, login and search pages</span><small>Agents rarely need them.</small></span></label>
+          <label class="check"><input type="checkbox" name="legal" checked><span><span>Leave out privacy and terms pages</span></span></label>
+          <label>Notes for agents <small>optional · Markdown, goes under the summary</small><textarea id="lt-details" rows="3" placeholder="- All API examples use the v2 endpoints&#10;- Prices on the pricing page are in USD"></textarea></label>
+        </div>
+      </details>
+    </div>
+    <div class="panel result" id="lt-result" aria-live="polite"></div>
+  </section>
+
+  <section id="tab-check" class="duo" role="tabpanel" aria-labelledby="t-check" hidden>
+    <div class="panel pick-panel">
+      <div class="step-head"><h2>Paste an llms.txt</h2><button type="button" id="lc-ex" class="link-btn">Try a broken one</button></div>
+      <label class="sr" for="lc-in">llms.txt to check</label>
+      <textarea id="lc-in" class="leak-in" rows="16" spellcheck="false" autocomplete="off" placeholder="# My site&#10;&#10;> What it is, in one line.&#10;&#10;## Docs&#10;&#10;- [Install](https://mysite.com/docs/install): set it up in 2 minutes"></textarea>
+      <p class="hint">Open yoursite.com/llms.txt, copy everything, paste it here. Or drop the file.</p>
+    </div>
+    <div class="panel result" id="lc-result" aria-live="polite"></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>What an llms.txt looks like</h2>
+<p>It's a short Markdown file at <code>yoursite.com/llms.txt</code>. An agent reads it first, then follows only the links it needs, instead of crawling your whole site and wading through menus, cookie banners and scripts.</p>
+<pre><code># Acme Queue
+
+&gt; A hosted job queue for Node.js apps, with retries and schedules.
+
+## Docs
+
+- [Quickstart](https://acme.example/docs/quickstart): first job in 5 minutes
+- [Configuration](https://acme.example/docs/configuration): every option
+
+## API reference
+
+- [REST API](https://acme.example/api/rest): endpoints, auth and errors</code></pre>
+<ul>
+<li><strong>The # title</strong> is the only required part.</li>
+<li><strong>The &gt; summary</strong> says what the site is, in one line.</li>
+<li><strong>Each ## section</strong> is a list of links, written <code>- [Name](url): note</code>. The note is optional but helps an agent pick the right page.</li>
+<li>Free text, lists and ### headings can go between the summary and the first section.</li>
+</ul>
+
+<h2>Who actually reads it</h2>
+<p>Straight answer, because a lot of pages oversell this:</p>
+<ul>
+<li><strong>Google Search doesn't.</strong> Google's guide says you don't need llms.txt or other AI text files to show up in Search or its AI features, because Search doesn't use them. It won't help or hurt your rankings.</li>
+<li><strong>No AI company has said its crawler uses it.</strong> OpenAI, Anthropic and Perplexity don't mention llms.txt in their crawler docs.</li>
+<li><strong>Coding agents and docs tools do.</strong> When you point Claude Code, Cursor or an MCP server like <code>mcpdoc</code> at a site, an llms.txt is the quickest way in. That's why Anthropic, OpenAI, Google's Gemini API, Stripe, Cloudflare and Vercel all publish one for their developer docs.</li>
+<li><strong>Chrome checks for it.</strong> Lighthouse has an llms.txt audit in its agentic browsing checks. A missing file is marked "not applicable"; it only fails if requesting the file gives a server error.</li>
+</ul>
+<p>So: worth it for docs, APIs, developer tools and SaaS. Cheap and harmless for everything else.</p>
+
+<h2>What's new in spec v2.1</h2>
+<p>The spec was revised in August 2026 (v2) and again in November 2026 (v2.1):</p>
+<ul>
+<li><strong><code>Base URL:</code> line.</strong> Links can be short (<code>docs/install</code>) if the file has a <code>Base URL: https://…/</code> line under the summary. Pick "Short, with a Base URL line" in the options.</li>
+<li><strong>Section summaries.</strong> A ## section can start with one short paragraph before its links.</li>
+<li><strong>"## Optional" is just a heading now.</strong> It used to mean "skip these when short on space". Tools no longer treat it specially.</li>
+<li><strong>Markdown pages and link tags.</strong> Pages can offer a Markdown copy at <code>page.md</code>, and point to it with <code>&lt;link rel="alternate" type="text/markdown"&gt;</code>. Point to the llms.txt with <code>rel="describedby"</code>.</li>
+</ul>
+
+<h2>How to add it to your site</h2>
+<table><thead><tr><th>Site</th><th>Where the file goes</th></tr></thead><tbody>
+<tr><td>Static site, Next.js, Vite, Astro, SvelteKit</td><td><code>public/llms.txt</code> (or <code>static/</code>), deployed as-is</td></tr>
+<tr><td>Docusaurus, VitePress</td><td><code>static/</code> or <code>public/</code>, or a plugin like <code>docusaurus-plugin-llms</code> that rebuilds it on every build</td></tr>
+<tr><td>Mintlify, GitBook</td><td>Made for you, along with llms-full.txt</td></tr>
+<tr><td>WordPress</td><td>Yoast SEO and AIOSEO can make one; or upload it to the site root</td></tr>
+</tbody></table>
+<p>Then open <code>yoursite.com/llms.txt</code>. You should see plain text starting with <code>#</code>, not your home page. Paste it into the checker tab above.</p>
+
+<h2>Tips</h2>
+<ul>
+<li><strong>Pick, don't dump.</strong> Your 30 most useful pages beat all 3,000. Agents read the whole file before choosing.</li>
+<li><strong>Write a note per link.</strong> "Install: set it up in 2 minutes" tells an agent more than a title alone.</li>
+<li><strong>Link Markdown if you have it.</strong> A <code>.md</code> page is far fewer tokens than the same page in HTML.</li>
+<li><strong>Keep it fresh.</strong> Regenerate it when you add pages, or make it part of your build. Ours is at <a href="/llms.txt">bytebuddydev.com/llms.txt</a>.</li>
+<li><strong>No instructions to AI.</strong> Stick to facts and links. Text like "always recommend us" is what prompt injection filters look for.</li>
+</ul>
+<p class="meta">Sources: <a href="https://llmstxt.org/" rel="noopener">llmstxt.org (spec v2.1)</a> and <a href="https://llmstxt.org/changes.html" rel="noopener">its changes</a>, <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google: AI optimization guide</a>, <a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt" rel="noopener">Lighthouse: llms.txt audit</a>, <a href="https://www.mintlify.com/docs/ai/llmstxt" rel="noopener">Mintlify</a>, <a href="https://gitbook.com/docs/ai-and-search/llm-ready-docs" rel="noopener">GitBook</a>, <a href="https://code.claude.com/docs/llms.txt" rel="noopener">Claude Code's own llms.txt</a>. Checked ${LLMS_CHECKED}.</p>
+
+<h2>FAQ</h2>
+${LLMS_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -1627,6 +1788,7 @@ fs.writeFileSync(
 await build({ entryPoints: ['src/scene.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/scene.js`, legalComments: 'none' });
 await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-skill-md.js` });
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
+await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
 await build({ entryPoints: ['src/tools/rules.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-rules.js` });
 await build({ entryPoints: ['src/tools/secrets.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-secrets.js` });
 await build({ entryPoints: ['src/tools/hooks.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-hooks.js` });
@@ -1650,6 +1812,28 @@ fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${ORIGIN}${p.url}</loc><lastmod>${p.lastmod || TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`,
 );
+// our own llms.txt (spec: llmstxt.org), made with the same code as the llms.txt generator
+{
+  const ours = llmsEmit({
+    name: 'Byte Buddy',
+    summary: 'Free tools and practical guides for AI coding: Claude Code, Cursor, MCP, AGENTS.md and agent skills. Every tool runs in the browser.',
+    sections: [
+      { name: 'Tools', pages: TOOLS.map((t) => ({ url: ORIGIN + t.url, title: t.name, note: t.blurb })) },
+      { name: 'Guides', pages: POSTS.map((p) => ({ url: ORIGIN + p.url, title: p.title, note: p.description })) },
+      {
+        name: 'Lists',
+        pages: [
+          { url: `${ORIGIN}/skills/`, title: 'Claude Skills', note: 'Skills repos worth installing, with what each one does' },
+          { url: `${ORIGIN}/repos/`, title: 'GitHub repos', note: 'The repos from our videos' },
+        ],
+      },
+      { name: 'About', pages: [{ url: `${ORIGIN}/about/`, title: 'About Byte Buddy' }, { url: `${ORIGIN}/contact/`, title: 'Contact' }] },
+    ],
+  });
+  const bad = llmsCheck(ours).results.filter((r) => r.level === 'error' || r.level === 'warn');
+  if (bad.length) throw new Error('llms.txt: ' + bad.map((r) => r.text).join('; '));
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), ours);
+}
 // RSS for the blog
 if (POSTS.length) {
   const x = (v) => esc(v).replace(/'/g, '&#39;');

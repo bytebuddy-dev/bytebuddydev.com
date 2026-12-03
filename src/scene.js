@@ -490,7 +490,7 @@ function start() {
 
     if (mood !== 'idle' && now > moodUntil) mood = 'idle';
     const activeMood = mood !== 'idle' ? mood : flying ? 'flying' : 'idle';
-    const pose = POSES[activeMood];
+    const pose = POSES[activeMood] || POSES.idle;
 
     const bob = reduceMotion ? 0 : Math.sin(now * 2) * 0.05 + (flying ? Math.sin(now * 4) * 0.12 : 0);
     root.position.set(pos.x, pos.y + dropY * (scl || 1), 0);
