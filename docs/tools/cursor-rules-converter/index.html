@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cursor Rules to CLAUDE.md &amp; AGENTS.md Converter (Free)</title>
+<meta name="description" content="Convert Cursor rules (.mdc, .cursorrules) to CLAUDE.md, AGENTS.md, Copilot or Windsurf rules, and back. Keeps globs and rule types. Free, in your browser.">
+<link rel="canonical" href="https://bytebuddydev.com/tools/cursor-rules-converter/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cursor Rules to CLAUDE.md &amp; AGENTS.md Converter (Free)">
+<meta property="og:description" content="Convert Cursor rules (.mdc, .cursorrules) to CLAUDE.md, AGENTS.md, Copilot or Windsurf rules, and back. Keeps globs and rule types. Free, in your browser.">
+<meta property="og:url" content="https://bytebuddydev.com/tools/cursor-rules-converter/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mx7dc59t">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://bytebuddydev.com/tools/"},{"@type":"ListItem","position":3,"name":"Cursor rules converter","item":"https://bytebuddydev.com/tools/cursor-rules-converter/"}]},{"@type":"WebApplication","name":"AI Rules Converter: Cursor, Claude Code, AGENTS.md, Copilot, Windsurf","url":"https://bytebuddydev.com/tools/cursor-rules-converter/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://bytebuddydev.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert Cursor rules to CLAUDE.md?","acceptedAnswer":{"@type":"Answer","text":"Drop your .cursor/rules folder (or paste one .mdc file) into the converter and pick Claude Code. Always-on rules go into CLAUDE.md, rules with globs become .claude/rules files with a paths list, and \"apply intelligently\" rules become skills that Claude loads when their description fits. Download the zip and unzip it in your project's top folder."}},{"@type":"Question","name":"What about my old .cursorrules file?","acceptedAnswer":{"@type":"Answer","text":"Cursor calls .cursorrules legacy and says it will be deprecated. Paste it here and pick Cursor to get a .cursor/rules/project-rules.mdc with alwaysApply: true, or pick AGENTS.md to make it readable by every agent."}},{"@type":"Question","name":"Should I use AGENTS.md or CLAUDE.md?","acceptedAnswer":{"@type":"Answer","text":"Both, but write the rules once. Put them in AGENTS.md, which Codex, Cursor, Copilot, Windsurf and most other agents read, and make CLAUDE.md the single line @AGENTS.md so Claude Code reads the same rules. Picking AGENTS.md in the converter gives you both files."}},{"@type":"Question","name":"Does Cursor read CLAUDE.md?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cursor reads a CLAUDE.md in the project root the same way it reads AGENTS.md, and always applies it. It does not read .claude/rules or skills, so convert those."}},{"@type":"Question","name":"What happens to rules that only apply to some files?","acceptedAnswer":{"@type":"Answer","text":"Cursor (globs), Claude Code (paths), Copilot (applyTo) and Windsurf (trigger: glob) all support them, and the converter keeps the patterns. AGENTS.md has no globs: a rule for one folder becomes a nested AGENTS.md in that folder, and anything else becomes a section of the main file that says which files it is for."}},{"@type":"Question","name":"Why did some rules become skills?","acceptedAnswer":{"@type":"Answer","text":"Claude Code has no \"apply intelligently\" or manual rule. Skills are the closest match: Claude reads each skill's description and loads it when it fits, and a skill with disable-model-invocation: true only runs when you type /name."}},{"@type":"Question","name":"Is my code uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The converter runs in your browser. Files you paste, drop or pick are read on this page and never sent anywhere."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap page-hero"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Cursor rules converter</nav>
+<span class="eyebrow">🔁 Free tool</span>
+<h1>Move your AI rules <span class="hl">between tools</span></h1>
+<p class="lead">Cursor rules to CLAUDE.md, AGENTS.md to Cursor, Copilot to Windsurf: drop your rules folder, pick the tool you're moving to, download the files. Globs and rule types come along. Nothing leaves your browser.</p>
+</div>
+<div id="tool" class="wrap tool simple">
+  <section class="duo" aria-label="Rules converter">
+    <div class="panel pick-panel">
+      <div class="step-head"><h2>Your rules</h2><button type="button" id="rc-ex" class="link-btn">Load an example</button></div>
+      <div class="drop slim" id="rc-drop">
+        <p><strong>Drop your project folder or rule files here</strong><br><small>We pick out .cursor/rules, CLAUDE.md, AGENTS.md, .claude/rules, .github/instructions and .windsurf/rules</small></p>
+        <button type="button" class="btn btn-ghost" id="rc-folder">Choose a folder</button>
+        <input type="file" id="rc-pick" webkitdirectory multiple hidden>
+      </div>
+      <ul class="rc-files" id="rc-files" hidden></ul>
+      <p class="or"><span>or paste one file</span></p>
+      <label class="sr" for="rc-name">File name</label>
+      <input id="rc-name" class="rc-name" type="text" spellcheck="false" autocomplete="off" placeholder="File name (optional), e.g. .cursor/rules/react.mdc">
+      <label class="sr" for="rc-in">Rules file contents</label>
+      <textarea id="rc-in" rows="12" spellcheck="false" autocomplete="off" placeholder="---&#10;description: React conventions&#10;globs: src/**/*.tsx&#10;alwaysApply: false&#10;---&#10;&#10;- Function components only"></textarea>
+    </div>
+    <div class="panel result" id="rc-result" aria-live="polite"></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>📖 The guide · 4 min read</span></div>
+
+<div class="wrap guide-layout"><article class="article guide" id="guide">
+<h2 id="why-rules-don-t-just-copy-over">Why rules don't just copy over</h2>
+<p>Every AI coding tool reads a rules file, and every tool wants it in a different place, with different settings at the top. A Cursor rule that only applies to <code>*.tsx</code> files uses <code>globs</code>; in Claude Code the same idea is called <code>paths</code>, in Copilot <code>applyTo</code>, and in Windsurf <code>trigger: glob</code>. Copy the file over as it is and the new tool either ignores the settings or applies the rule everywhere.</p>
+<p>The converter reads what each rule <em>means</em> (always on, for some files, when relevant, or only when asked) and writes it the way the other tool expects. When the other tool has no equivalent, it picks the closest one and tells you what changed.</p>
+
+<h2 id="the-four-kinds-of-rules">The four kinds of rules</h2>
+<table class="wide"><thead><tr><th>Kind</th><th>Cursor</th><th>Claude Code</th><th>Copilot</th><th>Windsurf</th><th>AGENTS.md</th></tr></thead><tbody>
+<tr><td><strong>Always on</strong></td><td><code>alwaysApply: true</code></td><td>CLAUDE.md, or a rule without <code>paths</code></td><td><code>copilot-instructions.md</code></td><td><code>trigger: always_on</code></td><td>The whole file</td></tr>
+<tr><td><strong>For some files</strong></td><td><code>globs</code></td><td><code>.claude/rules</code> with <code>paths</code></td><td><code>applyTo</code></td><td><code>trigger: glob</code></td><td>A nested AGENTS.md in that folder</td></tr>
+<tr><td><strong>When relevant</strong></td><td><code>description</code> only</td><td>A skill (Claude reads its description)</td><td>None: always on</td><td><code>trigger: model_decision</code></td><td>None: a section</td></tr>
+<tr><td><strong>Only when asked</strong></td><td>No globs or description (you @-mention it)</td><td>A manual-only skill (you type <code>/name</code>)</td><td>None: always on</td><td><code>trigger: manual</code></td><td>None: a section</td></tr>
+</tbody></table>
+
+<h2 id="where-each-tool-keeps-its-rules">Where each tool keeps its rules</h2>
+<table><thead><tr><th>Tool</th><th>Files</th></tr></thead><tbody>
+<tr><td>Cursor</td><td><code>.cursor/rules/*.mdc</code> (subfolders allowed). <code>.cursorrules</code> is legacy. Also reads <code>AGENTS.md</code> and a root <code>CLAUDE.md</code>.</td></tr>
+<tr><td>Claude Code</td><td><code>CLAUDE.md</code> (or <code>.claude/CLAUDE.md</code>), <code>.claude/rules/*.md</code>, skills in <code>.claude/skills/&lt;name&gt;/SKILL.md</code>. Reads <code>AGENTS.md</code> only when there's no CLAUDE.md, or through <code>@AGENTS.md</code>.</td></tr>
+<tr><td>GitHub Copilot</td><td><code>.github/copilot-instructions.md</code> and <code>.github/instructions/*.instructions.md</code>. The coding agent and Copilot CLI also read <code>AGENTS.md</code>.</td></tr>
+<tr><td>Windsurf</td><td><code>.windsurf/rules/*.md</code> (the app is now Devin Desktop, which also reads <code>.devin/rules</code>). Max 12,000 characters per file.</td></tr>
+<tr><td>Codex, Jules, Zed, Aider and most others</td><td><code>AGENTS.md</code>, one per folder if you like. The closest one to the file being edited wins.</td></tr>
+</tbody></table>
+
+<h2 id="the-setup-that-works-everywhere">The setup that works everywhere</h2>
+<p>If your team uses more than one tool, don't keep five copies of the same rules. Write them once:</p>
+<ol>
+<li>Put your shared rules in <strong><code>AGENTS.md</code></strong>. Codex, Cursor, Copilot's agent, Windsurf and many more read it.</li>
+<li>Make <strong><code>CLAUDE.md</code></strong> one line: <code>@AGENTS.md</code>. Claude Code reads it and follows the import.</li>
+<li>Keep tool-specific extras (Cursor rules with globs, Claude skills) in each tool's own folder.</li>
+</ol>
+<p>Pick <strong>AGENTS.md</strong> in the converter and you get both files. More on why in <a href="/blog/agents-md-vs-claude-md/">AGENTS.md vs CLAUDE.md</a>, or start from scratch with the <a href="/tools/agents-md-generator/">AGENTS.md generator</a>.</p>
+
+<h2 id="keep-rules-short">Keep rules short</h2>
+<ul>
+<li>Anthropic suggests under 200 lines per CLAUDE.md, and Cursor under 500 lines per rule. Every always-on line is read on every task.</li>
+<li>Move long, topic-specific instructions into rules for those files, or into a skill that loads only when needed.</li>
+<li>The converter warns when a file is over a tool's limit.</li>
+</ul>
+<p class="meta">Sources: <a href="https://docs.grok.com/build/agents-window/rules" rel="noopener">Cursor rules</a> (Cursor's docs now live at docs.grok.com), <a href="https://code.claude.com/docs/en/memory" rel="noopener">Claude Code: memory and rules</a>, <a href="https://code.claude.com/docs/en/skills" rel="noopener">Claude Code: skills</a>, <a href="https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions" rel="noopener">GitHub Copilot: repository instructions</a>, <a href="https://docs.devin.ai/desktop/cascade/memories" rel="noopener">Windsurf / Devin Desktop: rules</a>, <a href="https://agents.md/" rel="noopener">agents.md</a>. Checked December 2026.</p>
+
+<div class="faq-head"><span class="kicker">Quick answers</span><h2 id="faq">FAQ</h2><p>7 questions people ask. Click one to open it.</p></div><div class="faq-list"><details class="faq-item"><summary><h3 id="how-do-i-convert-cursor-rules-to-claude-md">How do I convert Cursor rules to CLAUDE.md?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Drop your .cursor/rules folder (or paste one .mdc file) into the converter and pick Claude Code. Always-on rules go into CLAUDE.md, rules with globs become .claude/rules files with a paths list, and &quot;apply intelligently&quot; rules become skills that Claude loads when their description fits. Download the zip and unzip it in your project's top folder.</p></div></details><details class="faq-item"><summary><h3 id="what-about-my-old-cursorrules-file">What about my old .cursorrules file?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Cursor calls .cursorrules legacy and says it will be deprecated. Paste it here and pick Cursor to get a .cursor/rules/project-rules.mdc with alwaysApply: true, or pick AGENTS.md to make it readable by every agent.</p></div></details><details class="faq-item"><summary><h3 id="should-i-use-agents-md-or-claude-md">Should I use AGENTS.md or CLAUDE.md?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Both, but write the rules once. Put them in AGENTS.md, which Codex, Cursor, Copilot, Windsurf and most other agents read, and make CLAUDE.md the single line @AGENTS.md so Claude Code reads the same rules. Picking AGENTS.md in the converter gives you both files.</p></div></details><details class="faq-item"><summary><h3 id="does-cursor-read-claude-md">Does Cursor read CLAUDE.md?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. Cursor reads a CLAUDE.md in the project root the same way it reads AGENTS.md, and always applies it. It does not read .claude/rules or skills, so convert those.</p></div></details><details class="faq-item"><summary><h3 id="what-happens-to-rules-that-only-apply-to-some-files">What happens to rules that only apply to some files?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Cursor (globs), Claude Code (paths), Copilot (applyTo) and Windsurf (trigger: glob) all support them, and the converter keeps the patterns. AGENTS.md has no globs: a rule for one folder becomes a nested AGENTS.md in that folder, and anything else becomes a section of the main file that says which files it is for.</p></div></details><details class="faq-item"><summary><h3 id="why-did-some-rules-become-skills">Why did some rules become skills?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Claude Code has no &quot;apply intelligently&quot; or manual rule. Skills are the closest match: Claude reads each skill's description and loads it when it fits, and a skill with disable-model-invocation: true only runs when you type /name.</p></div></details><details class="faq-item"><summary><h3 id="is-my-code-uploaded">Is my code uploaded?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>No. The converter runs in your browser. Files you paste, drop or pick are read on this page and never sent anywhere.</p></div></details></div>
+</article><aside class="guide-side"><nav class="guide-toc" aria-label="In this guide"><p class="toc-h">In this guide <small>4 min read</small></p><ol><li><a href="#why-rules-don-t-just-copy-over"><span>01</span>Why rules don't just copy over</a></li><li><a href="#the-four-kinds-of-rules"><span>02</span>The four kinds of rules</a></li><li><a href="#where-each-tool-keeps-its-rules"><span>03</span>Where each tool keeps its rules</a></li><li><a href="#the-setup-that-works-everywhere"><span>04</span>The setup that works everywhere</a></li><li><a href="#keep-rules-short"><span>05</span>Keep rules short</a></li><li><a href="#faq"><span>?</span>FAQ</a></li></ol><a class="toc-top" href="#tool">↑ Back to the tool</a></nav></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mx7dc59t"></script>
+<script type="module" src="/assets/chat.js?v=mx7dc59t"></script>
+<script type="module" src="/assets/tool-rules.js?v=mx7dc59t"></script>
+</body>
+</html>

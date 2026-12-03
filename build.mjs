@@ -16,6 +16,7 @@ import hlJs from 'highlight.js/lib/languages/javascript';
 import { SERVERS as MCP_SERVERS, CHECKED as MCP_CHECKED } from './src/tools/mcp-servers.js';
 import { CHECKED as HOOKS_CHECKED } from './src/tools/hooks-recipes.js';
 import { RULES as SECRET_RULES } from './src/tools/secret-rules.js';
+import { CHECKED as RULES_CHECKED } from './src/tools/rules-convert.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
 const ORIGIN = 'https://bytebuddydev.com';
@@ -223,12 +224,20 @@ const TOOLS = [
     blurb: 'Paste code or a .env, or scan a whole folder: see which API keys and passwords would end up on GitHub, and where to revoke them. Nothing leaves your browser.',
     art: ['.env', 'Leak checker'],
   },
+  {
+    url: '/tools/cursor-rules-converter/',
+    name: 'Cursor rules ↔ CLAUDE.md converter',
+    short: 'Rules converter',
+    blurb: 'Move your AI rules between Cursor, Claude Code, AGENTS.md, Copilot and Windsurf. Drop the folder, pick a tool, download the files. Globs and rule types come along.',
+    art: ['.mdc → .md', 'Rules converter'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-02', 'Cursor rules ↔ CLAUDE.md / AGENTS.md converter', '/tools/cursor-rules-converter/', 'Tool'],
   ['2026-11-30', 'Secret leak checker', '/tools/secret-leak-checker/', 'Tool'],
   ['2026-11-30', 'Guide: pushed your .env to GitHub? Do this now', '/blog/pushed-env-to-github/', 'Guide'],
   ['2026-11-27', 'Claude Code hooks generator & checker', '/tools/claude-code-hooks-generator/', 'Tool'],
@@ -306,7 +315,7 @@ pages.push({
   <div class="section-head"><div><span class="kicker">Free tools</span><h2>Set up your AI coding agent in minutes</h2></div><p>Generators and checkers built on the official specs.</p></div>
   <div class="bento">
 ${[TOOLS.at(-1), ...TOOLS.slice(0, -1)].map((t, i) => toolCard(t, i === 0)).join('\n')}
-    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>🔁 Cursor rules ↔ CLAUDE.md converter</li><li>📄 llms.txt generator</li><li>💸 AI API cost calculator</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
+    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>📄 llms.txt generator</li><li>💸 AI API cost calculator</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
   </div>
 </div></section>
 
@@ -334,7 +343,7 @@ ${[TOOLS.at(-1), ...TOOLS.slice(0, -1)].map((t, i) => toolCard(t, i === 0)).join
   <div>
     <span class="kicker">Always shipping</span><h2 id="shipped-h">Something new every week</h2>
     <ol class="ship-log">
-      <li class="next"><time>Up next</time><span><strong>Cursor rules ↔ CLAUDE.md converter</strong> · move your rules between Cursor, Claude Code and AGENTS.md</span></li>
+      <li class="next"><time>Up next</time><span><strong>llms.txt generator</strong> · help AI tools read your docs site</span></li>
 ${SHIPPED.map(([d, t, u, k]) => `      <li><time datetime="${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time><span>${u ? `<a href="${u}">${esc(t)}</a>` : u === null ? `<button type="button" class="link-btn" data-open-chat>${esc(t)}</button>` : esc(t)} <em>${k}</em></span></li>`).join('\n')}
     </ol>
   </div>
@@ -515,7 +524,7 @@ pages.push({
 <div class="cards">
 ${TOOLS.map(toolCard).join('\n')}
 </div>
-<p class="meta" style="margin-top:28px">More on the way: a Cursor rules ↔ CLAUDE.md converter, an llms.txt generator and an AI API cost calculator.</p>
+<p class="meta" style="margin-top:28px">More on the way: an llms.txt generator and an AI API cost calculator.</p>
 </div>`,
 });
 
@@ -1217,6 +1226,107 @@ ${LEAK_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </article>`,
 });
 
+const RULES_FAQ = [
+  ['How do I convert Cursor rules to CLAUDE.md?', 'Drop your .cursor/rules folder (or paste one .mdc file) into the converter and pick Claude Code. Always-on rules go into CLAUDE.md, rules with globs become .claude/rules files with a paths list, and "apply intelligently" rules become skills that Claude loads when their description fits. Download the zip and unzip it in your project\'s top folder.'],
+  ['What about my old .cursorrules file?', 'Cursor calls .cursorrules legacy and says it will be deprecated. Paste it here and pick Cursor to get a .cursor/rules/project-rules.mdc with alwaysApply: true, or pick AGENTS.md to make it readable by every agent.'],
+  ['Should I use AGENTS.md or CLAUDE.md?', 'Both, but write the rules once. Put them in AGENTS.md, which Codex, Cursor, Copilot, Windsurf and most other agents read, and make CLAUDE.md the single line @AGENTS.md so Claude Code reads the same rules. Picking AGENTS.md in the converter gives you both files.'],
+  ['Does Cursor read CLAUDE.md?', 'Yes. Cursor reads a CLAUDE.md in the project root the same way it reads AGENTS.md, and always applies it. It does not read .claude/rules or skills, so convert those.'],
+  ['What happens to rules that only apply to some files?', 'Cursor (globs), Claude Code (paths), Copilot (applyTo) and Windsurf (trigger: glob) all support them, and the converter keeps the patterns. AGENTS.md has no globs: a rule for one folder becomes a nested AGENTS.md in that folder, and anything else becomes a section of the main file that says which files it is for.'],
+  ['Why did some rules become skills?', 'Claude Code has no "apply intelligently" or manual rule. Skills are the closest match: Claude reads each skill\'s description and loads it when it fits, and a skill with disable-model-invocation: true only runs when you type /name.'],
+  ['Is my code uploaded?', 'No. The converter runs in your browser. Files you paste, drop or pick are read on this page and never sent anywhere.'],
+];
+pages.push({
+  url: '/tools/cursor-rules-converter/',
+  title: 'Cursor Rules to CLAUDE.md & AGENTS.md Converter (Free)',
+  description: 'Convert Cursor rules (.mdc, .cursorrules) to CLAUDE.md, AGENTS.md, Copilot or Windsurf rules, and back. Keeps globs and rule types. Free, in your browser.',
+  type: 'article',
+  scripts: ['tool-rules.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/cursor-rules-converter/', 'Cursor rules converter']]),
+    {
+      '@type': 'WebApplication',
+      name: 'AI Rules Converter: Cursor, Claude Code, AGENTS.md, Copilot, Windsurf',
+      url: `${ORIGIN}/tools/cursor-rules-converter/`,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${ORIGIN}/#org` },
+    },
+    { '@type': 'FAQPage', mainEntity: RULES_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/cursor-rules-converter/', 'Cursor rules converter']])}
+<span class="eyebrow">🔁 Free tool</span>
+<h1>Move your AI rules <span class="hl">between tools</span></h1>
+<p class="lead">Cursor rules to CLAUDE.md, AGENTS.md to Cursor, Copilot to Windsurf: drop your rules folder, pick the tool you're moving to, download the files. Globs and rule types come along. Nothing leaves your browser.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="duo" aria-label="Rules converter">
+    <div class="panel pick-panel">
+      <div class="step-head"><h2>Your rules</h2><button type="button" id="rc-ex" class="link-btn">Load an example</button></div>
+      <div class="drop slim" id="rc-drop">
+        <p><strong>Drop your project folder or rule files here</strong><br><small>We pick out .cursor/rules, CLAUDE.md, AGENTS.md, .claude/rules, .github/instructions and .windsurf/rules</small></p>
+        <button type="button" class="btn btn-ghost" id="rc-folder">Choose a folder</button>
+        <input type="file" id="rc-pick" webkitdirectory multiple hidden>
+      </div>
+      <ul class="rc-files" id="rc-files" hidden></ul>
+      <p class="or"><span>or paste one file</span></p>
+      <label class="sr" for="rc-name">File name</label>
+      <input id="rc-name" class="rc-name" type="text" spellcheck="false" autocomplete="off" placeholder="File name (optional), e.g. .cursor/rules/react.mdc">
+      <label class="sr" for="rc-in">Rules file contents</label>
+      <textarea id="rc-in" rows="12" spellcheck="false" autocomplete="off" placeholder="---&#10;description: React conventions&#10;globs: src/**/*.tsx&#10;alwaysApply: false&#10;---&#10;&#10;- Function components only"></textarea>
+    </div>
+    <div class="panel result" id="rc-result" aria-live="polite"></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>Why rules don't just copy over</h2>
+<p>Every AI coding tool reads a rules file, and every tool wants it in a different place, with different settings at the top. A Cursor rule that only applies to <code>*.tsx</code> files uses <code>globs</code>; in Claude Code the same idea is called <code>paths</code>, in Copilot <code>applyTo</code>, and in Windsurf <code>trigger: glob</code>. Copy the file over as it is and the new tool either ignores the settings or applies the rule everywhere.</p>
+<p>The converter reads what each rule <em>means</em> (always on, for some files, when relevant, or only when asked) and writes it the way the other tool expects. When the other tool has no equivalent, it picks the closest one and tells you what changed.</p>
+
+<h2>The four kinds of rules</h2>
+<table class="wide"><thead><tr><th>Kind</th><th>Cursor</th><th>Claude Code</th><th>Copilot</th><th>Windsurf</th><th>AGENTS.md</th></tr></thead><tbody>
+<tr><td><strong>Always on</strong></td><td><code>alwaysApply: true</code></td><td>CLAUDE.md, or a rule without <code>paths</code></td><td><code>copilot-instructions.md</code></td><td><code>trigger: always_on</code></td><td>The whole file</td></tr>
+<tr><td><strong>For some files</strong></td><td><code>globs</code></td><td><code>.claude/rules</code> with <code>paths</code></td><td><code>applyTo</code></td><td><code>trigger: glob</code></td><td>A nested AGENTS.md in that folder</td></tr>
+<tr><td><strong>When relevant</strong></td><td><code>description</code> only</td><td>A skill (Claude reads its description)</td><td>None: always on</td><td><code>trigger: model_decision</code></td><td>None: a section</td></tr>
+<tr><td><strong>Only when asked</strong></td><td>No globs or description (you @-mention it)</td><td>A manual-only skill (you type <code>/name</code>)</td><td>None: always on</td><td><code>trigger: manual</code></td><td>None: a section</td></tr>
+</tbody></table>
+
+<h2>Where each tool keeps its rules</h2>
+<table><thead><tr><th>Tool</th><th>Files</th></tr></thead><tbody>
+<tr><td>Cursor</td><td><code>.cursor/rules/*.mdc</code> (subfolders allowed). <code>.cursorrules</code> is legacy. Also reads <code>AGENTS.md</code> and a root <code>CLAUDE.md</code>.</td></tr>
+<tr><td>Claude Code</td><td><code>CLAUDE.md</code> (or <code>.claude/CLAUDE.md</code>), <code>.claude/rules/*.md</code>, skills in <code>.claude/skills/&lt;name&gt;/SKILL.md</code>. Reads <code>AGENTS.md</code> only when there's no CLAUDE.md, or through <code>@AGENTS.md</code>.</td></tr>
+<tr><td>GitHub Copilot</td><td><code>.github/copilot-instructions.md</code> and <code>.github/instructions/*.instructions.md</code>. The coding agent and Copilot CLI also read <code>AGENTS.md</code>.</td></tr>
+<tr><td>Windsurf</td><td><code>.windsurf/rules/*.md</code> (the app is now Devin Desktop, which also reads <code>.devin/rules</code>). Max 12,000 characters per file.</td></tr>
+<tr><td>Codex, Jules, Zed, Aider and most others</td><td><code>AGENTS.md</code>, one per folder if you like. The closest one to the file being edited wins.</td></tr>
+</tbody></table>
+
+<h2>The setup that works everywhere</h2>
+<p>If your team uses more than one tool, don't keep five copies of the same rules. Write them once:</p>
+<ol>
+<li>Put your shared rules in <strong><code>AGENTS.md</code></strong>. Codex, Cursor, Copilot's agent, Windsurf and many more read it.</li>
+<li>Make <strong><code>CLAUDE.md</code></strong> one line: <code>@AGENTS.md</code>. Claude Code reads it and follows the import.</li>
+<li>Keep tool-specific extras (Cursor rules with globs, Claude skills) in each tool's own folder.</li>
+</ol>
+<p>Pick <strong>AGENTS.md</strong> in the converter and you get both files. More on why in <a href="/blog/agents-md-vs-claude-md/">AGENTS.md vs CLAUDE.md</a>, or start from scratch with the <a href="/tools/agents-md-generator/">AGENTS.md generator</a>.</p>
+
+<h2>Keep rules short</h2>
+<ul>
+<li>Anthropic suggests under 200 lines per CLAUDE.md, and Cursor under 500 lines per rule. Every always-on line is read on every task.</li>
+<li>Move long, topic-specific instructions into rules for those files, or into a skill that loads only when needed.</li>
+<li>The converter warns when a file is over a tool's limit.</li>
+</ul>
+<p class="meta">Sources: <a href="https://docs.grok.com/build/agents-window/rules" rel="noopener">Cursor rules</a> (Cursor's docs now live at docs.grok.com), <a href="https://code.claude.com/docs/en/memory" rel="noopener">Claude Code: memory and rules</a>, <a href="https://code.claude.com/docs/en/skills" rel="noopener">Claude Code: skills</a>, <a href="https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions" rel="noopener">GitHub Copilot: repository instructions</a>, <a href="https://docs.devin.ai/desktop/cascade/memories" rel="noopener">Windsurf / Devin Desktop: rules</a>, <a href="https://agents.md/" rel="noopener">agents.md</a>. Checked ${RULES_CHECKED}.</p>
+
+<h2>FAQ</h2>
+${RULES_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -1517,6 +1627,7 @@ fs.writeFileSync(
 await build({ entryPoints: ['src/scene.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/scene.js`, legalComments: 'none' });
 await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-skill-md.js` });
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
+await build({ entryPoints: ['src/tools/rules.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-rules.js` });
 await build({ entryPoints: ['src/tools/secrets.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-secrets.js` });
 await build({ entryPoints: ['src/tools/hooks.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-hooks.js` });
 await build({ entryPoints: ['src/tools/agents-md.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-agents-md.js` });
