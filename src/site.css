@@ -358,7 +358,7 @@ main .tool-grid { padding: 0; }
 .panel label.check { flex-direction: row; align-items: flex-start; gap: 12px; font-weight: 700; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; }
 .panel label.check input { width: 20px; height: 20px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--yellow); }
 .panel label.check > span { display: flex; flex-direction: column; gap: 4px; }
-.panel input:not([type]), .panel input[type=text], .panel textarea, .panel select {
+.panel input:not([type]), .panel input[type=text], .panel input[type=number], .panel textarea, .panel select {
   font: 15px/1.5 var(--body); color: var(--ink); background: var(--field); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%; resize: vertical;
 }
 .panel textarea#val-in { font-family: var(--mono); font-size: 14px; }
@@ -1037,3 +1037,44 @@ html, body { overflow-x: clip; }
 .lt-nudge { margin: 0; font-size: 14px; color: var(--ink-soft); padding: 9px 12px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--line); }
 .lt-outline .lt-o-title { margin: 0; font: 700 18px var(--display, var(--body)); }
 .lt-outline .lt-o-sum { margin: 0; font-size: 14px; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+/* ---- AI API cost calculator ---- */
+.cc-fields { margin-top: 14px; }
+.cc-field small, .cc-pick small { font-weight: 500; color: var(--ink-soft); }
+.cc-hint { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+.cc-field input { font-variant-numeric: tabular-nums; }
+.cc-presets { margin: 4px 0 0; }
+.cc-count-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 0; }
+#cc-count { font-weight: 700; }
+.cc-pick { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
+.cc-pick select { font: 700 16px var(--body); padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); max-width: 100%; }
+.cc-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin: 6px 0 0; }
+.cc-big div { display: flex; flex-direction: column; }
+.cc-big span { font: 800 22px var(--display, var(--body)); font-variant-numeric: tabular-nums; }
+.cc-big .cc-num { font-size: clamp(38px, 6vw, 52px); line-height: 1; color: var(--yellow); }
+.cc-big small { color: var(--ink-soft); font-size: 13.5px; }
+.cc-sub { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.cc-bar { display: flex; height: 14px; border-radius: 99px; overflow: hidden; gap: 2px; background: var(--line); }
+.cc-bar span { display: block; min-width: 4px; }
+.cc-fresh { background: #4f8cff; }
+.cc-read { background: #34c77b; }
+.cc-write { background: #b57bff; }
+.cc-out { background: #ffb020; }
+.cc-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; }
+.cc-legend li { display: flex; align-items: center; gap: 6px; }
+.cc-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.cc-notes { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-soft); }
+.cc-notes li + li { margin-top: 4px; }
+.cc-h { margin: 6px 0 0; font-size: 17px; }
+.cc-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.cc-table th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); padding: 6px 8px; }
+.cc-table td { padding: 8px; border-top: 1px solid var(--line); vertical-align: middle; font-variant-numeric: tabular-nums; }
+.cc-table td small { display: block; color: var(--ink-soft); font-size: 12.5px; }
+.cc-table tbody tr { cursor: pointer; }
+.cc-table tbody tr:hover, .cc-table tbody tr:focus-visible { background: rgba(255, 212, 0, 0.06); outline: none; }
+.cc-table tr.on { background: rgba(255, 212, 0, 0.12); }
+.cc-table tr.on td:first-child { box-shadow: inset 3px 0 0 var(--yellow); }
+.cc-row-bar { display: block; height: 6px; border-radius: 99px; background: var(--line); margin-bottom: 4px; min-width: 70px; }
+.cc-row-bar i { display: block; height: 100%; border-radius: 99px; background: var(--yellow); }
+.cc-tier { display: block; color: var(--ink-soft); font-size: 12.5px; }
+@media (max-width: 560px) { .cc-hide { display: none; } }

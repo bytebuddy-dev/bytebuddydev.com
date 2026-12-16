@@ -18,6 +18,7 @@ import { CHECKED as HOOKS_CHECKED } from './src/tools/hooks-recipes.js';
 import { RULES as SECRET_RULES } from './src/tools/secret-rules.js';
 import { CHECKED as RULES_CHECKED } from './src/tools/rules-convert.js';
 import { CHECKED as LLMS_CHECKED, emit as llmsEmit, check as llmsCheck } from './src/tools/llms-txt.js';
+import { MODELS as COST_MODELS, PROVIDERS as COST_PROVIDERS, TIERS as COST_TIERS, PRESETS as COST_PRESETS, DEFAULTS as COST_DEFAULTS, CHECKED as COST_CHECKED, CHECKED_MONTH as COST_CHECKED_MONTH } from './src/tools/ai-cost.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
 const ORIGIN = 'https://bytebuddydev.com';
@@ -239,12 +240,22 @@ const TOOLS = [
     blurb: 'Paste your sitemap or drop your site folder: get an llms.txt sorted into sections, so AI agents find your important pages. Or check one against the spec.',
     art: ['llms.txt', 'Generator + checker'],
   },
+  {
+    url: '/tools/ai-api-cost-calculator/',
+    name: 'AI API cost calculator',
+    short: 'AI cost calculator',
+    blurb: 'What your Claude, OpenAI or Gemini app costs per month, with prompt caching and batch discounts worked in. Compare the same workload on every model.',
+    art: ['$ / month', 'Cost calculator'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-16', 'AI API cost calculator (Claude, OpenAI, Gemini)', '/tools/ai-api-cost-calculator/', 'Tool'],
+  ['2026-12-14', 'Guide: does llms.txt actually do anything?', '/blog/does-llms-txt-work/', 'Guide'],
+  ['2026-12-14', 'Guide: moving from Cursor to Claude Code', '/blog/cursor-rules-to-claude-code/', 'Guide'],
   ['2026-12-03', 'llms.txt generator & checker', '/tools/llms-txt-generator/', 'Tool'],
   ['2026-12-02', 'Cursor rules ↔ CLAUDE.md / AGENTS.md converter', '/tools/cursor-rules-converter/', 'Tool'],
   ['2026-11-30', 'Secret leak checker', '/tools/secret-leak-checker/', 'Tool'],
@@ -324,7 +335,7 @@ pages.push({
   <div class="section-head"><div><span class="kicker">Free tools</span><h2>Set up your AI coding agent in minutes</h2></div><p>Generators and checkers built on the official specs.</p></div>
   <div class="bento">
 ${[TOOLS.at(-1), ...TOOLS.slice(0, -1)].map((t, i) => toolCard(t, i === 0)).join('\n')}
-    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>💸 AI API cost calculator</li><li>🧮 More dev tools, every week</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
+    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>📝 New guides, twice a week</li><li>🧮 A new dev tool every week or two</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
   </div>
 </div></section>
 
@@ -352,7 +363,7 @@ ${[TOOLS.at(-1), ...TOOLS.slice(0, -1)].map((t, i) => toolCard(t, i === 0)).join
   <div>
     <span class="kicker">Always shipping</span><h2 id="shipped-h">Something new every week</h2>
     <ol class="ship-log">
-      <li class="next"><time>Up next</time><span><strong>AI API cost calculator</strong> · what your prompts really cost, caching included</span></li>
+      <li class="next"><time>Up next</time><span><strong>More guides</strong> · two a week, each checked against the official docs</span></li>
 ${SHIPPED.map(([d, t, u, k]) => `      <li><time datetime="${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time><span>${u ? `<a href="${u}">${esc(t)}</a>` : u === null ? `<button type="button" class="link-btn" data-open-chat>${esc(t)}</button>` : esc(t)} <em>${k}</em></span></li>`).join('\n')}
     </ol>
   </div>
@@ -533,7 +544,7 @@ pages.push({
 <div class="cards">
 ${TOOLS.map(toolCard).join('\n')}
 </div>
-<p class="meta" style="margin-top:28px">More on the way: an AI API cost calculator, then more every week.</p>
+<p class="meta" style="margin-top:28px">More on the way: a new tool every week or two.</p>
 </div>`,
 });
 
@@ -1488,6 +1499,146 @@ ${LLMS_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </article>`,
 });
 
+const COST_FAQ = [
+  ['How much does the Claude API cost?', 'Claude prices per million tokens, checked ' + COST_CHECKED + ': Claude Haiku 5.5 is $0.10 input and $0.50 output, Claude Sonnet 5.5 is $2 and $10, Claude Opus 5.5 is $4 and $20, and Claude Fable 5.2 is $8 and $40. Cache reads cost much less: $0.10 on Sonnet 5.5 and $0.20 on Opus 5.5. The Batch API halves every price.'],
+  ['What is a token?', 'A piece of text the model reads or writes. In English, one token is roughly 4 characters or three quarters of a word, so 1,000 tokens is about 750 words. Code and other languages often use more tokens per word. Each provider counts tokens slightly differently.'],
+  ['Why is output so much more expensive than input?', 'Every provider charges about 4 to 8 times more for output, because the model writes output one token at a time. That makes long answers and heavy thinking the expensive part. Asking for shorter answers is often the biggest saving.'],
+  ['Do thinking tokens cost money?', 'Yes. Thinking or reasoning tokens are billed as output tokens on Claude, OpenAI and Gemini, even when you never see them. A reasoning model can spend thousands of tokens thinking before a short answer, so measure real requests before trusting an estimate.'],
+  ['How does prompt caching save money?', 'When the start of your prompt (system prompt, documents, tool list) is the same on every request, the provider can keep it and charge a small "cache read" price instead of the full input price. Cached reads cost 0.025× to 0.1× of normal input. Writing to the cache costs a bit more than normal input once (1.25× for Claude and the newest OpenAI models), so it pays off from the second request.'],
+  ['Is the Batch API worth it?', 'For jobs nobody is waiting on, yes. Anthropic, OpenAI and Google all take 50% off for batch requests, which come back within 24 hours. Good fits: tagging or summarizing thousands of items, nightly reports, evaluations. Not for chat.'],
+  ['Are these prices exact?', 'They are the standard prices from each provider\'s official pricing page, checked ' + COST_CHECKED + '. Your real bill can differ: regional processing, priority or fast modes, tools like web search, images and audio, and taxes are not included. Check your provider\'s usage page for the real numbers.'],
+];
+const priceRows = (p) =>
+  COST_MODELS.filter((m) => m.p === p)
+    .map((m) => `<tr><td>${esc(m.name)}<small class="cc-tier">${esc(COST_TIERS[m.tier])}</small></td><td>$${m.in}</td><td>$${m.read}</td><td>$${m.out}</td></tr>`)
+    .join('');
+const priceTable = (p, label) => `<h3>${label}</h3>
+<table><thead><tr><th>Model</th><th>Input</th><th>Cached input</th><th>Output</th></tr></thead><tbody>${priceRows(p)}</tbody></table>`;
+const ccNum = (name, label, value, hint = '') => `<label class="cc-field"><span>${label}${hint ? ` <small>${hint}</small>` : ''}</span><input type="number" name="${name}" min="0" step="any" inputmode="numeric" value="${value}"></label>`;
+pages.push({
+  url: '/tools/ai-api-cost-calculator/',
+  title: 'AI API Cost Calculator: Claude, OpenAI & Gemini (with Caching)',
+  description: 'Estimate your monthly Claude, OpenAI or Gemini API bill, with prompt caching and batch discounts worked in. Compare every model. Prices checked ' + COST_CHECKED_MONTH + '.',
+  type: 'article',
+  scripts: ['tool-cost.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/ai-api-cost-calculator/', 'AI API cost calculator']]),
+    {
+      '@type': 'WebApplication',
+      name: 'AI API Cost Calculator',
+      url: `${ORIGIN}/tools/ai-api-cost-calculator/`,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${ORIGIN}/#org` },
+    },
+    { '@type': 'FAQPage', mainEntity: COST_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/ai-api-cost-calculator/', 'AI API cost calculator']])}
+<span class="eyebrow">💸 Free tool</span>
+<h1>What will your AI app <span class="hl">really cost?</span></h1>
+<p class="lead">Describe your workload once. See the monthly bill on Claude, OpenAI or Gemini, with prompt caching and batch discounts worked in, and the same workload on every model. Prices checked ${esc(COST_CHECKED)}.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="duo" aria-label="AI API cost calculator">
+    <form class="panel pick-panel" id="cc-form">
+      <div class="step-head"><h2>Your workload</h2></div>
+      <div class="chips cc-presets" id="cc-presets" role="group" aria-label="Examples">${COST_PRESETS.map((p, i) => `<button type="button" class="chip${i === 0 ? ' on' : ''}" data-preset="${p.id}">${esc(p.name)}</button>`).join('')}</div>
+      <div class="two cc-fields">
+        ${ccNum('perDay', 'Requests per day', COST_DEFAULTS.perDay)}
+        ${ccNum('output', 'Output tokens', COST_DEFAULTS.output, 'per request')}
+        ${ccNum('input', 'Input tokens', COST_DEFAULTS.input, 'per request')}
+        ${ccNum('cached', 'Same every time', COST_DEFAULTS.cached, 'cacheable')}
+      </div>
+      <p class="hint cc-hint"><strong>Input</strong> is everything you send. <strong>Same every time</strong> is the part that never changes, like the system prompt, documents and tool list.</p>
+      <details class="adv" id="cc-tokens"><summary>Not sure how many tokens? <small>paste your prompt to count</small></summary>
+        <div class="adv-body">
+          <label class="sr" for="cc-text">Your system prompt or document</label>
+          <textarea id="cc-text" rows="5" spellcheck="false" placeholder="Paste your system prompt or a typical document"></textarea>
+          <p class="cc-count-row"><span id="cc-count"></span> <button type="button" class="btn btn-ghost" id="cc-use">Use as the part that's the same every time</button></p>
+          <p class="hint">Rough count: about 4 characters per token. Counted in your browser.</p>
+        </div>
+      </details>
+      <details class="adv" id="cc-opts"><summary>More options <small>caching, batch, which providers</small></summary>
+        <div class="adv-body">
+          <label class="check"><input type="checkbox" name="cacheOn" checked><span><span>Prompt caching</span><small>The repeated part is read from cache at a lower price.</small></span></label>
+          ${ccNum('hit', 'Cache hit rate', COST_DEFAULTS.hit, '% of requests that reuse the cache')}
+          <fieldset class="seg mini"><legend>Cache lifetime</legend>
+            <label><input type="radio" name="ttl" value="0" checked> Short (5 min Claude, 30 min OpenAI)</label>
+            <label><input type="radio" name="ttl" value="1"> Long (1 h Claude, 12 h OpenAI)</label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="batch"><span><span>Batch API</span><small>Half price, results within 24 hours. For jobs nobody waits on.</small></span></label>
+          <fieldset class="seg mini"><legend>Providers</legend>
+            ${Object.entries(COST_PROVIDERS).map(([k, v]) => `<label><input type="checkbox" name="prov" value="${k}" checked> ${esc(v.name)}</label>`).join('')}
+          </fieldset>
+          <label class="check"><input type="checkbox" name="older"><span><span>Show previous-generation models</span><small>Claude Opus 4.8, GPT-4o mini and others still in use</small></span></label>
+        </div>
+      </details>
+    </form>
+    <div class="panel result" id="cc-result" aria-live="polite"><div class="res-empty"><span>💸</span><p>Loading the calculator…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>How the cost is worked out</h2>
+<p>Every AI API bills by the <strong>token</strong>, a piece of text about 4 characters long. You pay one price for tokens you send (input) and a higher price for tokens the model writes (output). For each request the calculator adds up:</p>
+<ul>
+<li><strong>New input:</strong> the part of the prompt that changes each time, like the user's question, at the input price.</li>
+<li><strong>Cache reads:</strong> the repeated part (system prompt, documents, tool list) when it's already cached, at the much lower cached-input price.</li>
+<li><strong>Cache writes:</strong> the repeated part when it isn't cached yet. Claude and the newest OpenAI models charge 1.25× input for this with the short cache lifetime.</li>
+<li><strong>Output:</strong> everything the model writes, thinking included, at the output price.</li>
+</ul>
+<p>Then it multiplies by requests per day and 30 days. Batch halves everything.</p>
+
+<h2>API prices per 1M tokens</h2>
+<p>Standard prices in US dollars, from each provider's official pricing page, checked ${esc(COST_CHECKED)}.</p>
+${priceTable('anthropic', 'Anthropic (Claude)')}
+<p>Claude Haiku 5.5 costs more for prompts over 100,000 tokens ($0.50 input, $2.50 output). Other current Claude models charge the same rate across their full 1M-token context.</p>
+${priceTable('openai', 'OpenAI')}
+<p>OpenAI's GPT-6 models and GPT-5.5 charge more once a prompt is over 272,000 tokens: roughly double for input and 1.5× for output, for the whole request.</p>
+${priceTable('google', 'Google (Gemini)')}
+<p>Gemini 3.8 Flash doubles on January 1, 2027, to $1.50 input and $7.50 output. Gemini's output prices include thinking tokens.</p>
+
+<h2>Prompt caching, with real numbers</h2>
+<p>If every request starts with the same 10,000-token system prompt, you're paying for those 10,000 tokens again and again. Caching lets the provider keep that part and charge a fraction for it:</p>
+<table><thead><tr><th></th><th>Claude</th><th>OpenAI (GPT-5.6 and newer)</th><th>Gemini</th></tr></thead><tbody>
+<tr><td>Cache read</td><td>0.025× to 0.1× input</td><td>About 0.05× to 0.1× input</td><td>About 0.05× to 0.1× input</td></tr>
+<tr><td>Cache write</td><td>1.25× (5 min) or 2× (1 hour)</td><td>1.25× (30 min) or 2.5× (12 hours)</td><td>No extra charge today; 1.25× on Gemini 4 from Jan 12, 2027</td></tr>
+<tr><td>Shortest prompt that caches</td><td>512 tokens on current models (up to 4,096 on older ones)</td><td>1,024 tokens</td><td>See Google's caching docs</td></tr>
+<tr><td>How to turn it on</td><td><code>cache_control</code> on the request</td><td>Automatic, or explicit breakpoints</td><td>Automatic on Gemini 4 models</td></tr>
+</tbody></table>
+<p>Example: Claude Sonnet 5.5, a 10,000-token system prompt, 1,000 requests a day. Without caching that part costs $20 a day. With caching and a 90% hit rate it's about $3.40 a day: $0.90 in cache reads and $2.50 in writes. That's roughly $500 a month saved on one prompt.</p>
+<p>Caching only works on the <strong>start</strong> of the prompt, and only if it's byte-for-byte the same. Put fixed instructions and documents first and the user's question last. A timestamp at the top of your system prompt breaks the cache on every request.</p>
+
+<h2>Five ways to cut your bill</h2>
+<ol>
+<li><strong>Cache the repeated part.</strong> Usually the biggest win for chatbots, agents and Q&amp;A over documents.</li>
+<li><strong>Use a smaller model where it's good enough.</strong> Tagging, routing and short summaries rarely need the top model. The table above shows the same job running for a tenth of the price or less.</li>
+<li><strong>Ask for shorter answers.</strong> Output costs 4 to 8 times more than input. "Answer in 3 sentences" is free to add.</li>
+<li><strong>Batch what can wait.</strong> 50% off on all three providers for work that can come back within 24 hours.</li>
+<li><strong>Trim the context.</strong> Send the 3 most relevant document chunks, not all 30. Every input token on every request adds up.</li>
+</ol>
+<p>Building with Claude Code? Our <a href="/blog/claude-code-hooks-examples/">hooks guide</a> and <a href="/tools/agents-md-generator/">CLAUDE.md generator</a> help keep the context it reads short.</p>
+
+<h2>Why your real bill might differ</h2>
+<ul>
+<li><strong>Thinking tokens.</strong> Reasoning models bill their thinking as output. One request can use thousands of tokens you never see.</li>
+<li><strong>Tool definitions count as input.</strong> Every tool or MCP server you connect adds its description to every request.</li>
+<li><strong>Agents send the conversation again on every turn.</strong> A 20-step agent run sends a growing prompt 20 times. That's why caching matters so much for agents.</li>
+<li><strong>Extras aren't included:</strong> web search, images, audio, fast or priority modes, regional processing (often +10%) and taxes.</li>
+</ul>
+<p>After a day of real traffic, compare with your provider's usage page and adjust the numbers here.</p>
+<p class="meta">Sources: <a href="${COST_PROVIDERS.anthropic.url}" rel="noopener">Anthropic pricing</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="noopener">Claude prompt caching</a>, <a href="${COST_PROVIDERS.openai.url}" rel="noopener">OpenAI pricing</a>, <a href="https://developers.openai.com/api/docs/guides/prompt-caching" rel="noopener">OpenAI prompt caching</a>, <a href="${COST_PROVIDERS.google.url}" rel="noopener">Gemini API pricing</a>. Checked ${esc(COST_CHECKED)}.</p>
+
+<h2>FAQ</h2>
+${COST_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -1789,6 +1940,7 @@ await build({ entryPoints: ['src/scene.js'], bundle: true, minify: true, format:
 await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-skill-md.js` });
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
+await build({ entryPoints: ['src/tools/cost.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-cost.js` });
 await build({ entryPoints: ['src/tools/rules.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-rules.js` });
 await build({ entryPoints: ['src/tools/secrets.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-secrets.js` });
 await build({ entryPoints: ['src/tools/hooks.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-hooks.js` });

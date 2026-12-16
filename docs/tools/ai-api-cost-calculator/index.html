@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AI API Cost Calculator: Claude, OpenAI &amp; Gemini (with Caching)</title>
+<meta name="description" content="Estimate your monthly Claude, OpenAI or Gemini API bill, with prompt caching and batch discounts worked in. Compare every model. Prices checked December 2026.">
+<link rel="canonical" href="https://bytebuddydev.com/tools/ai-api-cost-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI API Cost Calculator: Claude, OpenAI &amp; Gemini (with Caching)">
+<meta property="og:description" content="Estimate your monthly Claude, OpenAI or Gemini API bill, with prompt caching and batch discounts worked in. Compare every model. Prices checked December 2026.">
+<meta property="og:url" content="https://bytebuddydev.com/tools/ai-api-cost-calculator/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxq4i8x4">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://bytebuddydev.com/tools/"},{"@type":"ListItem","position":3,"name":"AI API cost calculator","item":"https://bytebuddydev.com/tools/ai-api-cost-calculator/"}]},{"@type":"WebApplication","name":"AI API Cost Calculator","url":"https://bytebuddydev.com/tools/ai-api-cost-calculator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://bytebuddydev.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does the Claude API cost?","acceptedAnswer":{"@type":"Answer","text":"Claude prices per million tokens, checked December 16, 2026: Claude Haiku 5.5 is $0.10 input and $0.50 output, Claude Sonnet 5.5 is $2 and $10, Claude Opus 5.5 is $4 and $20, and Claude Fable 5.2 is $8 and $40. Cache reads cost much less: $0.10 on Sonnet 5.5 and $0.20 on Opus 5.5. The Batch API halves every price."}},{"@type":"Question","name":"What is a token?","acceptedAnswer":{"@type":"Answer","text":"A piece of text the model reads or writes. In English, one token is roughly 4 characters or three quarters of a word, so 1,000 tokens is about 750 words. Code and other languages often use more tokens per word. Each provider counts tokens slightly differently."}},{"@type":"Question","name":"Why is output so much more expensive than input?","acceptedAnswer":{"@type":"Answer","text":"Every provider charges about 4 to 8 times more for output, because the model writes output one token at a time. That makes long answers and heavy thinking the expensive part. Asking for shorter answers is often the biggest saving."}},{"@type":"Question","name":"Do thinking tokens cost money?","acceptedAnswer":{"@type":"Answer","text":"Yes. Thinking or reasoning tokens are billed as output tokens on Claude, OpenAI and Gemini, even when you never see them. A reasoning model can spend thousands of tokens thinking before a short answer, so measure real requests before trusting an estimate."}},{"@type":"Question","name":"How does prompt caching save money?","acceptedAnswer":{"@type":"Answer","text":"When the start of your prompt (system prompt, documents, tool list) is the same on every request, the provider can keep it and charge a small \"cache read\" price instead of the full input price. Cached reads cost 0.025× to 0.1× of normal input. Writing to the cache costs a bit more than normal input once (1.25× for Claude and the newest OpenAI models), so it pays off from the second request."}},{"@type":"Question","name":"Is the Batch API worth it?","acceptedAnswer":{"@type":"Answer","text":"For jobs nobody is waiting on, yes. Anthropic, OpenAI and Google all take 50% off for batch requests, which come back within 24 hours. Good fits: tagging or summarizing thousands of items, nightly reports, evaluations. Not for chat."}},{"@type":"Question","name":"Are these prices exact?","acceptedAnswer":{"@type":"Answer","text":"They are the standard prices from each provider's official pricing page, checked December 16, 2026. Your real bill can differ: regional processing, priority or fast modes, tools like web search, images and audio, and taxes are not included. Check your provider's usage page for the real numbers."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap page-hero"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / AI API cost calculator</nav>
+<span class="eyebrow">💸 Free tool</span>
+<h1>What will your AI app <span class="hl">really cost?</span></h1>
+<p class="lead">Describe your workload once. See the monthly bill on Claude, OpenAI or Gemini, with prompt caching and batch discounts worked in, and the same workload on every model. Prices checked December 16, 2026.</p>
+</div>
+<div id="tool" class="wrap tool simple">
+  <section class="duo" aria-label="AI API cost calculator">
+    <form class="panel pick-panel" id="cc-form">
+      <div class="step-head"><h2>Your workload</h2></div>
+      <div class="chips cc-presets" id="cc-presets" role="group" aria-label="Examples"><button type="button" class="chip on" data-preset="chat">Support chatbot</button><button type="button" class="chip" data-preset="rag">Q&amp;A over docs</button><button type="button" class="chip" data-preset="agent">Coding agent</button><button type="button" class="chip" data-preset="classify">Tag 10k items</button></div>
+      <div class="two cc-fields">
+        <label class="cc-field"><span>Requests per day</span><input type="number" name="perDay" min="0" step="any" inputmode="numeric" value="2000"></label>
+        <label class="cc-field"><span>Output tokens <small>per request</small></span><input type="number" name="output" min="0" step="any" inputmode="numeric" value="400"></label>
+        <label class="cc-field"><span>Input tokens <small>per request</small></span><input type="number" name="input" min="0" step="any" inputmode="numeric" value="3000"></label>
+        <label class="cc-field"><span>Same every time <small>cacheable</small></span><input type="number" name="cached" min="0" step="any" inputmode="numeric" value="2000"></label>
+      </div>
+      <p class="hint cc-hint"><strong>Input</strong> is everything you send. <strong>Same every time</strong> is the part that never changes, like the system prompt, documents and tool list.</p>
+      <details class="adv" id="cc-tokens"><summary>Not sure how many tokens? <small>paste your prompt to count</small></summary>
+        <div class="adv-body">
+          <label class="sr" for="cc-text">Your system prompt or document</label>
+          <textarea id="cc-text" rows="5" spellcheck="false" placeholder="Paste your system prompt or a typical document"></textarea>
+          <p class="cc-count-row"><span id="cc-count"></span> <button type="button" class="btn btn-ghost" id="cc-use">Use as the part that's the same every time</button></p>
+          <p class="hint">Rough count: about 4 characters per token. Counted in your browser.</p>
+        </div>
+      </details>
+      <details class="adv" id="cc-opts"><summary>More options <small>caching, batch, which providers</small></summary>
+        <div class="adv-body">
+          <label class="check"><input type="checkbox" name="cacheOn" checked><span><span>Prompt caching</span><small>The repeated part is read from cache at a lower price.</small></span></label>
+          <label class="cc-field"><span>Cache hit rate <small>% of requests that reuse the cache</small></span><input type="number" name="hit" min="0" step="any" inputmode="numeric" value="90"></label>
+          <fieldset class="seg mini"><legend>Cache lifetime</legend>
+            <label><input type="radio" name="ttl" value="0" checked> Short (5 min Claude, 30 min OpenAI)</label>
+            <label><input type="radio" name="ttl" value="1"> Long (1 h Claude, 12 h OpenAI)</label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="batch"><span><span>Batch API</span><small>Half price, results within 24 hours. For jobs nobody waits on.</small></span></label>
+          <fieldset class="seg mini"><legend>Providers</legend>
+            <label><input type="checkbox" name="prov" value="anthropic" checked> Anthropic</label><label><input type="checkbox" name="prov" value="openai" checked> OpenAI</label><label><input type="checkbox" name="prov" value="google" checked> Google</label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="older"><span><span>Show previous-generation models</span><small>Claude Opus 4.8, GPT-4o mini and others still in use</small></span></label>
+        </div>
+      </details>
+    </form>
+    <div class="panel result" id="cc-result" aria-live="polite"><div class="res-empty"><span>💸</span><p>Loading the calculator…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>📖 The guide · 6 min read</span></div>
+
+<div class="wrap guide-layout"><article class="article guide" id="guide">
+<h2 id="how-the-cost-is-worked-out">How the cost is worked out</h2>
+<p>Every AI API bills by the <strong>token</strong>, a piece of text about 4 characters long. You pay one price for tokens you send (input) and a higher price for tokens the model writes (output). For each request the calculator adds up:</p>
+<ul>
+<li><strong>New input:</strong> the part of the prompt that changes each time, like the user's question, at the input price.</li>
+<li><strong>Cache reads:</strong> the repeated part (system prompt, documents, tool list) when it's already cached, at the much lower cached-input price.</li>
+<li><strong>Cache writes:</strong> the repeated part when it isn't cached yet. Claude and the newest OpenAI models charge 1.25× input for this with the short cache lifetime.</li>
+<li><strong>Output:</strong> everything the model writes, thinking included, at the output price.</li>
+</ul>
+<p>Then it multiplies by requests per day and 30 days. Batch halves everything.</p>
+
+<h2 id="api-prices-per-1m-tokens">API prices per 1M tokens</h2>
+<p>Standard prices in US dollars, from each provider's official pricing page, checked December 16, 2026.</p>
+<h3>Anthropic (Claude)</h3>
+<table><thead><tr><th>Model</th><th>Input</th><th>Cached input</th><th>Output</th></tr></thead><tbody><tr><td>Claude Fable 5.2<small class="cc-tier">Most capable</small></td><td>$8</td><td>$0.2</td><td>$40</td></tr><tr><td>Claude Opus 5.5<small class="cc-tier">Most capable</small></td><td>$4</td><td>$0.2</td><td>$20</td></tr><tr><td>Claude Sonnet 5.5<small class="cc-tier">Balanced</small></td><td>$2</td><td>$0.1</td><td>$10</td></tr><tr><td>Claude Haiku 5.5<small class="cc-tier">Fast and cheap</small></td><td>$0.1</td><td>$0.01</td><td>$0.5</td></tr><tr><td>Claude Opus 4.8<small class="cc-tier">Previous generation</small></td><td>$5</td><td>$0.5</td><td>$25</td></tr><tr><td>Claude Sonnet 4.6<small class="cc-tier">Previous generation</small></td><td>$3</td><td>$0.3</td><td>$15</td></tr><tr><td>Claude Haiku 4.5<small class="cc-tier">Previous generation</small></td><td>$1</td><td>$0.1</td><td>$5</td></tr></tbody></table>
+<p>Claude Haiku 5.5 costs more for prompts over 100,000 tokens ($0.50 input, $2.50 output). Other current Claude models charge the same rate across their full 1M-token context.</p>
+<h3>OpenAI</h3>
+<table><thead><tr><th>Model</th><th>Input</th><th>Cached input</th><th>Output</th></tr></thead><tbody><tr><td>GPT-6.3 Astra<small class="cc-tier">Most capable</small></td><td>$8</td><td>$0.4</td><td>$40</td></tr><tr><td>GPT-6.2 Sol<small class="cc-tier">Balanced</small></td><td>$2</td><td>$0.1</td><td>$10</td></tr><tr><td>GPT-6.1 Terra<small class="cc-tier">Balanced</small></td><td>$1</td><td>$0.05</td><td>$5</td></tr><tr><td>GPT-6 Luna<small class="cc-tier">Fast and cheap</small></td><td>$0.1</td><td>$0.01</td><td>$0.5</td></tr><tr><td>GPT-5.5<small class="cc-tier">Previous generation</small></td><td>$5</td><td>$0.5</td><td>$30</td></tr><tr><td>GPT-5.4 mini<small class="cc-tier">Previous generation</small></td><td>$0.75</td><td>$0.075</td><td>$4.5</td></tr><tr><td>GPT-4o mini<small class="cc-tier">Previous generation</small></td><td>$0.15</td><td>$0.075</td><td>$0.6</td></tr></tbody></table>
+<p>OpenAI's GPT-6 models and GPT-5.5 charge more once a prompt is over 272,000 tokens: roughly double for input and 1.5× for output, for the whole request.</p>
+<h3>Google (Gemini)</h3>
+<table><thead><tr><th>Model</th><th>Input</th><th>Cached input</th><th>Output</th></tr></thead><tbody><tr><td>Gemini 4 Carbon<small class="cc-tier">Most capable</small></td><td>$4</td><td>$0.2</td><td>$20</td></tr><tr><td>Gemini 4 Neon<small class="cc-tier">Balanced</small></td><td>$3</td><td>$0.15</td><td>$15</td></tr><tr><td>Gemini 3.8 Flash<small class="cc-tier">Fast and cheap</small></td><td>$0.75</td><td>$0.075</td><td>$3.75</td></tr><tr><td>Gemini 3.5 Flash-Lite<small class="cc-tier">Fast and cheap</small></td><td>$0.3</td><td>$0.03</td><td>$2.5</td></tr></tbody></table>
+<p>Gemini 3.8 Flash doubles on January 1, 2027, to $1.50 input and $7.50 output. Gemini's output prices include thinking tokens.</p>
+
+<h2 id="prompt-caching-with-real-numbers">Prompt caching, with real numbers</h2>
+<p>If every request starts with the same 10,000-token system prompt, you're paying for those 10,000 tokens again and again. Caching lets the provider keep that part and charge a fraction for it:</p>
+<table><thead><tr><th></th><th>Claude</th><th>OpenAI (GPT-5.6 and newer)</th><th>Gemini</th></tr></thead><tbody>
+<tr><td>Cache read</td><td>0.025× to 0.1× input</td><td>About 0.05× to 0.1× input</td><td>About 0.05× to 0.1× input</td></tr>
+<tr><td>Cache write</td><td>1.25× (5 min) or 2× (1 hour)</td><td>1.25× (30 min) or 2.5× (12 hours)</td><td>No extra charge today; 1.25× on Gemini 4 from Jan 12, 2027</td></tr>
+<tr><td>Shortest prompt that caches</td><td>512 tokens on current models (up to 4,096 on older ones)</td><td>1,024 tokens</td><td>See Google's caching docs</td></tr>
+<tr><td>How to turn it on</td><td><code>cache_control</code> on the request</td><td>Automatic, or explicit breakpoints</td><td>Automatic on Gemini 4 models</td></tr>
+</tbody></table>
+<p>Example: Claude Sonnet 5.5, a 10,000-token system prompt, 1,000 requests a day. Without caching that part costs $20 a day. With caching and a 90% hit rate it's about $3.40 a day: $0.90 in cache reads and $2.50 in writes. That's roughly $500 a month saved on one prompt.</p>
+<p>Caching only works on the <strong>start</strong> of the prompt, and only if it's byte-for-byte the same. Put fixed instructions and documents first and the user's question last. A timestamp at the top of your system prompt breaks the cache on every request.</p>
+
+<h2 id="five-ways-to-cut-your-bill">Five ways to cut your bill</h2>
+<ol>
+<li><strong>Cache the repeated part.</strong> Usually the biggest win for chatbots, agents and Q&amp;A over documents.</li>
+<li><strong>Use a smaller model where it's good enough.</strong> Tagging, routing and short summaries rarely need the top model. The table above shows the same job running for a tenth of the price or less.</li>
+<li><strong>Ask for shorter answers.</strong> Output costs 4 to 8 times more than input. "Answer in 3 sentences" is free to add.</li>
+<li><strong>Batch what can wait.</strong> 50% off on all three providers for work that can come back within 24 hours.</li>
+<li><strong>Trim the context.</strong> Send the 3 most relevant document chunks, not all 30. Every input token on every request adds up.</li>
+</ol>
+<p>Building with Claude Code? Our <a href="/blog/claude-code-hooks-examples/">hooks guide</a> and <a href="/tools/agents-md-generator/">CLAUDE.md generator</a> help keep the context it reads short.</p>
+
+<h2 id="why-your-real-bill-might-differ">Why your real bill might differ</h2>
+<ul>
+<li><strong>Thinking tokens.</strong> Reasoning models bill their thinking as output. One request can use thousands of tokens you never see.</li>
+<li><strong>Tool definitions count as input.</strong> Every tool or MCP server you connect adds its description to every request.</li>
+<li><strong>Agents send the conversation again on every turn.</strong> A 20-step agent run sends a growing prompt 20 times. That's why caching matters so much for agents.</li>
+<li><strong>Extras aren't included:</strong> web search, images, audio, fast or priority modes, regional processing (often +10%) and taxes.</li>
+</ul>
+<p>After a day of real traffic, compare with your provider's usage page and adjust the numbers here.</p>
+<p class="meta">Sources: <a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic pricing</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="noopener">Claude prompt caching</a>, <a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI pricing</a>, <a href="https://developers.openai.com/api/docs/guides/prompt-caching" rel="noopener">OpenAI prompt caching</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener">Gemini API pricing</a>. Checked December 16, 2026.</p>
+
+<div class="faq-head"><span class="kicker">Quick answers</span><h2 id="faq">FAQ</h2><p>7 questions people ask. Click one to open it.</p></div><div class="faq-list"><details class="faq-item"><summary><h3 id="how-much-does-the-claude-api-cost">How much does the Claude API cost?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Claude prices per million tokens, checked December 16, 2026: Claude Haiku 5.5 is $0.10 input and $0.50 output, Claude Sonnet 5.5 is $2 and $10, Claude Opus 5.5 is $4 and $20, and Claude Fable 5.2 is $8 and $40. Cache reads cost much less: $0.10 on Sonnet 5.5 and $0.20 on Opus 5.5. The Batch API halves every price.</p></div></details><details class="faq-item"><summary><h3 id="what-is-a-token">What is a token?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>A piece of text the model reads or writes. In English, one token is roughly 4 characters or three quarters of a word, so 1,000 tokens is about 750 words. Code and other languages often use more tokens per word. Each provider counts tokens slightly differently.</p></div></details><details class="faq-item"><summary><h3 id="why-is-output-so-much-more-expensive-than-input">Why is output so much more expensive than input?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Every provider charges about 4 to 8 times more for output, because the model writes output one token at a time. That makes long answers and heavy thinking the expensive part. Asking for shorter answers is often the biggest saving.</p></div></details><details class="faq-item"><summary><h3 id="do-thinking-tokens-cost-money">Do thinking tokens cost money?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. Thinking or reasoning tokens are billed as output tokens on Claude, OpenAI and Gemini, even when you never see them. A reasoning model can spend thousands of tokens thinking before a short answer, so measure real requests before trusting an estimate.</p></div></details><details class="faq-item"><summary><h3 id="how-does-prompt-caching-save-money">How does prompt caching save money?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>When the start of your prompt (system prompt, documents, tool list) is the same on every request, the provider can keep it and charge a small &quot;cache read&quot; price instead of the full input price. Cached reads cost 0.025× to 0.1× of normal input. Writing to the cache costs a bit more than normal input once (1.25× for Claude and the newest OpenAI models), so it pays off from the second request.</p></div></details><details class="faq-item"><summary><h3 id="is-the-batch-api-worth-it">Is the Batch API worth it?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>For jobs nobody is waiting on, yes. Anthropic, OpenAI and Google all take 50% off for batch requests, which come back within 24 hours. Good fits: tagging or summarizing thousands of items, nightly reports, evaluations. Not for chat.</p></div></details><details class="faq-item"><summary><h3 id="are-these-prices-exact">Are these prices exact?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>They are the standard prices from each provider's official pricing page, checked December 16, 2026. Your real bill can differ: regional processing, priority or fast modes, tools like web search, images and audio, and taxes are not included. Check your provider's usage page for the real numbers.</p></div></details></div>
+</article><aside class="guide-side"><nav class="guide-toc" aria-label="In this guide"><p class="toc-h">In this guide <small>6 min read</small></p><ol><li><a href="#how-the-cost-is-worked-out"><span>01</span>How the cost is worked out</a></li><li><a href="#api-prices-per-1m-tokens"><span>02</span>API prices per 1M tokens</a></li><li><a href="#prompt-caching-with-real-numbers"><span>03</span>Prompt caching, with real numbers</a></li><li><a href="#five-ways-to-cut-your-bill"><span>04</span>Five ways to cut your bill</a></li><li><a href="#why-your-real-bill-might-differ"><span>05</span>Why your real bill might differ</a></li><li><a href="#faq"><span>?</span>FAQ</a></li></ol><a class="toc-top" href="#tool">↑ Back to the tool</a></nav></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxq4i8x4"></script>
+<script type="module" src="/assets/chat.js?v=mxq4i8x4"></script>
+<script type="module" src="/assets/tool-cost.js?v=mxq4i8x4"></script>
+</body>
+</html>

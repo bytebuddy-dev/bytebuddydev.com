@@ -11,6 +11,7 @@
 - [Secret leak checker](https://bytebuddydev.com/tools/secret-leak-checker/): Paste code or a .env, or scan a whole folder: see which API keys and passwords would end up on GitHub, and where to revoke them. Nothing leaves your browser.
 - [Cursor rules ↔ CLAUDE.md converter](https://bytebuddydev.com/tools/cursor-rules-converter/): Move your AI rules between Cursor, Claude Code, AGENTS.md, Copilot and Windsurf. Drop the folder, pick a tool, download the files. Globs and rule types come along.
 - [llms.txt generator & checker](https://bytebuddydev.com/tools/llms-txt-generator/): Paste your sitemap or drop your site folder: get an llms.txt sorted into sections, so AI agents find your important pages. Or check one against the spec.
+- [AI API cost calculator](https://bytebuddydev.com/tools/ai-api-cost-calculator/): What your Claude, OpenAI or Gemini app costs per month, with prompt caching and batch discounts worked in. Compare the same workload on every model.
 
 ## Guides
 
