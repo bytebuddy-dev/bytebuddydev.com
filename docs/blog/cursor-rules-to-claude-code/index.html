@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Moving From Cursor to Claude Code? Bring Your Rules With You</title>
+<meta name="description" content="Your .cursor/rules and .cursorrules don't work in Claude Code as-is. Here's where each kind of Cursor rule goes in Claude Code, with before and after files.">
+<link rel="canonical" href="https://bytebuddydev.com/blog/cursor-rules-to-claude-code/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Moving From Cursor to Claude Code? Bring Your Rules With You">
+<meta property="og:description" content="Your .cursor/rules and .cursorrules don't work in Claude Code as-is. Here's where each kind of Cursor rule goes in Claude Code, with before and after files.">
+<meta property="og:url" content="https://bytebuddydev.com/blog/cursor-rules-to-claude-code/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxnd6goz">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bytebuddydev.com/blog/"},{"@type":"ListItem","position":3,"name":"Moving From Cursor to Claude Code? Bring Your Rules With You","item":"https://bytebuddydev.com/blog/cursor-rules-to-claude-code/"}]},{"@type":"BlogPosting","headline":"Moving From Cursor to Claude Code? Bring Your Rules With You","description":"Your .cursor/rules and .cursorrules don't work in Claude Code as-is. Here's where each kind of Cursor rule goes in Claude Code, with before and after files.","datePublished":"2026-12-14","dateModified":"2026-12-14","url":"https://bytebuddydev.com/blog/cursor-rules-to-claude-code/","mainEntityOfPage":"https://bytebuddydev.com/blog/cursor-rules-to-claude-code/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Moving From Cursor to Claude Code? Bring Your Rules With You</nav>
+<span class="eyebrow">🔁 Guide</span>
+<h1>Moving From Cursor to Claude Code? Bring Your Rules With You</h1>
+<p class="lead">Your .cursor/rules and .cursorrules don't work in Claude Code as-is. Here's where each kind of Cursor rule goes in Claude Code, with before and after files.</p>
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-14">December 14, 2026</time> · 4 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>🔁</span><small>.mdc → .md</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="cursor-rules-to-claude-code" data-minutes="4" data-total="6">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>Always-on Cursor rules go in <code>CLAUDE.md</code>.</li><li>Rules with <code>globs</code> become <code>.claude/rules/*.md</code> files with a <code>paths</code> list. They load only when Claude touches a matching file.</li><li>&quot;Apply intelligently&quot; rules become skills. Claude reads each skill&#39;s description and loads it when it fits.</li><li>Using both tools? Put the shared rules in <code>AGENTS.md</code> and make <code>CLAUDE.md</code> the single line <code>@AGENTS.md</code>.</li></ul></aside>
+<p>You&#39;ve spent months teaching Cursor how your project works: the package manager, the folder you must never touch, how components are written. Then you open Claude Code and it knows none of it.</p>
+<p>Claude Code doesn&#39;t read <code>.cursor/rules</code>. It has its own files for the same ideas, and they&#39;re named differently. This guide shows where each kind of rule goes, using a real example.</p>
+<blockquote>
+<p><strong>Short on time?</strong> Drop your <code>.cursor/rules</code> folder into our <a href="/tools/cursor-rules-converter/">rules converter</a> and pick Claude Code. You get the files below as a zip. It runs in your browser, so your rules go nowhere.</p>
+</blockquote>
+<h2 id="the-four-kinds-of-cursor-rules">The four kinds of Cursor rules<a class="anchor" href="#the-four-kinds-of-cursor-rules" aria-label="Link to this section">#</a></h2>
+<p>Every <code>.mdc</code> file in <code>.cursor/rules</code> starts with a few settings between <code>---</code> lines. Those settings decide when Cursor uses the rule:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Settings at the top</th>
+<th>What Cursor does</th>
+<th>Where it goes in Claude Code</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>alwaysApply: true</code></td>
+<td>Uses it on every request</td>
+<td><code>CLAUDE.md</code></td>
+</tr>
+<tr>
+<td><code>globs: src/**/*.tsx</code></td>
+<td>Uses it when those files are involved</td>
+<td><code>.claude/rules/&lt;name&gt;.md</code> with <code>paths</code></td>
+</tr>
+<tr>
+<td>Only a <code>description</code></td>
+<td>The agent decides when it&#39;s relevant</td>
+<td>A skill: <code>.claude/skills/&lt;name&gt;/SKILL.md</code></td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td>Only when you @-mention it</td>
+<td>A skill you start with <code>/name</code></td>
+</tr>
+</tbody></table>
+</div><p>Your old <code>.cursorrules</code> file in the project root counts as an always-on rule. Cursor calls that file legacy, so it&#39;s worth moving either way.</p>
+<h2 id="an-example-project">An example project<a class="anchor" href="#an-example-project" aria-label="Link to this section">#</a></h2>
+<p>Here are three Cursor rules, one of each common kind.</p>
+<p><code>.cursor/rules/project.mdc</code> is always on:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Markdown</span></figcaption><pre><code class="hljs">---
+<span class="hljs-section">alwaysApply: true
+---</span>
+
+<span class="hljs-section"># Project</span>
+
+<span class="hljs-bullet">-</span> Next.js 15 app, TypeScript strict mode, pnpm.
+<span class="hljs-bullet">-</span> Run <span class="hljs-code">`pnpm test`</span> before saying you&#x27;re done.
+<span class="hljs-bullet">-</span> Never edit files in <span class="hljs-code">`src/generated/`</span>.</code></pre></figure>
+<p><code>.cursor/rules/react-components.mdc</code> is only for component files:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Markdown</span></figcaption><pre><code class="hljs">---
+description: React component conventions
+globs: src/components/<span class="hljs-strong">**/<span class="hljs-emphasis">*.tsx
+alwaysApply: false
+---
+
+- Function components only, one per file.
+- Props get an explicit `type Props`.
+- Style with Tailwind classes, no inline styles.</span></span></code></pre></figure>
+<p><code>.cursor/rules/db-migrations.mdc</code> is used when the agent thinks it&#39;s relevant:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Markdown</span></figcaption><pre><code class="hljs">---
+description: How to write and run database migrations with Prisma
+<span class="hljs-section">alwaysApply: false
+---</span>
+
+<span class="hljs-bullet">-</span> Create migrations with <span class="hljs-code">`pnpm prisma migrate dev --name &lt;change&gt;`</span>.
+<span class="hljs-bullet">-</span> Never edit a migration that&#x27;s already merged; add a new one.</code></pre></figure>
+<h2 id="1-always-on-rules-claude-md">1. Always-on rules → CLAUDE.md<a class="anchor" href="#1-always-on-rules-claude-md" aria-label="Link to this section">#</a></h2>
+<p>Claude Code reads <code>CLAUDE.md</code> in your project&#39;s top folder at the start of every session. Move the always-on rules there, without the settings block:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Markdown</span></figcaption><pre><code class="hljs"><span class="hljs-section"># Project</span>
+
+<span class="hljs-bullet">-</span> Next.js 15 app, TypeScript strict mode, pnpm.
+<span class="hljs-bullet">-</span> Run <span class="hljs-code">`pnpm test`</span> before saying you&#x27;re done.
+<span class="hljs-bullet">-</span> Never edit files in <span class="hljs-code">`src/generated/`</span>.</code></pre></figure>
+<p>If you had several always-on rules, put them all in this one file, each under its own <code>##</code> heading.</p>
+<p>Keep it short. Anthropic&#39;s docs suggest staying under 200 lines per <code>CLAUDE.md</code>, because longer files use more context and Claude follows them less reliably. Every line here is read on every task.</p>
+<h2 id="2-rules-for-some-files-claude-rules-with-paths">2. Rules for some files → .claude/rules with paths<a class="anchor" href="#2-rules-for-some-files-claude-rules-with-paths" aria-label="Link to this section">#</a></h2>
+<p>This is Claude Code&#39;s version of <code>globs</code>. Create <code>.claude/rules/react-components.md</code>:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Markdown</span></figcaption><pre><code class="hljs">---
+paths:
+<span class="hljs-section">  - &quot;src/components/<span class="hljs-strong">**/<span class="hljs-emphasis">*.tsx&quot;
+---
+
+- Function components only, one per file.
+- Props get an explicit `type Props`.
+- Style with Tailwind classes, no inline styles.</span></span></span></code></pre></figure>
+<p>Two differences from Cursor:</p>
+<ul>
+<li>The setting is called <code>paths</code>, and it&#39;s a list, one pattern per line. Put each pattern in quotes, because a value starting with <code>*</code> can break the YAML.</li>
+<li>The rule loads when Claude reads, writes or edits a matching file, not at the start. So it costs nothing on tasks that don&#39;t touch components.</li>
+</ul>
+<p>A file in <code>.claude/rules</code> <em>without</em> <code>paths</code> is loaded at launch, like <code>CLAUDE.md</code>. That&#39;s handy for splitting a long <code>CLAUDE.md</code> by topic.</p>
+<h2 id="3-apply-intelligently-rules-skills">3. &quot;Apply intelligently&quot; rules → skills<a class="anchor" href="#3-apply-intelligently-rules-skills" aria-label="Link to this section">#</a></h2>
+<p>Claude Code has no rule that loads &quot;when relevant&quot;. The closest thing is a <strong>skill</strong>: Claude sees each skill&#39;s name and description, and loads the full text only when the task fits.</p>
+<p>Create <code>.claude/skills/db-migrations/SKILL.md</code>:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Markdown</span></figcaption><pre><code class="hljs">---
+name: db-migrations
+<span class="hljs-section">description: How to write and run database migrations with Prisma
+---</span>
+
+<span class="hljs-bullet">-</span> Create migrations with <span class="hljs-code">`pnpm prisma migrate dev --name &lt;change&gt;`</span>.
+<span class="hljs-bullet">-</span> Never edit a migration that&#x27;s already merged; add a new one.</code></pre></figure>
+<p>The <code>description</code> matters more here than it did in Cursor. It&#39;s the only thing Claude reads when deciding, so say <em>when</em> to use it: &quot;Use when creating or changing database tables&quot; works better than &quot;Migrations&quot;.</p>
+<p>Our <a href="/tools/skill-md-generator/">SKILL.md validator</a> checks the name and description rules if you want to be sure.</p>
+<h2 id="4-manual-rules-skills-you-start-yourself">4. Manual rules → skills you start yourself<a class="anchor" href="#4-manual-rules-skills-you-start-yourself" aria-label="Link to this section">#</a></h2>
+<p>A Cursor rule with no settings is only used when you @-mention it. In Claude Code, make it a skill and add one line, so Claude never loads it on its own:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Markdown</span></figcaption><pre><code class="hljs">---
+name: release-checklist
+description: Steps for cutting a release
+<span class="hljs-section">disable-model-invocation: true
+---</span></code></pre></figure>
+<p>Then type <code>/release-checklist</code> when you want it.</p>
+<h2 id="check-that-it-worked">Check that it worked<a class="anchor" href="#check-that-it-worked" aria-label="Link to this section">#</a></h2>
+<p>Open Claude Code in the project and type <code>/memory</code>. It lists the memory files Claude Code knows about, and you can open any of them from there.</p>
+<p>Then ask it something a rule should answer, like &quot;what package manager do we use?&quot;. If it says pnpm without reading <code>package.json</code>, <code>CLAUDE.md</code> is loaded.</p>
+<p>Path rules don&#39;t show up until Claude opens a matching file. To test one, ask Claude to edit a component and see whether it follows the rule.</p>
+<h2 id="using-both-cursor-and-claude-code">Using both Cursor and Claude Code?<a class="anchor" href="#using-both-cursor-and-claude-code" aria-label="Link to this section">#</a></h2>
+<p>Don&#39;t keep two copies of the same rules. They&#39;ll drift apart within a week. Write them once:</p>
+<ol>
+<li>Put the shared rules in <strong><code>AGENTS.md</code></strong>. Cursor reads it, and so do Codex, Copilot&#39;s coding agent, Windsurf and many others.</li>
+<li>Make <strong><code>CLAUDE.md</code></strong> a single line: <code>@AGENTS.md</code>. Claude Code follows the import and reads the same rules.</li>
+<li>Keep the tool-specific extras where they are: <code>.cursor/rules</code> with globs for Cursor, <code>.claude/rules</code> and skills for Claude Code.</li>
+</ol>
+<p>Why the extra file? By default, Claude Code reads <code>AGENTS.md</code> only when there&#39;s no <code>CLAUDE.md</code> at all. The one-line import makes it read both. There&#39;s more on this in <a href="/blog/agents-md-vs-claude-md/">AGENTS.md vs CLAUDE.md</a>.</p>
+<p>Pick <strong>AGENTS.md</strong> in the <a href="/tools/cursor-rules-converter/">converter</a> and you get both files. The glob and &quot;when relevant&quot; rules become sections with a line saying when they apply, because <code>AGENTS.md</code> has no per-file settings.</p>
+<h2 id="going-the-other-way">Going the other way<a class="anchor" href="#going-the-other-way" aria-label="Link to this section">#</a></h2>
+<p>Moving from Claude Code to Cursor works the same, in reverse:</p>
+<ul>
+<li><code>CLAUDE.md</code> → a rule with <code>alwaysApply: true</code>. Cursor also reads a root <code>CLAUDE.md</code> directly, so you can leave it.</li>
+<li><code>.claude/rules</code> with <code>paths</code> → a rule with <code>globs</code>.</li>
+<li>Skills → rules with only a <code>description</code>.</li>
+</ul>
+<p>The converter does this too: drop your <code>.claude</code> folder and pick Cursor.</p>
+<h2 id="sources">Sources<a class="anchor" href="#sources" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/memory" rel="noopener">Claude Code: memory and rules</a></li>
+<li><a href="https://code.claude.com/docs/en/skills" rel="noopener">Claude Code: skills</a></li>
+<li><a href="https://docs.grok.com/build/agents-window/rules" rel="noopener">Cursor: rules</a></li>
+<li><a href="https://agents.md/" rel="noopener">agents.md</a></li>
+</ul>
+<p>Checked December 2026.</p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Moving%20From%20Cursor%20to%20Claude%20Code%3F%20Bring%20Your%20Rules%20With%20You&amp;url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fcursor-rules-to-claude-code%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fcursor-rules-to-claude-code%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>Cursor rules ↔ CLAUDE.md converter</strong><p>Move your AI rules between Cursor, Claude Code, AGENTS.md, Copilot and Windsurf. Drop the folder, pick a tool, download the files. Globs and rule types come along.</p></div><a class="btn btn-primary" href="/tools/cursor-rules-converter/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">4 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#the-four-kinds-of-cursor-rules" data-id="the-four-kinds-of-cursor-rules">The four kinds of Cursor rules</a></li><li><a href="#an-example-project" data-id="an-example-project">An example project</a></li><li><a href="#1-always-on-rules-claude-md" data-id="1-always-on-rules-claude-md">1. Always-on rules → CLAUDE.md</a></li><li><a href="#2-rules-for-some-files-claude-rules-with-paths" data-id="2-rules-for-some-files-claude-rules-with-paths">2. Rules for some files → .claude/rules with paths</a></li><li><a href="#3-apply-intelligently-rules-skills" data-id="3-apply-intelligently-rules-skills">3. &quot;Apply intelligently&quot; rules → skills</a></li><li><a href="#4-manual-rules-skills-you-start-yourself" data-id="4-manual-rules-skills-you-start-yourself">4. Manual rules → skills you start yourself</a></li><li><a href="#check-that-it-worked" data-id="check-that-it-worked">Check that it worked</a></li><li><a href="#using-both-cursor-and-claude-code" data-id="using-both-cursor-and-claude-code">Using both Cursor and Claude Code?</a></li><li><a href="#going-the-other-way" data-id="going-the-other-way">Going the other way</a></li><li><a href="#sources" data-id="sources">Sources</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/blog/">All guides →</a></div><div class="cards"><a class="card post-card next" href="/blog/does-llms-txt-work/" data-slug="does-llms-txt-work"><div class="post-art" aria-hidden="true"><span>📄</span><small>llms.txt</small></div><div class="body"><span class="tag">4 min read</span><h3>Does llms.txt Actually Do Anything? An Honest Answer</h3><p>Google says Search doesn't use llms.txt. So why do Anthropic, OpenAI and Stripe all publish one? Who really reads it, and whether your site needs one.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/pushed-env-to-github/" data-slug="pushed-env-to-github"><div class="post-art" aria-hidden="true"><span>🔑</span><small>.env</small></div><div class="body"><span class="tag">4 min read</span><h3>Pushed Your .env to GitHub? Do These 4 Things Now</h3><p>Leaked an API key in a commit? Deleting the file doesn't fix it. Revoke the key, check for damage, untrack .env, then clean the history. Step by step.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/add-mcp-server-to-cursor/" data-slug="add-mcp-server-to-cursor"><div class="post-art" aria-hidden="true"><span>🔌</span><small>mcp.json</small></div><div class="body"><span class="tag">2 min read</span><h3>How to Add an MCP Server to Cursor (and Fix It When It Won't Start)</h3><p>Where Cursor's mcp.json lives, the exact format for local and remote servers, how to keep API keys out of it, and the 5 mistakes that stop servers.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxnd6goz"></script>
+<script type="module" src="/assets/chat.js?v=mxnd6goz"></script>
+<script type="module" src="/assets/blog.js?v=mxnd6goz"></script>
+</body>
+</html>

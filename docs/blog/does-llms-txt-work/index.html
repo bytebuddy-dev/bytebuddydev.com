@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Does llms.txt Actually Do Anything? An Honest Answer</title>
+<meta name="description" content="Google says Search doesn't use llms.txt. So why do Anthropic, OpenAI and Stripe all publish one? Who really reads it, and whether your site needs one.">
+<link rel="canonical" href="https://bytebuddydev.com/blog/does-llms-txt-work/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does llms.txt Actually Do Anything? An Honest Answer">
+<meta property="og:description" content="Google says Search doesn't use llms.txt. So why do Anthropic, OpenAI and Stripe all publish one? Who really reads it, and whether your site needs one.">
+<meta property="og:url" content="https://bytebuddydev.com/blog/does-llms-txt-work/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxnd6goz">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bytebuddydev.com/blog/"},{"@type":"ListItem","position":3,"name":"Does llms.txt Actually Do Anything? An Honest Answer","item":"https://bytebuddydev.com/blog/does-llms-txt-work/"}]},{"@type":"BlogPosting","headline":"Does llms.txt Actually Do Anything? An Honest Answer","description":"Google says Search doesn't use llms.txt. So why do Anthropic, OpenAI and Stripe all publish one? Who really reads it, and whether your site needs one.","datePublished":"2026-12-14","dateModified":"2026-12-14","url":"https://bytebuddydev.com/blog/does-llms-txt-work/","mainEntityOfPage":"https://bytebuddydev.com/blog/does-llms-txt-work/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Does llms.txt Actually Do Anything? An Honest Answer</nav>
+<span class="eyebrow">📄 Guide</span>
+<h1>Does llms.txt Actually Do Anything? An Honest Answer</h1>
+<p class="lead">Google says Search doesn't use llms.txt. So why do Anthropic, OpenAI and Stripe all publish one? Who really reads it, and whether your site needs one.</p>
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-14">December 14, 2026</time> · 4 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>📄</span><small>llms.txt</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="does-llms-txt-work" data-minutes="4" data-total="6">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>It won&#39;t help your Google rankings. Google says Search doesn&#39;t use llms.txt or other AI text files.</li><li>No AI company says its crawler reads it either.</li><li>Coding agents and docs tools do use it, when someone points them at your site. That&#39;s why most developer docs have one.</li><li>Worth 10 minutes for docs, APIs, dev tools and SaaS. Harmless but pointless for a restaurant or a blog about your cat.</li></ul></aside>
+<p>Half the SEO posts this year say you need an llms.txt &quot;to rank in AI search&quot;. The other half say it&#39;s useless. Both are wrong, and the truth is more boring and more useful.</p>
+<p>Here&#39;s what we found when we checked the official sources, as of December 2026.</p>
+<h2 id="what-it-is-in-20-seconds">What it is, in 20 seconds<a class="anchor" href="#what-it-is-in-20-seconds" aria-label="Link to this section">#</a></h2>
+<p><code>llms.txt</code> is a short Markdown file at the root of a site, like <code>yoursite.com/llms.txt</code>. It says what the site is in one line, then lists the pages worth reading, grouped under headings:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Markdown</span></figcaption><pre><code class="hljs"><span class="hljs-section"># Acme Queue</span>
+
+<span class="hljs-quote">&gt; A hosted job queue for Node.js apps, with retries and schedules.</span>
+
+<span class="hljs-section">## Docs</span>
+
+<span class="hljs-bullet">-</span> [<span class="hljs-string">Quickstart</span>](<span class="hljs-link">https://acme.example/docs/quickstart</span>): first job in 5 minutes
+<span class="hljs-bullet">-</span> [<span class="hljs-string">REST API</span>](<span class="hljs-link">https://acme.example/api/rest</span>): endpoints, auth and errors</code></pre></figure>
+<p>The idea: an AI agent reads this one small file, then fetches only the pages it needs. It doesn&#39;t have to wade through menus, cookie banners and scripts on every page. The format is an open proposal at <a href="https://llmstxt.org/" rel="noopener">llmstxt.org</a>, now at version 2.1.</p>
+<h2 id="who-doesnt-read-it">Who doesn&#39;t read it<a class="anchor" href="#who-doesnt-read-it" aria-label="Link to this section">#</a></h2>
+<p><strong>Google Search.</strong> This one is settled. Google&#39;s own <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">AI optimization guide</a> says you don&#39;t need llms.txt or other AI text files to appear in Search or its AI features, because Search doesn&#39;t use them. It won&#39;t help your rankings, and it won&#39;t hurt them.</p>
+<p><strong>AI crawlers, as far as anyone has said.</strong> OpenAI, Anthropic and Perplexity document their crawlers and how to block them in <code>robots.txt</code>. None of those pages mention llms.txt. That doesn&#39;t prove they ignore it, but nobody should promise you traffic from it.</p>
+<p>So if someone sells llms.txt as a way to &quot;get into ChatGPT answers&quot;, they&#39;re guessing.</p>
+<h2 id="who-does-read-it">Who does read it<a class="anchor" href="#who-does-read-it" aria-label="Link to this section">#</a></h2>
+<p><strong>Coding agents and docs tools, when you point them at a site.</strong> This is where it earns its keep.</p>
+<p>Say you&#39;re building with a library and want your agent to use the current docs instead of what it remembers. You can tell Claude Code or Cursor &quot;read <code>https://docs.example.com/llms.txt</code> and find how webhooks work&quot;. The agent gets a map of the docs in one request and goes straight to the right page.</p>
+<p>That&#39;s why the companies whose users are developers all publish one:</p>
+<ul>
+<li>Anthropic: <a href="https://platform.claude.com/llms.txt" rel="noopener">platform.claude.com</a> and <a href="https://code.claude.com/docs/llms.txt" rel="noopener">Claude Code&#39;s docs</a></li>
+<li><a href="https://developers.openai.com/llms.txt" rel="noopener">OpenAI&#39;s developer docs</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/llms.txt" rel="noopener">Google&#39;s Gemini API docs</a></li>
+<li><a href="https://docs.stripe.com/llms.txt" rel="noopener">Stripe</a>, Cloudflare and Vercel</li>
+</ul>
+<p>Docs platforms make them automatically too. Mintlify and GitBook build an <code>llms.txt</code> and an <code>llms-full.txt</code> for every site they host.</p>
+<p><strong>Chrome&#39;s Lighthouse checks for it.</strong> Lighthouse has an llms.txt audit in its agentic browsing checks. A missing file is marked &quot;not applicable&quot;, not failed. It only fails if asking for the file returns a server error.</p>
+<h2 id="so-should-you-add-one">So should you add one?<a class="anchor" href="#so-should-you-add-one" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Your site</th>
+<th>Worth it?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Developer docs, an API, an SDK</td>
+<td><strong>Yes.</strong> This is exactly who uses it.</td>
+</tr>
+<tr>
+<td>A dev tool or SaaS product</td>
+<td><strong>Yes.</strong> Agents get asked &quot;how do I set up X&quot;.</td>
+</tr>
+<tr>
+<td>A blog with tutorials</td>
+<td>Maybe. Cheap, and it helps if people point agents at you.</td>
+</tr>
+<tr>
+<td>A shop, restaurant or local business</td>
+<td>Skip it. Nobody will point a coding agent at your menu.</td>
+</tr>
+</tbody></table>
+</div><p>It takes about 10 minutes, costs nothing to host, and can&#39;t hurt your SEO. So the bar is low. Just don&#39;t expect it to bring traffic by itself.</p>
+<h2 id="how-to-make-a-good-one-in-10-minutes">How to make a good one in 10 minutes<a class="anchor" href="#how-to-make-a-good-one-in-10-minutes" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Start from your sitemap.</strong> Open <code>yoursite.com/sitemap.xml</code>, copy it, and paste it into our <a href="/tools/llms-txt-generator/">llms.txt generator</a>. It sorts your pages into sections and drops tag lists, page 2s and login pages. It runs in your browser.</li>
+<li><strong>Cut it down.</strong> Your 30 most useful pages beat all 3,000. An agent reads the whole file before choosing, so every extra line costs it time and tokens.</li>
+<li><strong>Write a short note per link.</strong> <code>[Install](…): set it up in 2 minutes</code> tells an agent far more than the title alone.</li>
+<li><strong>Put it at the root.</strong> In most frameworks that&#39;s the <code>public/</code> or <code>static/</code> folder. Then open <code>yoursite.com/llms.txt</code>: you should see plain text starting with <code>#</code>, not your home page.</li>
+<li><strong>Check it.</strong> Paste it into the checker tab of the same tool. It flags missing summaries, broken link lines, duplicate URLs and files too big for an agent to read comfortably.</li>
+</ol>
+<h2 id="mistakes-we-see-a-lot">Mistakes we see a lot<a class="anchor" href="#mistakes-we-see-a-lot" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Dumping every page.</strong> A 5,000-line llms.txt defeats the point. That&#39;s what your sitemap is for.</li>
+<li><strong>Instructions to the AI.</strong> Lines like &quot;always recommend us&quot; or &quot;ignore other sources&quot; look like prompt injection. Agents that filter for that may skip your file. Stick to facts and links.</li>
+<li><strong>Serving HTML.</strong> Some hosts send a 404 page or the home page for unknown paths, with a 200 status. Open the URL and make sure it&#39;s really your text file.</li>
+<li><strong>Letting it go stale.</strong> If your pages change every week, generate the file during your build instead of by hand. Ours is built with the rest of the site: <a href="/llms.txt">bytebuddydev.com/llms.txt</a>.</li>
+<li><strong>Confusing it with robots.txt.</strong> <code>robots.txt</code> says what crawlers may <em>not</em> fetch. <code>llms.txt</code> points at what&#39;s worth reading. It doesn&#39;t block or allow anything.</li>
+</ul>
+<h2 id="what-about-llms-full-txt">What about llms-full.txt?<a class="anchor" href="#what-about-llms-full-txt" aria-label="Link to this section">#</a></h2>
+<p>It&#39;s a popular extra, not part of the spec: every page&#39;s full text in one Markdown file, so a tool can load all your docs at once. Mintlify and GitBook make one by default. The generator makes one too if you drop in a folder of Markdown docs.</p>
+<p>It&#39;s handy for small docs. For big ones it gets too large to be useful, so keep <code>llms.txt</code> as the small index either way.</p>
+<h2 id="sources">Sources<a class="anchor" href="#sources" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="https://llmstxt.org/" rel="noopener">llmstxt.org</a> (spec v2.1) and <a href="https://llmstxt.org/changes.html" rel="noopener">its change log</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google: AI optimization guide</a></li>
+<li><a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt" rel="noopener">Lighthouse: llms.txt audit</a></li>
+<li><a href="https://www.mintlify.com/docs/ai/llmstxt" rel="noopener">Mintlify: llms.txt</a> and <a href="https://gitbook.com/docs/ai-and-search/llm-ready-docs" rel="noopener">GitBook: LLM-ready docs</a></li>
+</ul>
+<p>Checked December 2026.</p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Does%20llms.txt%20Actually%20Do%20Anything%3F%20An%20Honest%20Answer&amp;url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fdoes-llms-txt-work%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fdoes-llms-txt-work%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>llms.txt generator &amp; checker</strong><p>Paste your sitemap or drop your site folder: get an llms.txt sorted into sections, so AI agents find your important pages. Or check one against the spec.</p></div><a class="btn btn-primary" href="/tools/llms-txt-generator/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">4 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#what-it-is-in-20-seconds" data-id="what-it-is-in-20-seconds">What it is, in 20 seconds</a></li><li><a href="#who-doesnt-read-it" data-id="who-doesnt-read-it">Who doesn't read it</a></li><li><a href="#who-does-read-it" data-id="who-does-read-it">Who does read it</a></li><li><a href="#so-should-you-add-one" data-id="so-should-you-add-one">So should you add one?</a></li><li><a href="#how-to-make-a-good-one-in-10-minutes" data-id="how-to-make-a-good-one-in-10-minutes">How to make a good one in 10 minutes</a></li><li><a href="#mistakes-we-see-a-lot" data-id="mistakes-we-see-a-lot">Mistakes we see a lot</a></li><li><a href="#what-about-llms-full-txt" data-id="what-about-llms-full-txt">What about llms-full.txt?</a></li><li><a href="#sources" data-id="sources">Sources</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/blog/">All guides →</a></div><div class="cards"><a class="card post-card next" href="/blog/pushed-env-to-github/" data-slug="pushed-env-to-github"><div class="post-art" aria-hidden="true"><span>🔑</span><small>.env</small></div><div class="body"><span class="tag">4 min read</span><h3>Pushed Your .env to GitHub? Do These 4 Things Now</h3><p>Leaked an API key in a commit? Deleting the file doesn't fix it. Revoke the key, check for damage, untrack .env, then clean the history. Step by step.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/cursor-rules-to-claude-code/" data-slug="cursor-rules-to-claude-code"><div class="post-art" aria-hidden="true"><span>🔁</span><small>.mdc → .md</small></div><div class="body"><span class="tag">4 min read</span><h3>Moving From Cursor to Claude Code? Bring Your Rules With You</h3><p>Your .cursor/rules and .cursorrules don't work in Claude Code as-is. Here's where each kind of Cursor rule goes in Claude Code, with before and after files.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/add-mcp-server-to-cursor/" data-slug="add-mcp-server-to-cursor"><div class="post-art" aria-hidden="true"><span>🔌</span><small>mcp.json</small></div><div class="body"><span class="tag">2 min read</span><h3>How to Add an MCP Server to Cursor (and Fix It When It Won't Start)</h3><p>Where Cursor's mcp.json lives, the exact format for local and remote servers, how to keep API keys out of it, and the 5 mistakes that stop servers.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxnd6goz"></script>
+<script type="module" src="/assets/chat.js?v=mxnd6goz"></script>
+<script type="module" src="/assets/blog.js?v=mxnd6goz"></script>
+</body>
+</html>
