@@ -22,6 +22,7 @@ import { CHECKED as SL_CHECKED } from './src/tools/statusline-gen.js';
 import { CHECKED as AI_CHECKED } from './src/tools/ai-image-meta.js';
 import { CHECKED as QR_CHECKED } from './src/tools/link-check.js';
 import { CHECKED as HC_CHECKED } from './src/tools/hidden-chars.js';
+import { CHECKED as AP_CHECKED, PLANS as AP_PLANS, PROVIDERS as AP_PROVIDERS, USES as AP_USES, BUDGETS as AP_BUDGETS, HOW_MUCH as AP_HOW, ECOS as AP_ECOS, DEFAULT_ANSWERS as AP_DEFAULT, rank as apRank, money as apMoney } from './src/tools/ai-plans.js';
 import { MODELS as COST_MODELS, PROVIDERS as COST_PROVIDERS, TIERS as COST_TIERS, PRESETS as COST_PRESETS, DEFAULTS as COST_DEFAULTS, CHECKED as COST_CHECKED, CHECKED_MONTH as COST_CHECKED_MONTH } from './src/tools/ai-cost.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
@@ -279,12 +280,20 @@ const TOOLS = [
     blurb: 'Paste text to see zero-width spaces, odd spaces from ChatGPT, hidden messages and direction tricks, highlighted. Copy a clean version in one click.',
     art: ['ZWSP · NBSP', 'Hidden characters'],
   },
+  {
+    url: '/tools/which-ai-subscription/',
+    name: 'Which AI subscription should I buy?',
+    short: 'AI subscription picker',
+    blurb: 'ChatGPT, Claude, Gemini, Copilot or Perplexity? Answer 4 quick questions and get the plan that fits what you do and what you want to pay, with current prices.',
+    art: ['$0 · $20 · $200', 'AI plan picker'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-19', 'Which AI subscription should I buy? Plan picker', '/tools/which-ai-subscription/', 'Tool'],
   ['2026-12-19', 'Invisible character detector & remover', '/tools/invisible-character-detector/', 'Tool'],
   ['2026-12-19', 'QR code scam checker: is this QR code or link safe?', '/tools/qr-code-scam-checker/', 'Tool'],
   ['2026-12-19', 'Guide: how to tell if an image is AI-generated', '/blog/how-to-tell-if-image-is-ai/', 'Guide'],
@@ -574,6 +583,7 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 // ---- tools ----
 // Tools page: category, icon and launch date for each tool (newest first inside each category).
 const TOOL_META = {
+  '/tools/which-ai-subscription/': ['everyone', '💳', '2026-12-19'],
   '/tools/invisible-character-detector/': ['everyone', '👻', '2026-12-19'],
   '/tools/qr-code-scam-checker/': ['everyone', '🔳', '2026-12-19'],
   '/tools/ai-image-checker/': ['everyone', '🕵️', '2026-12-19'],
@@ -2191,6 +2201,117 @@ ${HC_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </article>`,
 });
 
+// ---- Which AI subscription picker ----
+const AP_FAQ = [
+  ['Which AI subscription is best?', 'There is no single best one. For writing and coding, Claude Pro is our pick. For images, video and Google apps, Google AI Pro. For research with sources, Perplexity Pro. For Word, Excel and Outlook, Microsoft 365 Premium. ChatGPT Plus is the best all-rounder. Answer the four questions above to see what fits you.'],
+  ['Is ChatGPT Plus worth $20 a month?', 'If you use ChatGPT every day and keep hitting the free limits, yes: you get the advanced reasoning models, more deep research, the Codex coding agent and more images. If you use it a few times a week, the free plan or ChatGPT Go ($8) is usually enough.'],
+  ['Should I pay for ChatGPT and Claude at the same time?', 'Most people don\'t need to. Pick one paid plan for the job you do most, and use the free tiers of the others when you want a second opinion.'],
+  ['What is the cheapest paid AI plan?', 'Google AI Plus at $4.99 a month in the US, then ChatGPT Go at $8 and GitHub Copilot Pro at $10 (coding only). Microsoft 365 Personal ($9.99) adds Copilot to Word, Excel and Outlook plus 1 TB of storage.'],
+  ['Which AI plan is best for students?', 'For studying on a budget, ChatGPT Go or Google AI Plus. With $20 a month, Claude Pro or ChatGPT Plus. Check for student offers on the official pages first: Google and others run them from time to time.'],
+  ['Which AI is best for coding?', 'Claude Pro ($20) includes Claude Code, which many developers use for coding. GitHub Copilot Pro ($10) is the cheapest way to get AI inside your editor. If you code all day, Claude Max or Copilot Pro+ give you far more usage.'],
+  ['Are these prices up to date?', 'We checked them on ' + AP_CHECKED + ' using US prices from each company\'s official page where possible. Prices change often and differ by country, so each result links to the official pricing page.'],
+  ['Does this tool get paid by the AI companies?', 'No. There are no affiliate links and no sponsored picks. The scores come from what each plan includes, and the code runs in your browser.'],
+];
+const apBest = Object.keys(AP_USES).map((u) => {
+  const paid = apRank({ ...AP_DEFAULT, uses: [u] })[0].plan;
+  const free = apRank({ ...AP_DEFAULT, uses: [u], budget: 0 })[0].plan;
+  return [u, paid, free];
+});
+const apGroups = Object.keys(AP_PROVIDERS);
+const apUseNames = (p) => Object.entries(p.s).filter(([, v]) => v >= 3.5).map(([u]) => AP_USES[u].label).join(', ') || (p.price === 0 ? 'Trying it out' : 'Light use');
+const apStorage = (p) => (p.storage ? (p.storage >= 1000 ? p.storage / 1000 + ' TB' : p.storage + ' GB') : '–');
+const apChips = (key, obj, numeric) => Object.entries(obj).map(([k, l]) => '<button type="button" class="chip ap-chip" data-' + key + '="' + k + '" aria-pressed="false">' + esc(l) + '</button>').join('');
+pages.push({
+  url: '/tools/which-ai-subscription/',
+  title: 'Which AI Subscription to Buy? ChatGPT, Claude or Gemini',
+  description: 'ChatGPT Plus, Claude Pro, Google AI Pro, Copilot or Perplexity? Answer 4 questions and get the AI plan that fits you, with current prices. No affiliate links.',
+  type: 'article',
+  scripts: ['tool-ai-plans.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/which-ai-subscription/', 'AI subscription picker']]),
+    {
+      '@type': 'WebApplication',
+      name: 'Which AI subscription should I buy?',
+      url: ORIGIN + '/tools/which-ai-subscription/',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORIGIN + '/#org' },
+    },
+    { '@type': 'FAQPage', mainEntity: AP_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/which-ai-subscription/', 'AI subscription picker']])}
+<span class="eyebrow">💳 Free tool · prices checked ${AP_CHECKED}</span>
+<h1>Which <span class="hl">AI subscription</span> should you buy?</h1>
+<p class="lead">ChatGPT, Claude, Gemini, Microsoft Copilot, Perplexity or GitHub Copilot: ${AP_PLANS.length} plans from free to $200 a month. Answer four quick questions and see the one that fits what you actually do. No affiliate links.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="duo" aria-label="AI subscription picker">
+    <div class="panel pick-panel ap-pick">
+      <div class="ap-q"><h2><span>1</span> What will you use it for? <small>Pick all that apply</small></h2><div class="ap-chips">${Object.entries(AP_USES).map(([k, u]) => '<button type="button" class="chip ap-chip" data-use="' + k + '" aria-pressed="false">' + u.emoji + ' ' + esc(u.label) + '</button>').join('')}</div></div>
+      <div class="ap-q"><h2><span>2</span> Monthly budget</h2><div class="ap-chips">${apChips('budget', AP_BUDGETS)}</div></div>
+      <div class="ap-q"><h2><span>3</span> How often?</h2><div class="ap-chips">${apChips('how', AP_HOW)}</div></div>
+      <div class="ap-q"><h2><span>4</span> Apps you already use</h2><div class="ap-chips">${apChips('eco', AP_ECOS)}</div></div>
+      <div class="ap-extra">
+        <label class="check"><input type="checkbox" id="ap-storage"><span>I also need cloud storage</span></label>
+        <label class="check"><input type="checkbox" id="ap-family"><span>I want to share it with family</span></label>
+      </div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>No sign-up, no affiliate links. Runs in your browser.</span></p>
+    </div>
+    <div class="panel result" id="ap-result" aria-live="polite"><div class="res-empty"><span>💳</span><p>Loading…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>The short answer</h2>
+<p>With up to $20 a month and daily use, this is what the picker recommends for each job, and the best free option:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>If you mostly want…</th><th>Best paid pick</th><th>Best free pick</th></tr></thead>
+<tbody>
+${apBest.map(([u, paid, free]) => '<tr><td>' + AP_USES[u].emoji + ' ' + esc(AP_USES[u].label) + '</td><td><strong>' + esc(paid.name) + '</strong> · ' + apMoney(paid.price) + '</td><td>' + esc(free.name) + '</td></tr>').join('\n')}
+</tbody></table></div>
+
+<h2>ChatGPT vs Claude vs Gemini in one line each</h2>
+<ul>
+<li><strong>ChatGPT</strong> is the all-rounder: good at almost everything, with images, voice, deep research and the Codex coding agent in Plus.</li>
+<li><strong>Claude</strong> is the writer and coder: the most natural writing, and Claude Code for programming. It doesn't make images or video.</li>
+<li><strong>Gemini</strong> is the Google bundle: strong image and video tools, Gemini inside Gmail and Docs, and lots of storage. Google AI Pro can be shared with your family.</li>
+<li><strong>Microsoft 365 Premium</strong> puts Copilot inside Word, Excel, PowerPoint and Outlook, for up to six people.</li>
+<li><strong>Perplexity</strong> is a search engine first: every answer comes with sources.</li>
+<li><strong>GitHub Copilot</strong> is only for coding, inside your code editor, and it's the cheapest paid coding option.</li>
+</ul>
+
+<h2>Every plan compared</h2>
+<p>US prices, checked ${AP_CHECKED}. Yearly prices are shown where the company offers them.</p>
+<div class="table-wrap"><table class="ap-table">
+<thead><tr><th>Plan</th><th>Per month</th><th>Per year</th><th>Best for</th><th>Storage</th></tr></thead>
+<tbody>
+${apGroups.map((g) => AP_PLANS.filter((p) => p.p === g).map((p) => '<tr><td><strong>' + esc(p.name) + '</strong></td><td>' + (p.priceNote ? esc(p.priceNote) : apMoney(p.price)) + '</td><td>' + (p.yearly ? apMoney(p.yearly) : p.price ? 'monthly only' : '–') + '</td><td>' + esc(apUseNames(p)) + '</td><td>' + apStorage(p) + '</td></tr>').join('\n')).join('\n')}
+</tbody></table></div>
+
+<h2>How to choose without wasting money</h2>
+<ol>
+<li><strong>Start free.</strong> Every company here has a free plan. Use it for a week and notice which limit you actually hit.</li>
+<li><strong>Pay for the job you do most.</strong> Writing and code: Claude. Everything at once: ChatGPT. Google apps, images and video: Gemini. Office documents: Microsoft 365. Facts with sources: Perplexity.</li>
+<li><strong>Buy one plan, not three.</strong> The free tiers of the others are enough for a second opinion.</li>
+<li><strong>Skip the $100+ plans</strong> unless you hit the $20 limit most weeks. They give more usage, not a different kind of AI.</li>
+<li><strong>Check the official page before you pay.</strong> Prices differ by country, and offers come and go.</li>
+</ol>
+
+<h2>How the picker decides</h2>
+<p>Each plan gets a score for the six jobs above, based on what the plan includes: which models, image and video tools, research tools, coding tools and Office or Google integration. The picker averages the scores for the jobs you choose, removes plans over your budget, and prefers plans whose limits match how often you'll use AI, so light users aren't pushed into a $200 plan. Apps you already use, storage and family sharing add points. The scores are our judgement and we update them when plans change. Nobody pays us for a recommendation.</p>
+
+<p class="meta">Official pricing pages: ${apGroups.map((g) => '<a href="' + AP_PROVIDERS[g].url + '" rel="noopener">' + esc(AP_PROVIDERS[g].name) + '</a>').join(', ')}. Checked ${AP_CHECKED} (US prices). More free tools: <a href="/tools/ai-image-checker/">AI image checker</a>, <a href="/tools/invisible-character-detector/">invisible character detector</a>, <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>.</p>
+
+<h2>FAQ</h2>
+${AP_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -2527,6 +2648,7 @@ await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
 await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
+await build({ entryPoints: ['src/tools/ai-plans-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-ai-plans.js` });
 await build({ entryPoints: ['src/tools/hidden-chars-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-hidden-chars.js` });
 await build({ entryPoints: ['src/tools/qr-check.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-qr.js` });
 await build({ entryPoints: ['src/tools/ai-image.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-ai-image.js` });
