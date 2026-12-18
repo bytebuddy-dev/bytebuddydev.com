@@ -28,9 +28,9 @@ export const LANGS = {
   python: { name: 'Python', file: 'statusline.py' },
   ps: { name: 'PowerShell', file: 'statusline.ps1' },
 };
-// Bash stays out of the tool until its script is tested with a real jq.
-export const SHOWN = ['node', 'python', 'ps'];
-export const defaultLang = (os) => (os === 'win' ? 'ps' : 'node');
+// Languages offered in the tool (all tested with real interpreters; Bash with jq 1.8).
+export const SHOWN = ['bash', 'node', 'python', 'ps'];
+export const defaultLang = (os) => (os === 'win' ? 'ps' : 'bash');
 
 // Labels that sit in front of each value. Icons on: an emoji. Icons off: a short word or nothing.
 const PRE = {
@@ -266,22 +266,22 @@ if ($limits.Count) { $${L} += ${P('')} + ($limits -join ' ') }`,
     const c = byId[id].color;
     const P = (s) => pre(id, o) + s;
     return {
-      model: `${L}+=("$(paint ${c} "${P('')}$MODEL${post(id, o)}")")`,
-      dir: `${L}+=("$(paint ${c} "${P('')}\${DIR##*[/\\\\]}")")`,
+      model: `${L}+=("$(paint '${c}' "${P('')}$MODEL${post(id, o)}")")`,
+      dir: `${L}+=("$(paint '${c}' "${P('')}\${DIR##*[/\\\\]}")")`,
       git: `BRANCH=$(git -C "$DIR" branch --show-current 2>/dev/null)
-if [ -n "$BRANCH" ]; then ${L}+=("$(paint ${c} "${P('')}$BRANCH")"); fi`,
+if [ -n "$BRANCH" ]; then ${L}+=("$(paint '${c}' "${P('')}$BRANCH")"); fi`,
       ctx: `${L}+=("$(paint "$(level "$PCT")" "${P('')}${o.bar ? '$(bar "$PCT") ' : ''}$PCT%")")`,
-      cost: `${L}+=("$(paint ${c} "${P('')}\\$$(LC_NUMERIC=C printf '%.2f' "$COST")")")`,
-      time: `${L}+=("$(paint ${c} "${P('')}$((SECS / 60))m $((SECS % 60))s")")`,
+      cost: `${L}+=("$(paint '${c}' "${P('')}\\$$(LC_NUMERIC=C printf '%.2f' "$COST")")")`,
+      time: `${L}+=("$(paint '${c}' "${P('')}$((SECS / 60))m $((SECS % 60))s")")`,
       lines: `${L}+=("${P('')}$(paint 32 "+$ADDED") $(paint 31 "-$REMOVED")")`,
       limits: `LIMITS=""
 if [ -n "$FIVE_H" ]; then LIMITS="$(paint "$(level "$FIVE_H")" "5h $FIVE_H%")"; fi
 if [ -n "$WEEK" ]; then LIMITS="\${LIMITS:+$LIMITS }$(paint "$(level "$WEEK")" "7d $WEEK%")"; fi
 if [ -n "$LIMITS" ]; then ${L}+=("${P('')}$LIMITS"); fi`,
-      effort: `if [ -n "$EFFORT" ]; then ${L}+=("$(paint ${c} "${P('')}$EFFORT")"); fi`,
-      vim: `if [ -n "$VIM" ]; then ${L}+=("$(paint ${c} "${P('')}$VIM")"); fi`,
-      pr: `if [ -n "$PR" ]; then ${L}+=("$(paint ${c} "${P('PR #')}$PR")"); fi`,
-      version: `if [ -n "$VERSION" ]; then ${L}+=("$(paint ${c} "${P('v')}$VERSION")"); fi`,
+      effort: `if [ -n "$EFFORT" ]; then ${L}+=("$(paint '${c}' "${P('')}$EFFORT")"); fi`,
+      vim: `if [ -n "$VIM" ]; then ${L}+=("$(paint '${c}' "${P('')}$VIM")"); fi`,
+      pr: `if [ -n "$PR" ]; then ${L}+=("$(paint '${c}' "${P('PR #')}$PR")"); fi`,
+      version: `if [ -n "$VERSION" ]; then ${L}+=("$(paint '${c}' "${P('v')}$VERSION")"); fi`,
     }[id];
   },
 };
@@ -415,6 +415,7 @@ ${lines.map((n) => `if ($line${n}.Count) { [Console]::Out.Write(($line${n} -join
     uses(o, 'pr') && ['PR', '.pr.number // ""'],
     uses(o, 'version') && ['VERSION', '.version // ""'],
   ].filter(Boolean);
+  const jqDefaults = jqVars.map(([k]) => (k === 'MODEL' ? ': "${MODEL:=Claude}"' : ['PCT', 'COST', 'SECS', 'ADDED', 'REMOVED'].includes(k) ? ': "${' + k + ':=0}"' : '')).filter(Boolean).join('\n');
   return `#!/usr/bin/env bash
 # ${HEAD}
 # Needs jq: brew install jq (macOS), sudo apt install jq (Linux), winget install jqlang.jq (Windows)
@@ -423,7 +424,9 @@ input=$(cat)
 # One jq call reads every field; @sh quotes each value safely for eval.
 eval "$(printf '%s' "$input" | jq -r '
 ${jqVars.map(([k, f]) => `  @sh "${k}=\\(${f})"`).join(',\n')}
-')"
+' 2>/dev/null)"
+# Fall back to safe values if the input was not valid JSON.
+${jqDefaults}
 
 ESC=$'\\033'
 ${o.color ? `paint() { if [ -n "$1" ]; then printf '%s[%sm%s%s[0m' "$ESC" "$1" "$2" "$ESC"; else printf '%s' "$2"; fi; }` : `paint() { printf '%s' "$2"; }`}

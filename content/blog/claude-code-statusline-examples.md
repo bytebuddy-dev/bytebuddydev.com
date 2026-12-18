@@ -4,7 +4,7 @@ description: "Eight Claude Code status line setups, from a model name to a two-r
 date: 2026-12-17
 tool: /tools/claude-code-statusline-generator/
 emoji: 📟
-tldr: "The status line is a row under the Claude Code prompt that **your script draws**. Claude Code sends it the session as JSON; it prints one or more lines. | The most useful thing to show is **context used**, so you see `/compact` coming. Then cost, git branch and, on Pro/Max/Ultra, your **usage limits**. | Every example below opens in our [statusline generator](/tools/claude-code-statusline-generator/) with a tested script for **Node, Python or PowerShell**. | It runs on your computer and uses no tokens. Remove it any time with `/statusline delete`."
+tldr: "The status line is a row under the Claude Code prompt that **your script draws**. Claude Code sends it the session as JSON; it prints one or more lines. | The most useful thing to show is **context used**, so you see `/compact` coming. Then cost, git branch and, on Pro/Max/Ultra, your **usage limits**. | Every example below opens in our [statusline generator](/tools/claude-code-statusline-generator/) with a tested script for **Bash, Node, Python or PowerShell**. | It runs on your computer and uses no tokens. Remove it any time with `/statusline delete`."
 ---
 
 The **status line** is the row under the prompt in Claude Code that you design yourself. Claude Code runs a small script of yours after each reply, passes it the session's details as JSON, and shows whatever it prints.
