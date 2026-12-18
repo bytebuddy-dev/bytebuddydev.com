@@ -287,12 +287,20 @@ const TOOLS = [
     blurb: 'ChatGPT, Claude, Gemini, Copilot or Perplexity? Answer 4 quick questions and get the plan that fits what you do and what you want to pay, with current prices.',
     art: ['$0 · $20 · $200', 'AI plan picker'],
   },
+  {
+    url: '/tools/screenshot-beautifier/',
+    name: 'Screenshot beautifier',
+    short: 'Screenshot beautifier',
+    blurb: 'Turn any screenshot into a clean image with a gradient background, rounded corners, shadow and a Mac or browser frame. Sized for X, Instagram and YouTube.',
+    art: ['🖼️ → ✨', 'Screenshot beautifier'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-19', 'Screenshot beautifier: backgrounds, frames, social sizes', '/tools/screenshot-beautifier/', 'Tool'],
   ['2026-12-19', 'Which AI subscription should I buy? Plan picker', '/tools/which-ai-subscription/', 'Tool'],
   ['2026-12-19', 'Invisible character detector & remover', '/tools/invisible-character-detector/', 'Tool'],
   ['2026-12-19', 'QR code scam checker: is this QR code or link safe?', '/tools/qr-code-scam-checker/', 'Tool'],
@@ -583,6 +591,7 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 // ---- tools ----
 // Tools page: category, icon and launch date for each tool (newest first inside each category).
 const TOOL_META = {
+  '/tools/screenshot-beautifier/': ['everyone', '✨', '2026-12-19'],
   '/tools/which-ai-subscription/': ['everyone', '💳', '2026-12-19'],
   '/tools/invisible-character-detector/': ['everyone', '👻', '2026-12-19'],
   '/tools/qr-code-scam-checker/': ['everyone', '🔳', '2026-12-19'],
@@ -2312,6 +2321,118 @@ ${AP_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\
 </article>`,
 });
 
+// ---- Screenshot beautifier ----
+const SB_FAQ = [
+  ['Is this screenshot beautifier free?', 'Yes. No sign-up, no limits and no watermark unless you turn one on.'],
+  ['Are my screenshots uploaded?', 'No. The image is drawn on a canvas in your browser and saved straight to your device. Nothing is sent to a server, so it is safe for screenshots with private details.'],
+  ['What size should a screenshot be for X (Twitter), Instagram or LinkedIn?', 'Use 16:9 for X, YouTube and LinkedIn posts, 1:1 or 4:5 for the Instagram feed, and 9:16 for Stories, Reels and TikTok. Pick the ratio and the tool adds background around your screenshot instead of cropping it.'],
+  ['Will my screenshot lose quality?', 'No. The tool keeps your screenshot at its original resolution and adds the background around it, so a Retina or 4K screenshot stays sharp. Very large results are scaled down a little to stay within browser limits.'],
+  ['Can I get a transparent background?', 'Yes. Pick "Transparent" and download the PNG. The window, rounded corners and shadow stay, and the rest is see-through, ready for slides or design tools.'],
+  ['How do I paste a screenshot?', 'Take a screenshot to your clipboard (Windows: Win+Shift+S, Mac: Cmd+Ctrl+Shift+4) and press Ctrl+V or Cmd+V on this page.'],
+  ['Does it work on phones?', 'Yes. Tap "Choose a screenshot", pick one from your photos, then download the result. Copying images to the clipboard depends on your browser; Download always works.'],
+];
+pages.push({
+  url: '/tools/screenshot-beautifier/',
+  title: 'Screenshot Beautifier: Free, No Watermark, Nothing Uploaded',
+  description: 'Make screenshots look great: gradient background, padding, rounded corners, shadow and a Mac or browser frame. Sized for X, Instagram and YouTube. Free.',
+  type: 'article',
+  scripts: ['tool-beautify.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/screenshot-beautifier/', 'Screenshot beautifier']]),
+    {
+      '@type': 'WebApplication',
+      name: 'Screenshot Beautifier',
+      url: ORIGIN + '/tools/screenshot-beautifier/',
+      applicationCategory: 'DesignApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORIGIN + '/#org' },
+    },
+    { '@type': 'FAQPage', mainEntity: SB_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/screenshot-beautifier/', 'Screenshot beautifier']])}
+<span class="eyebrow">✨ Free tool</span>
+<h1>Make your <span class="hl">screenshots</span> look great</h1>
+<p class="lead">Drop in a screenshot and get a clean image with a gradient background, rounded corners, a soft shadow and an optional Mac or browser window. Sized for X, Instagram and YouTube. No watermark, nothing uploaded.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="sb-grid" aria-label="Screenshot beautifier">
+    <div class="panel sb-in">
+      <label class="sb-drop" id="sb-drop">
+        <input type="file" id="sb-file" accept="image/*" hidden>
+        <span class="sb-drop-icon" aria-hidden="true">🖼️</span>
+        <strong>Choose a screenshot</strong>
+        <span class="sb-drop-hint">or drop it here, or paste with Ctrl+V</span>
+        <small id="sb-file-name">Showing a sample. Add your own screenshot.</small>
+      </label>
+    </div>
+    <div class="panel sb-out">
+      <div class="sb-stage"><canvas id="sb-canvas" aria-label="Preview of your beautified screenshot"></canvas></div>
+      <div class="sb-actions">
+        <button type="button" class="btn btn-primary" id="sb-download">Download PNG</button>
+        <button type="button" class="btn btn-ghost" id="sb-copy">Copy image</button>
+        <span class="hint" id="sb-size"></span>
+      </div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Made in your browser. Your screenshot is never uploaded.</span></p>
+    </div>
+    <div class="panel sb-opts">
+      <div class="sb-row"><p class="qr-label">Background</p><div class="sb-swatches">${['ocean', 'sunset', 'mint', 'peach', 'candy', 'forest', 'night', 'byte', 'mono', 'black'].map((k) => '<button type="button" class="sb-sw" data-bg="' + k + '" aria-pressed="false" title="' + k + '"><span class="sr-only">' + k + '</span></button>').join('')}<button type="button" class="chip sb-chip" data-bg="match" aria-pressed="false">Match image</button><button type="button" class="chip sb-chip" data-bg="none" aria-pressed="false">Transparent</button></div></div>
+      <div class="sb-row"><p class="qr-label">Size</p><div class="ap-chips">${[['auto', 'Fit'], ['16:9', '16:9 · X, YouTube'], ['1:1', '1:1 · Square'], ['4:5', '4:5 · Instagram'], ['9:16', '9:16 · Stories']].map(([k, l]) => '<button type="button" class="chip sb-chip" data-ratio="' + k + '" aria-pressed="false">' + l + '</button>').join('')}</div></div>
+      <div class="sb-row"><p class="qr-label">Window</p><div class="ap-chips">${[['mac', 'Mac window'], ['browser', 'Browser'], ['none', 'None']].map(([k, l]) => '<button type="button" class="chip sb-chip" data-frame="' + k + '" aria-pressed="false">' + l + '</button>').join('')}</div></div>
+      <div class="sb-row" id="sb-url-row" hidden><p class="qr-label">Address bar text</p><input id="sb-url" type="text" aria-label="Address bar text" placeholder="bytebuddydev.com" maxlength="80" class="sb-text"></div>
+      <div class="sb-row" id="sb-theme-row"><p class="qr-label">Window colour</p><div class="ap-chips"><button type="button" class="chip sb-chip" data-wtheme="light" aria-pressed="false">Light</button><button type="button" class="chip sb-chip" data-wtheme="dark" aria-pressed="false">Dark</button></div></div>
+      <div class="sb-sliders">
+        <label>Padding <input type="range" id="sb-padding" min="0" max="25" value="8"></label>
+        <label>Corners <input type="range" id="sb-radius" min="0" max="40" value="12"></label>
+        <label>Shadow <input type="range" id="sb-shadow" min="0" max="100" value="50"></label>
+        <label>Gradient angle <input type="range" id="sb-angle" min="0" max="360" value="135"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="sb-watermark"><span>Add a small "bytebuddydev.com" credit (optional, thank you!)</span></label>
+    </div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>How to beautify a screenshot</h2>
+<ol>
+<li><strong>Add your screenshot.</strong> Click "Choose a screenshot", drop a file, or paste one with Ctrl+V (Cmd+V on a Mac).</li>
+<li><strong>Pick a background.</strong> A gradient, a soft grey, "Match image" (built from your screenshot's colours) or transparent.</li>
+<li><strong>Choose a size.</strong> "Fit" wraps the screenshot evenly. The other sizes match social media posts, so nothing gets cropped.</li>
+<li><strong>Add a window</strong> if you like: a Mac window with the three dots, or a browser with your own address bar text.</li>
+<li><strong>Download the PNG</strong> or copy it and paste it straight into X, Slack, Notion or your slides.</li>
+</ol>
+
+<h2>The best size for each platform</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Where you'll post it</th><th>Pick</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>X (Twitter), LinkedIn, YouTube, blog posts</td><td>16:9</td><td>Shows in full in the feed without cropping.</td></tr>
+<tr><td>Instagram feed</td><td>4:5</td><td>The tallest feed size, so it takes up more of the screen.</td></tr>
+<tr><td>Instagram, Facebook, carousels</td><td>1:1</td><td>Square works everywhere.</td></tr>
+<tr><td>Stories, Reels, TikTok, Shorts</td><td>9:16</td><td>Fills a phone screen.</td></tr>
+<tr><td>Slides, docs, Slack, GitHub README</td><td>Fit</td><td>Even padding all round, no extra space.</td></tr>
+</tbody></table></div>
+
+<h2>Tips for screenshots people actually read</h2>
+<ul>
+<li><strong>Crop tight first.</strong> Show only the part that matters. The background adds the breathing room.</li>
+<li><strong>Zoom in before you capture.</strong> Ctrl and + makes text bigger, so it's readable on a phone.</li>
+<li><strong>Hide private details.</strong> Blur or crop out emails, names, tokens and tabs. A beautiful screenshot is still a screenshot of your screen.</li>
+<li><strong>Use dark backgrounds for dark screenshots</strong> and bright gradients for light ones, or let "Match image" pick.</li>
+<li><strong>Keep one style.</strong> The same background and size on every post makes your posts easy to recognise.</li>
+</ul>
+
+<p class="meta">More free tools: <a href="/tools/which-ai-subscription/">Which AI subscription should I buy?</a>, <a href="/tools/ai-image-checker/">AI image checker</a>, <a href="/tools/invisible-character-detector/">invisible character detector</a>.</p>
+
+<h2>FAQ</h2>
+${SB_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -2648,6 +2769,7 @@ await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
 await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
+await build({ entryPoints: ['src/tools/beautify-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-beautify.js` });
 await build({ entryPoints: ['src/tools/ai-plans-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-ai-plans.js` });
 await build({ entryPoints: ['src/tools/hidden-chars-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-hidden-chars.js` });
 await build({ entryPoints: ['src/tools/qr-check.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-qr.js` });
