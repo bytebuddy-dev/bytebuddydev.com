@@ -13,6 +13,7 @@
 - [llms.txt generator & checker](https://bytebuddydev.com/tools/llms-txt-generator/): Paste your sitemap or drop your site folder: get an llms.txt sorted into sections, so AI agents find your important pages. Or check one against the spec.
 - [AI API cost calculator](https://bytebuddydev.com/tools/ai-api-cost-calculator/): What your Claude, OpenAI or Gemini app costs per month, with prompt caching and batch discounts worked in. Compare the same workload on every model.
 - [Claude Code statusline generator](https://bytebuddydev.com/tools/claude-code-statusline-generator/): Design the line under your Claude Code prompt: model, context bar, cost, git branch, usage limits. See it live, copy a tested script for Bash, Node, Python or PowerShell.
+- [AI image checker](https://bytebuddydev.com/tools/ai-image-checker/): Was this image made by AI? Drop it in to read the labels ChatGPT, Gemini, Firefly, Midjourney and Stable Diffusion leave inside the file. Nothing is uploaded.
 
 ## Guides
 

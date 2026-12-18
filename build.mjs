@@ -19,6 +19,7 @@ import { RULES as SECRET_RULES } from './src/tools/secret-rules.js';
 import { CHECKED as RULES_CHECKED } from './src/tools/rules-convert.js';
 import { CHECKED as LLMS_CHECKED, emit as llmsEmit, check as llmsCheck } from './src/tools/llms-txt.js';
 import { CHECKED as SL_CHECKED } from './src/tools/statusline-gen.js';
+import { CHECKED as AI_CHECKED } from './src/tools/ai-image-meta.js';
 import { MODELS as COST_MODELS, PROVIDERS as COST_PROVIDERS, TIERS as COST_TIERS, PRESETS as COST_PRESETS, DEFAULTS as COST_DEFAULTS, CHECKED as COST_CHECKED, CHECKED_MONTH as COST_CHECKED_MONTH } from './src/tools/ai-cost.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
@@ -255,12 +256,20 @@ const TOOLS = [
     blurb: 'Design the line under your Claude Code prompt: model, context bar, cost, git branch, usage limits. See it live, copy a tested script for Bash, Node, Python or PowerShell.',
     art: ['▓▓▓░░ 55%', 'Statusline generator'],
   },
+  {
+    url: '/tools/ai-image-checker/',
+    name: 'AI image checker',
+    short: 'AI image checker',
+    blurb: 'Was this image made by AI? Drop it in to read the labels ChatGPT, Gemini, Firefly, Midjourney and Stable Diffusion leave inside the file. Nothing is uploaded.',
+    art: ['🤖 or 📷?', 'AI image checker'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-19', 'AI image checker: was this image made by AI?', '/tools/ai-image-checker/', 'Tool'],
   ['2026-12-17', 'Claude Code statusline generator', '/tools/claude-code-statusline-generator/', 'Tool'],
   ['2026-12-17', 'Guide: your .claude folder can run code (AI Hulud)', '/blog/repo-files-that-run-code/', 'Guide'],
   ['2026-12-17', 'Guide: Cursor is now Grok Build, where your rules go', '/blog/cursor-is-now-grok-build/', 'Guide'],
@@ -1803,6 +1812,111 @@ ${SL_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </article>`,
 });
 
+// ---- AI image checker ----
+const AI_FAQ = [
+  ['Can this tell for sure if an image is AI?', 'Only when the file carries a label. Many AI tools now write one (Content Credentials or an IPTC tag), and this tool reads it. If there is no label, nothing can tell you for sure from the file alone: the label may have been stripped, or the tool never added one.'],
+  ['Why does a ChatGPT or Gemini image show "No metadata at all"?', 'Usually because it is not the original file. Screenshots, social media apps and messaging apps remove metadata, and so does saving the image again in many editors. Check the file you downloaded straight from the AI app.'],
+  ['Is my image uploaded anywhere?', 'No. The tool reads the file inside your browser with JavaScript. Nothing is sent to us or to anyone else. It also works offline once the page has loaded.'],
+  ['Can AI labels be faked or removed?', 'Yes. EXIF, XMP and PNG text can be edited in seconds with free tools. Content Credentials are signed, so a fake one fails a signature check. We read the credentials but do not check the signature; use contentcredentials.org/verify for that.'],
+  ['What is SynthID? Can this tool see it?', 'SynthID is an invisible watermark Google puts into the pixels of images made with its AI. It is not metadata, so this tool cannot see it. The Gemini app can check for it: upload the image and ask if it was made with Google AI.'],
+  ['Which file types work?', 'JPEG, PNG, WebP, HEIC and AVIF. The tool reads Content Credentials in all of them, plus EXIF, XMP and the text blocks AI apps write into PNG files.'],
+  ['Does "Camera info" prove a photo is real?', 'No. Camera make and model are just text in the file and can be copied or edited. Content Credentials signed by a camera (some Pixel, Samsung, Leica and Sony models sign photos) are much stronger, as long as the signature checks out.'],
+];
+pages.push({
+  url: '/tools/ai-image-checker/',
+  title: 'AI Image Checker: Was This Image Made by AI? Free, No Upload',
+  description: 'Check if an image is AI-generated. Reads Content Credentials, IPTC AI tags and prompts left by ChatGPT, Gemini, Firefly, Midjourney and more. No upload.',
+  type: 'article',
+  scripts: ['tool-ai-image.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/ai-image-checker/', 'AI image checker']]),
+    {
+      '@type': 'WebApplication',
+      name: 'AI Image Checker',
+      url: `${ORIGIN}/tools/ai-image-checker/`,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${ORIGIN}/#org` },
+    },
+    { '@type': 'FAQPage', mainEntity: AI_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/ai-image-checker/', 'AI image checker']])}
+<span class="eyebrow">🕵️ Free tool</span>
+<h1>Was this image <span class="hl">made by AI?</span></h1>
+<p class="lead">Drop an image to read the labels hidden inside the file. ChatGPT, Gemini, Adobe Firefly and many other AI tools leave them. You see exactly what was found and what it means, not a guess. Your image never leaves your device.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="duo" aria-label="AI image checker">
+    <div class="panel pick-panel ai-pick">
+      <div class="step-head"><h2>Check an image</h2></div>
+      <label class="drop" id="ai-drop">
+        <span class="big" aria-hidden="true">🖼️</span>
+        <p><strong>Drop an image here</strong> or click to choose one</p>
+        <p class="hint">Or paste it with Ctrl+V (⌘V on Mac). JPEG, PNG, WebP, HEIC, AVIF.</p>
+        <input type="file" id="ai-file" accept="image/*,.heic,.heif,.avif">
+      </label>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Checked in your browser. Nothing is uploaded, not even to us.</span></p>
+      <p class="hint"><strong>Tip:</strong> use the original file. A screenshot or a picture saved from social media has lost its labels.</p>
+    </div>
+    <div class="panel result" id="ai-result" aria-live="polite"><div class="res-empty"><span>🖼️</span><p>Loading the checker…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>How this AI image checker works</h2>
+<p>Most AI image tools now write a note into the files they make, saying the image came from AI. You can't see it in the picture, but it's in the file. This tool reads four kinds of notes:</p>
+<ol>
+<li><strong>Content Credentials (C2PA).</strong> A signed record of who made the file and how. OpenAI, Google, Adobe, Microsoft and others add it. Its <em>digital source type</em> says "trained algorithmic media" when the image was generated by AI.</li>
+<li><strong>The IPTC AI tag.</strong> The same "made by generative AI" value, written into the photo's XMP metadata. Meta AI, Midjourney and Google Photos use it.</li>
+<li><strong>AI tool names</strong> in the EXIF and XMP software fields, like "Midjourney" or "Adobe Firefly".</li>
+<li><strong>Prompts and settings</strong> that Stable Diffusion apps (AUTOMATIC1111, Forge, ComfyUI, InvokeAI) save inside the image.</li>
+</ol>
+<p>Each find is shown with where it was found, so you can judge it yourself. "Strong sign" means a formal AI label. "Hint" means an AI tool is named but there's no formal label.</p>
+
+<h2>Which AI tools label their images?</h2>
+<p>What we found in each company's own documentation, checked ${AI_CHECKED}:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>AI tool</th><th>What it puts in the file</th></tr></thead>
+<tbody>
+<tr><td>ChatGPT / OpenAI</td><td>Content Credentials signed by OpenAI, marked as made by generative AI. OpenAI says some API models are not covered.</td></tr>
+<tr><td>Google Gemini, Nano Banana, Imagen</td><td>Content Credentials signed by Google LLC (in the Gemini app since November 2025), plus the invisible SynthID watermark.</td></tr>
+<tr><td>Google Photos Magic Editor, Pixel</td><td>An IPTC tag saying "Edited with Google AI", and Content Credentials on AI edits.</td></tr>
+<tr><td>Adobe Firefly, Photoshop generative fill</td><td>Content Credentials. Generative fill is marked as <em>partly</em> AI.</td></tr>
+<tr><td>Microsoft Designer, Bing Image Creator</td><td>Content Credentials with the AI source type.</td></tr>
+<tr><td>Meta AI</td><td>The IPTC AI tag, plus an invisible watermark.</td></tr>
+<tr><td>Midjourney</td><td>The IPTC AI tag. The description often holds the prompt and a Job ID.</td></tr>
+<tr><td>FLUX (Black Forest Labs API)</td><td>Content Credentials. Images you make yourself with the open model are not signed.</td></tr>
+<tr><td>Stable Diffusion apps</td><td>The prompt and settings as text ("parameters", or the ComfyUI workflow). No formal label.</td></tr>
+<tr><td>Grok, Leonardo, Ideogram, Canva</td><td>We found no public documentation of a label.</td></tr>
+</tbody></table></div>
+
+<h2>"No AI label found" does not mean the image is real</h2>
+<p>This is the most important thing to know about any AI image checker. A missing label tells you very little, because labels get lost all the time:</p>
+<ul>
+<li><strong>Screenshots</strong> make a brand-new file with no labels.</li>
+<li><strong>Social media and messaging apps</strong> (Facebook, X, WhatsApp and most others) remove metadata when you upload.</li>
+<li><strong>Many AI tools add nothing</strong>, and anyone can delete labels with a free metadata tool.</li>
+</ul>
+<p>So a label is good evidence, and no label is no evidence. When the tool finds nothing, it suggests what to try next: a reverse image search, Google's SynthID check in the Gemini app, and a close look at hands, text and backgrounds.</p>
+
+<h2>Can AI labels be faked?</h2>
+<p>Plain metadata can. EXIF, XMP and PNG text are just text in the file, and anyone can edit them. Content Credentials are different: they are signed with a certificate, so a changed or fake record fails a signature check. This tool shows who signed the credentials but does not verify the signature. If it matters (a news photo, a court case, a viral claim), open the file in the <a href="https://contentcredentials.org/verify" rel="noopener">Content Credentials Verify</a> tool as well.</p>
+
+<h2>Invisible watermarks: what metadata can't show</h2>
+<p>Some companies also hide a watermark in the pixels themselves. Google's <strong>SynthID</strong> is the best known, and Meta uses its own. These survive screenshots better than metadata, but no metadata reader can see them, including this one. To check for SynthID, upload the image to the <a href="https://blog.google/technology/ai/ai-image-verification-gemini-app/" rel="noopener">Gemini app</a> and ask whether it was made with Google AI.</p>
+
+<p class="meta">Sources: <a href="https://spec.c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html" rel="noopener">C2PA specification</a>, <a href="https://cv.iptc.org/newscodes/digitalsourcetype/" rel="noopener">IPTC digital source type list</a>, <a href="https://help.openai.com/en/articles/8912793" rel="noopener">OpenAI</a>, <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/content-credentials" rel="noopener">Google Cloud</a>, <a href="https://blog.google/products/photos/ai-editing-transparency/" rel="noopener">Google Photos</a>, <a href="https://help.bfl.ai/articles/3705384267-c2pa-in-flux-generated-images" rel="noopener">Black Forest Labs</a>, <a href="https://about.fb.com/news/2024/02/labeling-ai-generated-images-on-facebook-instagram-and-threads/" rel="noopener">Meta</a>, <a href="https://iptc.org/news/midjourney-and-shutterstock-ai-sign-up-to-use-of-iptc-digital-source-type-for-generated-ai-content/" rel="noopener">IPTC on Midjourney</a>, <a href="https://iptc.org/news/microsoft-announces-signalling-of-generative-ai-content-using-iptc-and-c2pa-metadata/" rel="noopener">IPTC on Microsoft</a>. Checked ${AI_CHECKED}. We tested the reader on real Content Credentials files, including one signed by OpenAI.</p>
+
+<h2>FAQ</h2>
+${AI_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -2139,6 +2253,7 @@ await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
 await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
+await build({ entryPoints: ['src/tools/ai-image.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-ai-image.js` });
 await build({ entryPoints: ['src/tools/cost.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-cost.js` });
 await build({ entryPoints: ['src/tools/rules.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-rules.js` });
 await build({ entryPoints: ['src/tools/secrets.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-secrets.js` });
