@@ -15,6 +15,7 @@
 - [Claude Code statusline generator](https://bytebuddydev.com/tools/claude-code-statusline-generator/): Design the line under your Claude Code prompt: model, context bar, cost, git branch, usage limits. See it live, copy a tested script for Bash, Node, Python or PowerShell.
 - [AI image checker](https://bytebuddydev.com/tools/ai-image-checker/): Was this image made by AI? Drop it in to read the labels ChatGPT, Gemini, Firefly, Midjourney and Stable Diffusion leave inside the file. Nothing is uploaded.
 - [QR code scam checker](https://bytebuddydev.com/tools/qr-code-scam-checker/): Scan a QR code or paste a link or text message. See where it really goes and what it would do, with plain warnings for scam tricks. Nothing is opened.
+- [Invisible character detector](https://bytebuddydev.com/tools/invisible-character-detector/): Paste text to see zero-width spaces, odd spaces from ChatGPT, hidden messages and direction tricks, highlighted. Copy a clean version in one click.
 
 ## Guides
 

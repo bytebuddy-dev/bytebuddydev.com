@@ -21,6 +21,7 @@ import { CHECKED as LLMS_CHECKED, emit as llmsEmit, check as llmsCheck } from '.
 import { CHECKED as SL_CHECKED } from './src/tools/statusline-gen.js';
 import { CHECKED as AI_CHECKED } from './src/tools/ai-image-meta.js';
 import { CHECKED as QR_CHECKED } from './src/tools/link-check.js';
+import { CHECKED as HC_CHECKED } from './src/tools/hidden-chars.js';
 import { MODELS as COST_MODELS, PROVIDERS as COST_PROVIDERS, TIERS as COST_TIERS, PRESETS as COST_PRESETS, DEFAULTS as COST_DEFAULTS, CHECKED as COST_CHECKED, CHECKED_MONTH as COST_CHECKED_MONTH } from './src/tools/ai-cost.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
@@ -271,12 +272,20 @@ const TOOLS = [
     blurb: 'Scan a QR code or paste a link or text message. See where it really goes and what it would do, with plain warnings for scam tricks. Nothing is opened.',
     art: ['🔳 → ?', 'QR scam checker'],
   },
+  {
+    url: '/tools/invisible-character-detector/',
+    name: 'Invisible character detector',
+    short: 'Hidden character finder',
+    blurb: 'Paste text to see zero-width spaces, odd spaces from ChatGPT, hidden messages and direction tricks, highlighted. Copy a clean version in one click.',
+    art: ['ZWSP · NBSP', 'Hidden characters'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-19', 'Invisible character detector & remover', '/tools/invisible-character-detector/', 'Tool'],
   ['2026-12-19', 'QR code scam checker: is this QR code or link safe?', '/tools/qr-code-scam-checker/', 'Tool'],
   ['2026-12-19', 'Guide: how to tell if an image is AI-generated', '/blog/how-to-tell-if-image-is-ai/', 'Guide'],
   ['2026-12-19', 'Guide: why the AI label disappears from images (we tested it)', '/blog/why-ai-labels-disappear/', 'Guide'],
@@ -565,6 +574,7 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 // ---- tools ----
 // Tools page: category, icon and launch date for each tool (newest first inside each category).
 const TOOL_META = {
+  '/tools/invisible-character-detector/': ['everyone', '👻', '2026-12-19'],
   '/tools/qr-code-scam-checker/': ['everyone', '🔳', '2026-12-19'],
   '/tools/ai-image-checker/': ['everyone', '🕵️', '2026-12-19'],
   '/tools/claude-code-statusline-generator/': ['claude', '📟', '2026-12-17'],
@@ -583,11 +593,11 @@ const TOOL_CATS = [
   { id: 'setup', name: 'AI coding setup', icon: '⚙️', blurb: 'Config files for Cursor, Copilot, Codex, Gemini CLI and other AI agents.' },
   { id: 'safety', name: 'Security & costs', icon: '🛡️', blurb: 'Catch leaked keys before they ship, and know what your AI app will cost.' },
 ];
-const toolsSorted = TOOLS.map((t) => {
+const toolsSorted = TOOLS.map((t, idx) => {
   const m = TOOL_META[t.url];
   if (!m) throw new Error('TOOL_META missing for ' + t.url);
-  return { ...t, cat: m[0], icon: m[1], added: m[2] };
-}).sort((a, b) => b.added.localeCompare(a.added));
+  return { ...t, cat: m[0], icon: m[1], added: m[2], idx };
+}).sort((a, b) => b.added.localeCompare(a.added) || b.idx - a.idx);
 const isNew = (d) => Date.now() - new Date(d + 'T12:00:00Z').getTime() < 14 * 864e5;
 const shortDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const tcard = (t) =>
@@ -2081,6 +2091,106 @@ ${QR_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </article>`,
 });
 
+// ---- Invisible character detector ----
+const HC_FAQ = [
+  ['Does ChatGPT add invisible characters or a watermark to its text?', 'In April 2025 people noticed some ChatGPT models putting narrow no-break spaces (U+202F) into longer answers, and later reports mention GPT-5 doing it too. OpenAI has not said it is a watermark; it may simply be typography the models learned. This tool shows those characters and can swap them for normal spaces.'],
+  ['Will removing hidden characters make AI text undetectable?', 'No. AI detectors and teachers judge the wording, not invisible spaces. Removing them only fixes formatting problems. If you used AI for work that has to be your own, say so.'],
+  ['What is a zero-width space?', 'A character (U+200B) that takes up no room at all. It is meant to mark where a long word may break, but pasted into a password, a username, code or a spreadsheet it makes things fail for no visible reason.'],
+  ['Why does my code fail with an "invalid character" error?', 'Usually a no-break space or zero-width space copied from a web page, a PDF or a chat app. Paste the line here to see exactly where it is, then copy the clean version back.'],
+  ['What is hidden "tag" text?', 'Unicode has invisible copies of every English letter, called tags. A sentence written in tags shows nothing on screen, but programs, search engines and AI chatbots read it. Researchers have used it to hide instructions for AI tools inside normal-looking text. This tool decodes it so you can see the message.'],
+  ['Is my text sent anywhere?', 'No. Everything runs in your browser. Nothing you paste is uploaded or saved.'],
+  ['Why are emoji not flagged?', 'Many emoji are built from several characters joined by invisible joiners and selectors (a family emoji, a flag, a skin tone). The tool recognizes those normal combinations and leaves them alone. A long run of selectors is different: that can hide data inside one emoji, so it is flagged.'],
+];
+pages.push({
+  url: '/tools/invisible-character-detector/',
+  title: 'Invisible Character Detector & Remover: Find Hidden Unicode',
+  description: 'Paste text to see invisible characters: zero-width spaces, odd spaces from ChatGPT, hidden AI instructions, direction tricks. Get a clean copy. Nothing uploaded.',
+  type: 'article',
+  scripts: ['tool-hidden-chars.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/invisible-character-detector/', 'Invisible character detector']]),
+    {
+      '@type': 'WebApplication',
+      name: 'Invisible Character Detector & Remover',
+      url: `${ORIGIN}/tools/invisible-character-detector/`,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${ORIGIN}/#org` },
+    },
+    { '@type': 'FAQPage', mainEntity: HC_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/invisible-character-detector/', 'Invisible character detector']])}
+<span class="eyebrow">👻 Free tool</span>
+<h1>See the <span class="hl">hidden characters</span> in your text</h1>
+<p class="lead">Paste any text to find invisible characters, odd spaces from ChatGPT, hidden messages and direction tricks. Each one is highlighted and explained, and you get a clean copy. Nothing leaves your browser.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="duo" aria-label="Invisible character detector">
+    <div class="panel pick-panel hc-pick">
+      <div class="step-head"><h2>Paste your text</h2><button type="button" class="btn btn-ghost btn-sm" id="hc-clear">Clear</button></div>
+      <textarea id="hc-in" rows="12" spellcheck="false" placeholder="Paste text from ChatGPT, a PDF, a website, an email or code…" aria-label="Text to check"></textarea>
+      <div class="hc-ex"><span>Try an example:</span>
+        <button type="button" class="chip" data-example="chatgpt">ChatGPT-style text</button>
+        <button type="button" class="chip" data-example="ai">Hidden AI instructions</button>
+        <button type="button" class="chip" data-example="link">Fake link</button>
+      </div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Checked in your browser. Nothing you paste is uploaded.</span></p>
+    </div>
+    <div class="panel result" id="hc-result" aria-live="polite"><div class="res-empty"><span>🔍</span><p>Loading…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>What are invisible characters?</h2>
+<p>Text is made of characters, and not all of them show up on screen. Some take up no space at all, some look exactly like a normal space but aren't, and some quietly change how the text around them is shown. They get into your text when you copy from websites, PDFs, chat apps, Word documents or AI chatbots.</p>
+<p>Most of the time they're harmless. But they can break a password, a spreadsheet formula, a line of code or a "find and replace", and they're used on purpose to hide things.</p>
+
+<h2>What this tool finds</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Examples</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Invisible characters</td><td>Zero-width space, word joiner, soft hyphen, BOM</td><td>No width at all. Break searches, logins, code and data.</td></tr>
+<tr><td>Unusual spaces</td><td>No-break space, narrow no-break space, thin space</td><td>Look like spaces. Break code, CSV files and form checks.</td></tr>
+<tr><td>Direction controls</td><td>Right-to-left override, isolates</td><td>Reorder what you see. Used in "Trojan Source" code attacks and fake file names.</td></tr>
+<tr><td>Hidden tag text</td><td>Invisible copies of letters</td><td>Can hide a whole message, for example instructions for an AI chatbot.</td></tr>
+<tr><td>Variation selectors</td><td>Long runs after one emoji</td><td>Can hide data inside an emoji.</td></tr>
+<tr><td>Lookalike letters</td><td>Cyrillic "а", Greek "ο" in English words</td><td>Fake web addresses, dodging spam filters.</td></tr>
+<tr><td>Typographic characters</td><td>Curly quotes, long dashes, "…"</td><td>Fine in documents; break code and some forms.</td></tr>
+</tbody></table></div>
+
+<h2>Does ChatGPT add hidden characters?</h2>
+<p>Sometimes, yes, but probably not as a secret watermark. In April 2025 people noticed that some ChatGPT models put <strong>narrow no-break spaces</strong> (U+202F) into longer answers, and users on OpenAI's own forum later reported GPT-5 doing the same. OpenAI hasn't said it's a watermark; the likelier explanation is typography the models picked up from well-edited text. ChatGPT also uses plenty of curly quotes and long dashes.</p>
+<p>Two honest points:</p>
+<ul>
+<li><strong>Cleaning these out won't hide that text came from AI.</strong> Detectors and readers judge the words, not the spaces.</li>
+<li><strong>It does fix real problems</strong>: odd spaces that break code, search, or the layout of your website or app.</li>
+</ul>
+
+<h2>Hidden text that targets AI chatbots</h2>
+<p>Unicode has a set of invisible "tag" characters that mirror every English letter. A sentence written in them is invisible to you but readable by software. Security researcher Johann Rehberger showed in 2024 that AI chatbots read this hidden text, so it can smuggle instructions into a review, an email or a web page. In 2025 Paul Butler showed a similar trick that hides data inside a single emoji using variation selectors. This tool decodes both and shows you the hidden message.</p>
+
+<h2>Trojan Source: when code isn't what it looks like</h2>
+<p>Direction controls exist so Arabic and Hebrew can mix with English. In 2021, researchers at Cambridge showed they can also make source code display differently from how it runs, a bug class tracked as CVE-2021-42574 ("Trojan Source"). If you paste code from somewhere you don't fully trust, check it here first. Any direction control in code is a red flag.</p>
+
+<h2>How to remove invisible characters</h2>
+<ol>
+<li>Paste your text above. Hidden characters show up as colored labels like <code>ZWSP</code> or <code>NNBSP</code>.</li>
+<li>Pick what to fix. Invisible characters, odd spaces, direction controls and hidden text are fixed by default. Lookalike letters and curly quotes are optional.</li>
+<li>Click <strong>Copy clean text</strong> and paste it where you need it.</li>
+</ol>
+
+<p class="meta">Sources: <a href="https://community.openai.com/t/gpt-5-non-reasoning-outputs-u-202f-narrow-no-break-space-instead-of-normal-spaces-breaks-text-rendering-on-macos-apps/1362321" rel="noopener">OpenAI forum: GPT-5 and U+202F</a>, <a href="https://embracethered.com/blog/posts/2024/hiding-and-finding-text-with-unicode-tags/" rel="noopener">Embrace The Red: hiding text with Unicode tags</a>, <a href="https://paulbutler.org/2025/smuggling-arbitrary-data-through-an-emoji/" rel="noopener">Paul Butler: smuggling data through an emoji</a>, <a href="https://trojansource.codes/" rel="noopener">Trojan Source</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-42574" rel="noopener">CVE-2021-42574</a>. Checked ${HC_CHECKED}. More: <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>, <a href="/tools/ai-image-checker/">AI image checker</a>.</p>
+
+<h2>FAQ</h2>
+${HC_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -2417,6 +2527,7 @@ await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
 await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
+await build({ entryPoints: ['src/tools/hidden-chars-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-hidden-chars.js` });
 await build({ entryPoints: ['src/tools/qr-check.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-qr.js` });
 await build({ entryPoints: ['src/tools/ai-image.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-ai-image.js` });
 await build({ entryPoints: ['src/tools/cost.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-cost.js` });

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Invisible Character Detector &amp; Remover: Find Hidden Unicode</title>
+<meta name="description" content="Paste text to see invisible characters: zero-width spaces, odd spaces from ChatGPT, hidden AI instructions, direction tricks. Get a clean copy. Nothing uploaded.">
+<link rel="canonical" href="https://bytebuddydev.com/tools/invisible-character-detector/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Invisible Character Detector &amp; Remover: Find Hidden Unicode">
+<meta property="og:description" content="Paste text to see invisible characters: zero-width spaces, odd spaces from ChatGPT, hidden AI instructions, direction tricks. Get a clean copy. Nothing uploaded.">
+<meta property="og:url" content="https://bytebuddydev.com/tools/invisible-character-detector/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxtfxm2z">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://bytebuddydev.com/tools/"},{"@type":"ListItem","position":3,"name":"Invisible character detector","item":"https://bytebuddydev.com/tools/invisible-character-detector/"}]},{"@type":"WebApplication","name":"Invisible Character Detector & Remover","url":"https://bytebuddydev.com/tools/invisible-character-detector/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://bytebuddydev.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does ChatGPT add invisible characters or a watermark to its text?","acceptedAnswer":{"@type":"Answer","text":"In April 2025 people noticed some ChatGPT models putting narrow no-break spaces (U+202F) into longer answers, and later reports mention GPT-5 doing it too. OpenAI has not said it is a watermark; it may simply be typography the models learned. This tool shows those characters and can swap them for normal spaces."}},{"@type":"Question","name":"Will removing hidden characters make AI text undetectable?","acceptedAnswer":{"@type":"Answer","text":"No. AI detectors and teachers judge the wording, not invisible spaces. Removing them only fixes formatting problems. If you used AI for work that has to be your own, say so."}},{"@type":"Question","name":"What is a zero-width space?","acceptedAnswer":{"@type":"Answer","text":"A character (U+200B) that takes up no room at all. It is meant to mark where a long word may break, but pasted into a password, a username, code or a spreadsheet it makes things fail for no visible reason."}},{"@type":"Question","name":"Why does my code fail with an \"invalid character\" error?","acceptedAnswer":{"@type":"Answer","text":"Usually a no-break space or zero-width space copied from a web page, a PDF or a chat app. Paste the line here to see exactly where it is, then copy the clean version back."}},{"@type":"Question","name":"What is hidden \"tag\" text?","acceptedAnswer":{"@type":"Answer","text":"Unicode has invisible copies of every English letter, called tags. A sentence written in tags shows nothing on screen, but programs, search engines and AI chatbots read it. Researchers have used it to hide instructions for AI tools inside normal-looking text. This tool decodes it so you can see the message."}},{"@type":"Question","name":"Is my text sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. Nothing you paste is uploaded or saved."}},{"@type":"Question","name":"Why are emoji not flagged?","acceptedAnswer":{"@type":"Answer","text":"Many emoji are built from several characters joined by invisible joiners and selectors (a family emoji, a flag, a skin tone). The tool recognizes those normal combinations and leaves them alone. A long run of selectors is different: that can hide data inside one emoji, so it is flagged."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap page-hero"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Invisible character detector</nav>
+<span class="eyebrow">👻 Free tool</span>
+<h1>See the <span class="hl">hidden characters</span> in your text</h1>
+<p class="lead">Paste any text to find invisible characters, odd spaces from ChatGPT, hidden messages and direction tricks. Each one is highlighted and explained, and you get a clean copy. Nothing leaves your browser.</p>
+</div>
+<div id="tool" class="wrap tool simple">
+  <section class="duo" aria-label="Invisible character detector">
+    <div class="panel pick-panel hc-pick">
+      <div class="step-head"><h2>Paste your text</h2><button type="button" class="btn btn-ghost btn-sm" id="hc-clear">Clear</button></div>
+      <textarea id="hc-in" rows="12" spellcheck="false" placeholder="Paste text from ChatGPT, a PDF, a website, an email or code…" aria-label="Text to check"></textarea>
+      <div class="hc-ex"><span>Try an example:</span>
+        <button type="button" class="chip" data-example="chatgpt">ChatGPT-style text</button>
+        <button type="button" class="chip" data-example="ai">Hidden AI instructions</button>
+        <button type="button" class="chip" data-example="link">Fake link</button>
+      </div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Checked in your browser. Nothing you paste is uploaded.</span></p>
+    </div>
+    <div class="panel result" id="hc-result" aria-live="polite"><div class="res-empty"><span>🔍</span><p>Loading…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>📖 The guide · 4 min read</span></div>
+
+<div class="wrap guide-layout"><article class="article guide" id="guide">
+<h2 id="what-are-invisible-characters">What are invisible characters?</h2>
+<p>Text is made of characters, and not all of them show up on screen. Some take up no space at all, some look exactly like a normal space but aren't, and some quietly change how the text around them is shown. They get into your text when you copy from websites, PDFs, chat apps, Word documents or AI chatbots.</p>
+<p>Most of the time they're harmless. But they can break a password, a spreadsheet formula, a line of code or a "find and replace", and they're used on purpose to hide things.</p>
+
+<h2 id="what-this-tool-finds">What this tool finds</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Examples</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Invisible characters</td><td>Zero-width space, word joiner, soft hyphen, BOM</td><td>No width at all. Break searches, logins, code and data.</td></tr>
+<tr><td>Unusual spaces</td><td>No-break space, narrow no-break space, thin space</td><td>Look like spaces. Break code, CSV files and form checks.</td></tr>
+<tr><td>Direction controls</td><td>Right-to-left override, isolates</td><td>Reorder what you see. Used in "Trojan Source" code attacks and fake file names.</td></tr>
+<tr><td>Hidden tag text</td><td>Invisible copies of letters</td><td>Can hide a whole message, for example instructions for an AI chatbot.</td></tr>
+<tr><td>Variation selectors</td><td>Long runs after one emoji</td><td>Can hide data inside an emoji.</td></tr>
+<tr><td>Lookalike letters</td><td>Cyrillic "а", Greek "ο" in English words</td><td>Fake web addresses, dodging spam filters.</td></tr>
+<tr><td>Typographic characters</td><td>Curly quotes, long dashes, "…"</td><td>Fine in documents; break code and some forms.</td></tr>
+</tbody></table></div>
+
+<h2 id="does-chatgpt-add-hidden-characters">Does ChatGPT add hidden characters?</h2>
+<p>Sometimes, yes, but probably not as a secret watermark. In April 2025 people noticed that some ChatGPT models put <strong>narrow no-break spaces</strong> (U+202F) into longer answers, and users on OpenAI's own forum later reported GPT-5 doing the same. OpenAI hasn't said it's a watermark; the likelier explanation is typography the models picked up from well-edited text. ChatGPT also uses plenty of curly quotes and long dashes.</p>
+<p>Two honest points:</p>
+<ul>
+<li><strong>Cleaning these out won't hide that text came from AI.</strong> Detectors and readers judge the words, not the spaces.</li>
+<li><strong>It does fix real problems</strong>: odd spaces that break code, search, or the layout of your website or app.</li>
+</ul>
+
+<h2 id="hidden-text-that-targets-ai-chatbots">Hidden text that targets AI chatbots</h2>
+<p>Unicode has a set of invisible "tag" characters that mirror every English letter. A sentence written in them is invisible to you but readable by software. Security researcher Johann Rehberger showed in 2024 that AI chatbots read this hidden text, so it can smuggle instructions into a review, an email or a web page. In 2025 Paul Butler showed a similar trick that hides data inside a single emoji using variation selectors. This tool decodes both and shows you the hidden message.</p>
+
+<h2 id="trojan-source-when-code-isn-t-what-it-looks-like">Trojan Source: when code isn't what it looks like</h2>
+<p>Direction controls exist so Arabic and Hebrew can mix with English. In 2021, researchers at Cambridge showed they can also make source code display differently from how it runs, a bug class tracked as CVE-2021-42574 ("Trojan Source"). If you paste code from somewhere you don't fully trust, check it here first. Any direction control in code is a red flag.</p>
+
+<h2 id="how-to-remove-invisible-characters">How to remove invisible characters</h2>
+<ol>
+<li>Paste your text above. Hidden characters show up as colored labels like <code>ZWSP</code> or <code>NNBSP</code>.</li>
+<li>Pick what to fix. Invisible characters, odd spaces, direction controls and hidden text are fixed by default. Lookalike letters and curly quotes are optional.</li>
+<li>Click <strong>Copy clean text</strong> and paste it where you need it.</li>
+</ol>
+
+<p class="meta">Sources: <a href="https://community.openai.com/t/gpt-5-non-reasoning-outputs-u-202f-narrow-no-break-space-instead-of-normal-spaces-breaks-text-rendering-on-macos-apps/1362321" rel="noopener">OpenAI forum: GPT-5 and U+202F</a>, <a href="https://embracethered.com/blog/posts/2024/hiding-and-finding-text-with-unicode-tags/" rel="noopener">Embrace The Red: hiding text with Unicode tags</a>, <a href="https://paulbutler.org/2025/smuggling-arbitrary-data-through-an-emoji/" rel="noopener">Paul Butler: smuggling data through an emoji</a>, <a href="https://trojansource.codes/" rel="noopener">Trojan Source</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-42574" rel="noopener">CVE-2021-42574</a>. Checked December 19, 2026. More: <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>, <a href="/tools/ai-image-checker/">AI image checker</a>.</p>
+
+<div class="faq-head"><span class="kicker">Quick answers</span><h2 id="faq">FAQ</h2><p>7 questions people ask. Click one to open it.</p></div><div class="faq-list"><details class="faq-item"><summary><h3 id="does-chatgpt-add-invisible-characters-or-a-watermark-to-its-">Does ChatGPT add invisible characters or a watermark to its text?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>In April 2025 people noticed some ChatGPT models putting narrow no-break spaces (U+202F) into longer answers, and later reports mention GPT-5 doing it too. OpenAI has not said it is a watermark; it may simply be typography the models learned. This tool shows those characters and can swap them for normal spaces.</p></div></details><details class="faq-item"><summary><h3 id="will-removing-hidden-characters-make-ai-text-undetectable">Will removing hidden characters make AI text undetectable?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>No. AI detectors and teachers judge the wording, not invisible spaces. Removing them only fixes formatting problems. If you used AI for work that has to be your own, say so.</p></div></details><details class="faq-item"><summary><h3 id="what-is-a-zero-width-space">What is a zero-width space?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>A character (U+200B) that takes up no room at all. It is meant to mark where a long word may break, but pasted into a password, a username, code or a spreadsheet it makes things fail for no visible reason.</p></div></details><details class="faq-item"><summary><h3 id="why-does-my-code-fail-with-an-quot-invalid-character-quot-er">Why does my code fail with an &quot;invalid character&quot; error?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Usually a no-break space or zero-width space copied from a web page, a PDF or a chat app. Paste the line here to see exactly where it is, then copy the clean version back.</p></div></details><details class="faq-item"><summary><h3 id="what-is-hidden-quot-tag-quot-text">What is hidden &quot;tag&quot; text?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Unicode has invisible copies of every English letter, called tags. A sentence written in tags shows nothing on screen, but programs, search engines and AI chatbots read it. Researchers have used it to hide instructions for AI tools inside normal-looking text. This tool decodes it so you can see the message.</p></div></details><details class="faq-item"><summary><h3 id="is-my-text-sent-anywhere">Is my text sent anywhere?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>No. Everything runs in your browser. Nothing you paste is uploaded or saved.</p></div></details><details class="faq-item"><summary><h3 id="why-are-emoji-not-flagged">Why are emoji not flagged?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Many emoji are built from several characters joined by invisible joiners and selectors (a family emoji, a flag, a skin tone). The tool recognizes those normal combinations and leaves them alone. A long run of selectors is different: that can hide data inside one emoji, so it is flagged.</p></div></details></div>
+</article><aside class="guide-side"><nav class="guide-toc" aria-label="In this guide"><p class="toc-h">In this guide <small>4 min read</small></p><ol><li><a href="#what-are-invisible-characters"><span>01</span>What are invisible characters?</a></li><li><a href="#what-this-tool-finds"><span>02</span>What this tool finds</a></li><li><a href="#does-chatgpt-add-hidden-characters"><span>03</span>Does ChatGPT add hidden characters?</a></li><li><a href="#hidden-text-that-targets-ai-chatbots"><span>04</span>Hidden text that targets AI chatbots</a></li><li><a href="#trojan-source-when-code-isn-t-what-it-looks-like"><span>05</span>Trojan Source: when code isn't what it looks like</a></li><li><a href="#how-to-remove-invisible-characters"><span>06</span>How to remove invisible characters</a></li><li><a href="#faq"><span>?</span>FAQ</a></li></ol><a class="toc-top" href="#tool">↑ Back to the tool</a></nav></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/ai-image-checker/">AI image checker</a><a href="/tools/qr-code-scam-checker/">QR scam checker</a><a href="/tools/invisible-character-detector/">Hidden character finder</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxtfxm2z"></script>
+<script type="module" src="/assets/chat.js?v=mxtfxm2z"></script>
+<script type="module" src="/assets/tool-hidden-chars.js?v=mxtfxm2z"></script>
+</body>
+</html>
