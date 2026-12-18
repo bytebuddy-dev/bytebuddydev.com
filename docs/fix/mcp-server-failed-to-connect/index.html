@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Claude Code MCP Server &quot;Failed to connect&quot;: How to Fix It</title>
+<meta name="description" content="Your MCP server shows ✘ Failed to connect in claude mcp list or /mcp. Find the cause in 2 minutes: the status detail, a manual run, and the 6 usual mistakes.">
+<link rel="canonical" href="https://bytebuddydev.com/fix/mcp-server-failed-to-connect/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code MCP Server &quot;Failed to connect&quot;: How to Fix It">
+<meta property="og:description" content="Your MCP server shows ✘ Failed to connect in claude mcp list or /mcp. Find the cause in 2 minutes: the status detail, a manual run, and the 6 usual mistakes.">
+<meta property="og:url" content="https://bytebuddydev.com/fix/mcp-server-failed-to-connect/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxtbtla7">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Fixes","item":"https://bytebuddydev.com/fix/"},{"@type":"ListItem","position":3,"name":"Claude Code MCP Server \"Failed to connect\": How to Fix It","item":"https://bytebuddydev.com/fix/mcp-server-failed-to-connect/"}]},{"@type":"TechArticle","headline":"Claude Code MCP Server \"Failed to connect\": How to Fix It","description":"Your MCP server shows ✘ Failed to connect in claude mcp list or /mcp. Find the cause in 2 minutes: the status detail, a manual run, and the 6 usual mistakes.","datePublished":"2026-12-17","dateModified":"2026-12-17","url":"https://bytebuddydev.com/fix/mcp-server-failed-to-connect/","mainEntityOfPage":"https://bytebuddydev.com/fix/mcp-server-failed-to-connect/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/fix/">Fixes</a> / Claude Code MCP Server &quot;Failed to connect&quot;: How to Fix It</nav>
+<span class="eyebrow">🔌 Fix</span>
+<h1>Claude Code MCP Server &quot;Failed to connect&quot;: How to Fix It</h1>
+<p class="lead">Your MCP server shows ✘ Failed to connect in claude mcp list or /mcp. Find the cause in 2 minutes: the status detail, a manual run, and the 6 usual mistakes.</p>
+<div class="fix-err"><span class="fix-err-k">The error</span><code>✘ Failed to connect</code><small>Claude Code (terminal and VS Code) · claude mcp list · the /mcp panel</small></div>
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-17">December 17, 2026</time> · 4 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>🔌</span><small>mcp.json</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="mcp-server-failed-to-connect" data-minutes="4" data-total="4">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li><strong>Read the detail first:</strong> <code>claude mcp list</code> and <code>claude mcp get &lt;name&gt;</code> show why it failed (Claude Code 2.1.219 and later).</li><li><strong>Run the command yourself.</strong> If it errors in your terminal, it fails in Claude Code too.</li><li><strong>The usual causes:</strong> a missing <code>--</code> in <code>claude mcp add</code>, a relative path, the wrong config file, a slow first <code>npx</code> download, a missing API key.</li><li><strong>Edited .mcp.json?</strong> Claude Code only reads it when a session starts. Restart.</li></ul></aside>
+<p>When Claude Code can&#39;t start an MCP server, or the server&#39;s URL doesn&#39;t answer, <code>claude mcp list</code> shows <code>✘ Failed to connect</code> (or <code>✘ Connection error</code>) next to it:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">claude mcp list</code></pre></figure>
+<p>In a session, <code>/mcp</code> shows the same, and the VS Code extension marks it <strong>Failed</strong>. Older Windows consoles, like the default one on Windows 10, show <code>×</code> in place of <code>✘</code>. Here&#39;s how to find the cause, quickest checks first.</p>
+<h2 id="1-read-the-failure-detail">1. Read the failure detail<a class="anchor" href="#1-read-the-failure-detail" aria-label="Link to this section">#</a></h2>
+<p>Since version 2.1.219, Claude Code adds the reason to the status: the error code, the HTTP status, or the server&#39;s own error text. It often names the problem outright, like a missing header or a rejected token.</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">claude mcp get playwright</code></pre></figure>
+<p>Older versions show only the bare status, so update Claude Code if you see no detail. The status <code>Connection error</code> never has a detail on any version; skip to step 2.</p>
+<p>Also look for warnings in the <code>claude mcp list</code> output. Claude Code flags config values with hidden spaces at the start or end, a common problem after pasting a token.</p>
+<h2 id="2-run-the-server-command-yourself">2. Run the server command yourself<a class="anchor" href="#2-run-the-server-command-yourself" aria-label="Link to this section">#</a></h2>
+<p>For a local (stdio) server, copy the command from <code>claude mcp get &lt;name&gt;</code> and run it in your terminal:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">npx -y @playwright/mcp@latest</code></pre></figure>
+<ul>
+<li><strong>It starts and waits:</strong> the server works. The problem is how it was added (step 3).</li>
+<li><strong>It errors:</strong> the message names what&#39;s missing, like Node.js, Python, a browser, or an API key. Fix that first.</li>
+<li><strong><code>command not found</code> or <code>ENOENT</code>:</strong> the program isn&#39;t installed or isn&#39;t on your <code>PATH</code>. See <a href="/fix/spawn-npx-enoent/">Fix spawn npx ENOENT</a>.</li>
+</ul>
+<p>For a remote (HTTP) server, check the URL answers:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">curl -I https://mcp.sentry.dev/mcp</code></pre></figure>
+<p>In PowerShell, type <code>curl.exe</code> so you get real curl. A <code>404</code> or <code>405</code> is fine: many MCP endpoints only answer POST, so the server is up. A <code>401</code> or <code>403</code> means it&#39;s up and wants you to sign in: run <code>/mcp</code>, pick the server and choose <strong>Authenticate</strong>. No response means a wrong URL or a network problem.</p>
+<h2 id="3-check-the-six-usual-mistakes">3. Check the six usual mistakes<a class="anchor" href="#3-check-the-six-usual-mistakes" aria-label="Link to this section">#</a></h2>
+<h3 id="you-left-out-the">You left out the <code>--</code><a class="anchor" href="#you-left-out-the" aria-label="Link to this section">#</a></h3>
+<p>Everything after <code>--</code> is the server&#39;s command. Without it, Claude Code reads the server&#39;s flags as its own and saves the wrong command.</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-comment"># wrong</span>
+claude mcp add playwright npx -y @playwright/mcp@latest
+<span class="hljs-comment"># right</span>
+claude mcp add playwright -- npx -y @playwright/mcp@latest</code></pre></figure>
+<p>If <code>claude mcp get</code> shows a different command from the one you meant, remove the server (<code>claude mcp remove playwright</code>) and add it again with <code>--</code>.</p>
+<h3 id="a-relative-path">A relative path<a class="anchor" href="#a-relative-path" aria-label="Link to this section">#</a></h3>
+<p>Paths like <code>./server.js</code> in <code>command</code> or <code>args</code> are resolved from the folder you started Claude Code in, not the folder <code>.mcp.json</code> is in. So the server works from one folder and fails from another. Use absolute paths for local scripts. Programs on your <code>PATH</code>, like <code>npx</code> and <code>uvx</code>, are fine as they are.</p>
+<h3 id="the-config-is-in-the-wrong-file">The config is in the wrong file<a class="anchor" href="#the-config-is-in-the-wrong-file" aria-label="Link to this section">#</a></h3>
+<p>Claude Code reads MCP servers from two places only:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>You, in every project (user) or this project only (local)</td>
+<td><code>~/.claude.json</code></td>
+</tr>
+<tr>
+<td>Everyone on the project</td>
+<td><code>.mcp.json</code> at the project root</td>
+</tr>
+</tbody></table>
+</div><p>It does <strong>not</strong> read <code>~/.claude/mcp.json</code>, <code>~/.claude/.mcp.json</code>, <code>settings.json</code> or Claude Desktop&#39;s config. Servers go under an <code>mcpServers</code> key. The safest way is to let <code>claude mcp add</code> write the file for you.</p>
+<h3 id="the-first-run-timed-out">The first run timed out<a class="anchor" href="#the-first-run-timed-out" aria-label="Link to this section">#</a></h3>
+<p>The first time, <code>npx</code> has to download the package, which can take longer than the 30-second startup limit. Try again; it&#39;s cached after that. Or give it more time:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">MCP_TIMEOUT=60000 claude</code></pre></figure>
+<p>More in <a href="/fix/claude-code-mcp-timeout/">Fix MCP &quot;Connection timed out at startup&quot;</a>.</p>
+<h3 id="a-missing-api-key">A missing API key<a class="anchor" href="#a-missing-api-key" aria-label="Link to this section">#</a></h3>
+<p>Many servers need a key in an environment variable. Some fail without it; others connect but show no tools. Pass it when you add the server:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">claude mcp add github --<span class="hljs-built_in">env</span> GITHUB_TOKEN=your-token -- npx -y your-github-server</code></pre></figure>
+<p>or in the server&#39;s <code>env</code> field in <code>.mcp.json</code>. The server&#39;s README lists the variables it needs.</p>
+<h3 id="you-turned-it-down-earlier">You turned it down earlier<a class="anchor" href="#you-turned-it-down-earlier" aria-label="Link to this section">#</a></h3>
+<p>Project servers in <code>.mcp.json</code> ask for your approval once. If you said no, Claude Code skips them. Reset your answers and restart:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">claude mcp reset-project-choices</code></pre></figure>
+<h2 id="4-still-failing-read-the-debug-log">4. Still failing? Read the debug log<a class="anchor" href="#4-still-failing-read-the-debug-log" aria-label="Link to this section">#</a></h2>
+<p>Start Claude Code with MCP debug logging:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">claude --debug=mcp</code></pre></figure>
+<p>The log goes to <code>~/.claude/debug/&lt;session-id&gt;.txt</code> and includes each server&#39;s error output. If a server shows as connected but lists zero tools, try <strong>Reconnect</strong> in <code>/mcp</code> first, then read this log.</p>
+<h2 id="changes-not-showing-up">Changes not showing up?<a class="anchor" href="#changes-not-showing-up" aria-label="Link to this section">#</a></h2>
+<p>Claude Code reads <code>.mcp.json</code> when a session starts. After editing it, exit and start a new session. If a server still doesn&#39;t appear, run <code>claude mcp list</code> and look for a parse warning: Claude Code skips a broken entry and names the field that&#39;s wrong.</p>
+<h2 id="faq">FAQ<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<h3 id="whats-the-difference-between-failed-to-connect-and-connectio">What&#39;s the difference between &quot;Failed to connect&quot; and &quot;Connection error&quot;?<a class="anchor" href="#whats-the-difference-between-failed-to-connect-and-connectio" aria-label="Link to this section">#</a></h3>
+<p>Both mean the server didn&#39;t start or its URL didn&#39;t respond. <code>Failed to connect</code> carries a detail on Claude Code 2.1.219 and later; <code>Connection error</code> never does, so go straight to running the command yourself.</p>
+<h3 id="where-does-claude-code-store-mcp-servers">Where does Claude Code store MCP servers?<a class="anchor" href="#where-does-claude-code-store-mcp-servers" aria-label="Link to this section">#</a></h3>
+<p><code>~/.claude.json</code> for user and local scope, and <code>.mcp.json</code> in the project root for project scope.</p>
+<h3 id="it-says-needs-authentication-instead">It says &quot;Needs authentication&quot; instead.<a class="anchor" href="#it-says-needs-authentication-instead" aria-label="Link to this section">#</a></h3>
+<p>That&#39;s not a failure. The server is up and wants you to sign in. Run <code>/mcp</code>, select the server and choose <strong>Authenticate</strong>. If the browser doesn&#39;t open, copy the URL from the terminal.</p>
+<h3 id="can-i-generate-the-config-instead-of-writing-it">Can I generate the config instead of writing it?<a class="anchor" href="#can-i-generate-the-config-instead-of-writing-it" aria-label="Link to this section">#</a></h3>
+<p>Yes. Our free <a href="/tools/mcp-config-generator/">MCP config generator</a> writes the exact <code>claude mcp add</code> command or <code>.mcp.json</code> for popular servers, for Claude Code and 9 other apps.</p>
+<p><em>Sources: <a href="https://code.claude.com/docs/en/mcp-quickstart" rel="noopener">Claude Code docs: MCP quickstart (troubleshooting)</a>, <a href="https://code.claude.com/docs/en/debug-your-config" rel="noopener">Claude Code docs: debug your configuration</a>, <a href="https://code.claude.com/docs/en/mcp" rel="noopener">Claude Code docs: MCP</a>. Checked December 17, 2026.</em></p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Claude%20Code%20MCP%20Server%20%22Failed%20to%20connect%22%3A%20How%20to%20Fix%20It&amp;url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fmcp-server-failed-to-connect%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fmcp-server-failed-to-connect%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>MCP config generator &amp; converter</strong><p>The exact MCP config for Claude Code, Cursor, VS Code, Codex and 6 more apps, or convert one app's config to another.</p></div><a class="btn btn-primary" href="/tools/mcp-config-generator/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">4 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#1-read-the-failure-detail" data-id="1-read-the-failure-detail">1. Read the failure detail</a></li><li><a href="#2-run-the-server-command-yourself" data-id="2-run-the-server-command-yourself">2. Run the server command yourself</a></li><li><a href="#3-check-the-six-usual-mistakes" data-id="3-check-the-six-usual-mistakes">3. Check the six usual mistakes</a></li><li><a href="#4-still-failing-read-the-debug-log" data-id="4-still-failing-read-the-debug-log">4. Still failing? Read the debug log</a></li><li><a href="#changes-not-showing-up" data-id="changes-not-showing-up">Changes not showing up?</a></li><li><a href="#faq" data-id="faq">FAQ</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/fix/">All fixes →</a></div><div class="cards"><a class="card post-card next" href="/fix/spawn-npx-enoent/" data-slug="spawn-npx-enoent"><div class="post-art" aria-hidden="true"><span>🧯</span><small>mcp.json</small></div><div class="body"><span class="tag">4 min read</span><h3>Fix spawn npx ENOENT (MCP Server Won't Start)</h3><p>Why MCP servers fail with spawn npx ENOENT in Claude Desktop, Claude Code, Cursor or VS Code, and the fix for Windows, macOS with nvm, and Linux.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/claude-code-mcp-timeout/" data-slug="claude-code-mcp-timeout"><div class="post-art" aria-hidden="true"><span>⏱️</span><small>mcp.json</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix Claude Code MCP &quot;Connection timed out at startup&quot;</h3><p>Your MCP server takes too long to start in Claude Code. Raise MCP_TIMEOUT (default 30s), and the other MCP limits: tool calls, idle calls, HTTP requests.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/mcp-output-too-large/" data-slug="mcp-output-too-large"><div class="post-art" aria-hidden="true"><span>📦</span><small>mcp.json</small></div><div class="body"><span class="tag">3 min read</span><h3>Claude Code MCP Output Too Large? MAX_MCP_OUTPUT_TOKENS Explained</h3><p>Why Claude Code saves big MCP tool results to a file, what the 10,000 and 25,000 token limits mean, and how to raise them with MAX_MCP_OUTPUT_TOKENS.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/chat.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/blog.js?v=mxtbtla7"></script>
+</body>
+</html>

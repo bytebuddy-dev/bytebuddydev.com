@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Fix spawn npx ENOENT (MCP Server Won't Start)</title>
+<meta name="description" content="Why MCP servers fail with spawn npx ENOENT in Claude Desktop, Claude Code, Cursor or VS Code, and the fix for Windows, macOS with nvm, and Linux.">
+<link rel="canonical" href="https://bytebuddydev.com/fix/spawn-npx-enoent/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fix spawn npx ENOENT (MCP Server Won't Start)">
+<meta property="og:description" content="Why MCP servers fail with spawn npx ENOENT in Claude Desktop, Claude Code, Cursor or VS Code, and the fix for Windows, macOS with nvm, and Linux.">
+<meta property="og:url" content="https://bytebuddydev.com/fix/spawn-npx-enoent/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxtbtla7">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Fixes","item":"https://bytebuddydev.com/fix/"},{"@type":"ListItem","position":3,"name":"Fix spawn npx ENOENT (MCP Server Won't Start)","item":"https://bytebuddydev.com/fix/spawn-npx-enoent/"}]},{"@type":"TechArticle","headline":"Fix spawn npx ENOENT (MCP Server Won't Start)","description":"Why MCP servers fail with spawn npx ENOENT in Claude Desktop, Claude Code, Cursor or VS Code, and the fix for Windows, macOS with nvm, and Linux.","datePublished":"2026-12-17","dateModified":"2026-12-17","url":"https://bytebuddydev.com/fix/spawn-npx-enoent/","mainEntityOfPage":"https://bytebuddydev.com/fix/spawn-npx-enoent/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/fix/">Fixes</a> / Fix spawn npx ENOENT (MCP Server Won't Start)</nav>
+<span class="eyebrow">🧯 Fix</span>
+<h1>Fix spawn npx ENOENT (MCP Server Won't Start)</h1>
+<p class="lead">Why MCP servers fail with spawn npx ENOENT in Claude Desktop, Claude Code, Cursor or VS Code, and the fix for Windows, macOS with nvm, and Linux.</p>
+<div class="fix-err"><span class="fix-err-k">The error</span><code>spawn npx ENOENT</code><small>Claude Desktop · Claude Code · Cursor · VS Code (Cline) · any app that starts MCP servers with npx</small></div>
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-17">December 17, 2026</time> · 4 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>🧯</span><small>mcp.json</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="spawn-npx-enoent" data-minutes="4" data-total="4">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li><strong>ENOENT</strong> means the app couldn&#39;t find the program it tried to start: here, <code>npx</code>.</li><li><strong>Windows:</strong> <code>npx</code> is really <code>npx.cmd</code>, which Node can&#39;t start without a shell. Use <code>&quot;command&quot;: &quot;cmd&quot;</code> with <code>&quot;args&quot;: [&quot;/c&quot;, &quot;npx&quot;, ...]</code>.</li><li><strong>macOS/Linux with nvm:</strong> apps opened from the Dock don&#39;t load your shell profile, so nvm&#39;s Node isn&#39;t on their PATH. Give the app the full path.</li><li><strong>Check it:</strong> run the same command in a terminal first, then restart the app fully.</li></ul></aside>
+<p><code>ENOENT</code> is Node.js for &quot;error: no such file or directory&quot;. When an app like Claude Desktop starts an MCP server, it runs the <code>command</code> from your config. If it can&#39;t find that program, the server never starts and you get:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">spawn npx ENOENT</code></pre></figure>
+<p>Claude Code shows the server as <code>✘ Failed to connect</code>, Claude Desktop logs the error in <code>mcp.log</code>, and other apps show something similar. The server itself is fine. The app just can&#39;t find <code>npx</code>.</p>
+<p>There are two common causes, and which one you have depends on your computer.</p>
+<h2 id="on-windows-npx-is-a-cmd-file">On Windows: npx is a .cmd file<a class="anchor" href="#on-windows-npx-is-a-cmd-file" aria-label="Link to this section">#</a></h2>
+<p>On Windows, <code>npx</code> isn&#39;t a real program. It&#39;s <code>npx.cmd</code>, a small batch file. Node&#39;s documentation says <code>.bat</code> and <code>.cmd</code> files can&#39;t run on their own without a terminal, so an app that starts <code>npx</code> directly, without a shell, gets <code>ENOENT</code>.</p>
+<p>We checked this on Windows 11 with Node 24. Starting <code>npx</code> straight from Node fails with exactly <code>spawn npx ENOENT</code>, while starting it through <code>cmd /c</code> works.</p>
+<p><strong>The fix:</strong> let <code>cmd</code> start it. Change this:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">JSON</span></figcaption><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;playwright&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;npx&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;args&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;-y&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;@playwright/mcp@latest&quot;</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<p>to this:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">JSON</span></figcaption><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;playwright&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cmd&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;args&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;/c&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;npx&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;-y&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;@playwright/mcp@latest&quot;</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<p>Keep the rest of your <code>args</code> exactly as they were, after <code>&quot;/c&quot;, &quot;npx&quot;</code>. Then quit the app completely and open it again.</p>
+<p><strong>In Claude Code:</strong> current versions start <code>npx</code> on Windows without help. Version 2.1.119 removed a warning that said Windows needs a <code>cmd /c</code> wrapper, calling it a false positive. If you still see <code>ENOENT</code> in Claude Code, update it first. If you add the wrapper anyway, check afterwards with <code>claude mcp get &lt;name&gt;</code> that <code>/c</code> was saved correctly.</p>
+<h3 id="windows-appdata-in-the-error">Windows: ${APPDATA} in the error<a class="anchor" href="#windows-appdata-in-the-error" aria-label="Link to this section">#</a></h3>
+<p>If the server&#39;s log mentions <code>${APPDATA}</code> in a path, the MCP docs suggest adding your real AppData folder to the server&#39;s <code>env</code>:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">JSON</span></figcaption><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;filesystem&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;npx&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;args&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;-y&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;@modelcontextprotocol/server-filesystem@2.4.1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;C:\\Users\\you\\Desktop&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;env&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;APPDATA&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;C:\\Users\\you\\AppData\\Roaming&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<p>If <code>npx</code> still fails after that, the docs say npm may not be installed globally. The folder <code>%APPDATA%\npm</code> exists when it is. If it doesn&#39;t, run <code>npm install -g npm</code>.</p>
+<h2 id="on-macos-and-linux-the-app-cant-see-nvm">On macOS and Linux: the app can&#39;t see nvm<a class="anchor" href="#on-macos-and-linux-the-app-cant-see-nvm" aria-label="Link to this section">#</a></h2>
+<p>If you installed Node with <strong>nvm</strong> (or fnm, asdf, mise), <code>npx</code> lives in a folder that only your terminal knows about. nvm adds that folder to <code>PATH</code> from your shell profile (<code>~/.zshrc</code>, <code>~/.bashrc</code>). Apps you open from the Dock or the app menu never read that file, so their <code>PATH</code> doesn&#39;t include Node at all.</p>
+<p>That&#39;s why the server starts fine when you type the command in a terminal, but not from Claude Desktop or Cursor.</p>
+<p><strong>Fix 1: give the app your Node folder.</strong> Find it in a terminal:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-built_in">dirname</span> <span class="hljs-string">&quot;<span class="hljs-subst">$(which node)</span>&quot;</span></code></pre></figure>
+<p>You&#39;ll get something like <code>/Users/you/.nvm/versions/node/v24.11.0/bin</code>. Then start the server through <code>bash</code> with that folder put in front of <code>PATH</code>:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">JSON</span></figcaption><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;playwright&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/bin/bash&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;args&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;-c&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;export PATH=/Users/you/.nvm/versions/node/v24.11.0/bin:$PATH &amp;&amp; npx -y @playwright/mcp@latest&quot;</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<p>Why not just put the full path to <code>npx</code> in <code>command</code>? Because <code>npx</code> itself starts with <code>#!/usr/bin/env node</code>, so it looks for <code>node</code> on <code>PATH</code> too. With nvm, that lookup fails the same way.</p>
+<p><strong>Fix 2: install Node system-wide.</strong> The installer from nodejs.org, or Homebrew&#39;s <code>brew install node</code>, puts Node in a standard folder. If you use nvm, remember the folder in Fix 1 changes when you switch or upgrade Node versions.</p>
+<p><strong>Fix 3: remove old Node versions.</strong> With several versions installed, an app can pick an old one that&#39;s missing the package or too old to run it. <code>nvm ls</code> lists them; <code>nvm uninstall &lt;version&gt;</code> removes one.</p>
+<h2 id="check-that-its-fixed">Check that it&#39;s fixed<a class="anchor" href="#check-that-its-fixed" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Run the command yourself.</strong> Paste the server&#39;s command into a terminal, for example <code>npx -y @playwright/mcp@latest</code>. If it starts and waits for input, the server works. If it errors, the message tells you what&#39;s missing.</li>
+<li><strong>Restart the app fully.</strong> Claude Desktop and Cursor only read their MCP config at startup. Quit from the menu, not just the window.</li>
+<li><strong>Look at the status.</strong><ul>
+<li>Claude Code: <code>claude mcp list</code> should show <code>✔ Connected</code>.</li>
+<li>Claude Desktop: the logs are in <code>~/Library/Logs/Claude</code> (macOS), <code>%APPDATA%\Claude\logs</code> (Windows) or <code>~/.config/Claude/logs</code> (Linux). <code>mcp.log</code> covers connections; <code>mcp-server-NAME.log</code> has that server&#39;s own output.</li>
+</ul>
+</li>
+</ol>
+<h2 id="same-error-different-program">Same error, different program<a class="anchor" href="#same-error-different-program" aria-label="Link to this section">#</a></h2>
+<p>The same fix works for <code>spawn uvx ENOENT</code>, <code>spawn node ENOENT</code>, <code>spawn docker ENOENT</code> and <code>spawn claude ENOENT</code>. Each means the app couldn&#39;t find that program. Install it, or point <code>command</code> at its full path. On Windows, wrap <code>.cmd</code> programs with <code>cmd /c</code>.</p>
+<h2 id="faq">FAQ<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<h3 id="why-does-it-work-in-my-terminal-but-not-in-the-app">Why does it work in my terminal but not in the app?<a class="anchor" href="#why-does-it-work-in-my-terminal-but-not-in-the-app" aria-label="Link to this section">#</a></h3>
+<p>Your terminal loads your shell profile, which sets up <code>PATH</code> for nvm and similar tools. Apps opened from the Dock, Start menu or app launcher don&#39;t, so they can&#39;t find the same programs.</p>
+<h3 id="do-i-need-node-js-installed-for-mcp-servers">Do I need Node.js installed for MCP servers?<a class="anchor" href="#do-i-need-node-js-installed-for-mcp-servers" aria-label="Link to this section">#</a></h3>
+<p>For servers started with <code>npx</code>, yes. Servers started with <code>uvx</code> need Python&#39;s uv instead, and <code>docker</code> ones need Docker. Remote servers (a <code>url</code> instead of a <code>command</code>) need nothing installed.</p>
+<h3 id="is-cmd-c-required-in-claude-code-on-windows">Is cmd /c required in Claude Code on Windows?<a class="anchor" href="#is-cmd-c-required-in-claude-code-on-windows" aria-label="Link to this section">#</a></h3>
+<p>Not on current versions. Claude Code 2.1.119 removed the warning that said it was, as a false positive. It&#39;s still the fix for apps that start <code>npx</code> directly, like Claude Desktop.</p>
+<h3 id="i-fixed-the-config-but-nothing-changed">I fixed the config but nothing changed.<a class="anchor" href="#i-fixed-the-config-but-nothing-changed" aria-label="Link to this section">#</a></h3>
+<p>The app is still running the old config. Quit it completely (on macOS, Cmd+Q; on Windows, quit from the tray icon) and open it again. In Claude Code, start a new session.</p>
+<p><em>Sources: <a href="https://nodejs.org/api/child_process.html#spawning-bat-and-cmd-files-on-windows" rel="noopener">Node.js: spawning .bat and .cmd files on Windows</a>, <a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers" rel="noopener">MCP docs: connect to local servers (troubleshooting)</a>, <a href="https://code.claude.com/docs/en/errors" rel="noopener">Claude Code docs: error reference</a>, <a href="https://code.claude.com/docs/en/changelog" rel="noopener">Claude Code changelog (2.1.119)</a>, <a href="https://github.com/modelcontextprotocol/servers/issues/64" rel="noopener">modelcontextprotocol/servers issue #64 (nvm)</a>, <a href="https://github.com/modelcontextprotocol/servers/issues/1332" rel="noopener">issue #1332</a>. Checked December 17, 2026.</em></p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Fix%20spawn%20npx%20ENOENT%20(MCP%20Server%20Won't%20Start)&amp;url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fspawn-npx-enoent%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fspawn-npx-enoent%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>MCP config generator &amp; converter</strong><p>The exact MCP config for Claude Code, Cursor, VS Code, Codex and 6 more apps, or convert one app's config to another.</p></div><a class="btn btn-primary" href="/tools/mcp-config-generator/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">4 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#on-windows-npx-is-a-cmd-file" data-id="on-windows-npx-is-a-cmd-file">On Windows: npx is a .cmd file</a></li><li><a href="#on-macos-and-linux-the-app-cant-see-nvm" data-id="on-macos-and-linux-the-app-cant-see-nvm">On macOS and Linux: the app can't see nvm</a></li><li><a href="#check-that-its-fixed" data-id="check-that-its-fixed">Check that it's fixed</a></li><li><a href="#same-error-different-program" data-id="same-error-different-program">Same error, different program</a></li><li><a href="#faq" data-id="faq">FAQ</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/fix/">All fixes →</a></div><div class="cards"><a class="card post-card next" href="/fix/claude-code-mcp-timeout/" data-slug="claude-code-mcp-timeout"><div class="post-art" aria-hidden="true"><span>⏱️</span><small>mcp.json</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix Claude Code MCP &quot;Connection timed out at startup&quot;</h3><p>Your MCP server takes too long to start in Claude Code. Raise MCP_TIMEOUT (default 30s), and the other MCP limits: tool calls, idle calls, HTTP requests.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/mcp-output-too-large/" data-slug="mcp-output-too-large"><div class="post-art" aria-hidden="true"><span>📦</span><small>mcp.json</small></div><div class="body"><span class="tag">3 min read</span><h3>Claude Code MCP Output Too Large? MAX_MCP_OUTPUT_TOKENS Explained</h3><p>Why Claude Code saves big MCP tool results to a file, what the 10,000 and 25,000 token limits mean, and how to raise them with MAX_MCP_OUTPUT_TOKENS.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/mcp-server-failed-to-connect/" data-slug="mcp-server-failed-to-connect"><div class="post-art" aria-hidden="true"><span>🔌</span><small>mcp.json</small></div><div class="body"><span class="tag">4 min read</span><h3>Claude Code MCP Server &quot;Failed to connect&quot;: How to Fix It</h3><p>Your MCP server shows ✘ Failed to connect in claude mcp list or /mcp. Find the cause in 2 minutes: the status detail, a manual run, and the 6 usual mistakes.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/chat.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/blog.js?v=mxtbtla7"></script>
+</body>
+</html>

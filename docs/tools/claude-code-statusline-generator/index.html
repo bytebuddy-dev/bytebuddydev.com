@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Claude Code Statusline Generator: Model, Context %, Cost &amp; Git</title>
+<meta name="description" content="Build a Claude Code status line in your browser: model, context bar, cost, git branch, usage limits. Get a tested script for Bash, Node, Python or PowerShell.">
+<link rel="canonical" href="https://bytebuddydev.com/tools/claude-code-statusline-generator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code Statusline Generator: Model, Context %, Cost &amp; Git">
+<meta property="og:description" content="Build a Claude Code status line in your browser: model, context bar, cost, git branch, usage limits. Get a tested script for Bash, Node, Python or PowerShell.">
+<meta property="og:url" content="https://bytebuddydev.com/tools/claude-code-statusline-generator/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxtbtla7">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://bytebuddydev.com/tools/"},{"@type":"ListItem","position":3,"name":"Claude Code statusline generator","item":"https://bytebuddydev.com/tools/claude-code-statusline-generator/"}]},{"@type":"WebApplication","name":"Claude Code Statusline Generator","url":"https://bytebuddydev.com/tools/claude-code-statusline-generator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://bytebuddydev.com/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the Claude Code status line cost tokens?","acceptedAnswer":{"@type":"Answer","text":"No. The status line runs on your computer and does not use API tokens. Claude Code just runs your script and shows what it prints."}},{"@type":"Question","name":"How do I remove or turn off the status line?","acceptedAnswer":{"@type":"Answer","text":"Type /statusline delete (or /statusline clear) in Claude Code, or delete the \"statusLine\" part from your settings.json."}},{"@type":"Question","name":"Why is my status line blank?","acceptedAnswer":{"@type":"Answer","text":"The usual reasons: the script is not executable (run chmod +x on it), it prints to stderr instead of stdout, it exits with an error, or you have not accepted the workspace trust prompt for the folder. On Windows, a backslash path in the command is the common one. Run claude --debug to see your script's errors."}},{"@type":"Question","name":"Why don't my usage limits show?","acceptedAnswer":{"@type":"Answer","text":"The rate_limits data is only sent for claude.ai Pro, Max and Ultra subscribers (or behind a company gateway with spend limits), and only after the first reply in a session. With an API key the segment stays hidden."}},{"@type":"Question","name":"Is the session cost exact?","acceptedAnswer":{"@type":"Answer","text":"No. Claude Code works it out on your computer at list prices, so it can differ from your real bill. On a subscription plan it is an estimate of the API value, not what you pay. It resets when /clear starts a new session."}},{"@type":"Question","name":"Can the status line have more than one line?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every line your script prints becomes its own row. Pick \"Two lines\" under Customize to put the session numbers on a second row."}},{"@type":"Question","name":"Does it work on Windows?","acceptedAnswer":{"@type":"Answer","text":"Yes. Claude Code runs the command in Git Bash when it is installed, otherwise in PowerShell. The PowerShell script from this tool needs nothing extra. We tested it in Windows PowerShell 5.1, through Git Bash and through PowerShell."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap page-hero"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Claude Code statusline generator</nav>
+<span class="eyebrow">📟 Free tool</span>
+<h1><span class="hl">Claude Code status line</span> generator</h1>
+<p class="lead">Pick what you want to see under the prompt: model, context used, cost, git branch, usage limits. See it live, then copy a script that works on macOS, Linux and Windows. Every script is tested against the real data Claude Code sends.</p>
+</div>
+<div id="tool" class="wrap tool simple">
+  <section class="duo" aria-label="Claude Code statusline generator">
+    <form id="sl" class="panel pick-panel" autocomplete="off">
+      <div class="step-head"><h2>What should it show?</h2></div>
+      <div class="picks" id="sl-picks" role="group" aria-label="Parts of the status line"></div>
+      <fieldset class="seg mini"><legend>Your computer</legend>
+        <label><input type="radio" name="os" value="mac"> macOS</label>
+        <label><input type="radio" name="os" value="linux"> Linux</label>
+        <label><input type="radio" name="os" value="win"> Windows</label>
+      </fieldset>
+      <details class="adv"><summary>Customize <small>layout, icons, colors, separator</small></summary>
+        <div class="adv-body">
+          <fieldset class="seg mini"><legend>Layout</legend>
+            <label><input type="radio" name="layout" value="one" checked> One line</label>
+            <label><input type="radio" name="layout" value="two"> Two lines</label>
+          </fieldset>
+          <fieldset class="seg mini"><legend>Separator</legend>
+            <label><input type="radio" name="sep" value="pipe" checked> a | b</label>
+            <label><input type="radio" name="sep" value="dot"> a · b</label>
+            <label><input type="radio" name="sep" value="space"> a&nbsp;&nbsp;b</label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="icons" checked><span><span>Emoji icons</span><small>Off: short text labels instead.</small></span></label>
+          <label class="check"><input type="checkbox" name="color" checked><span><span>Colors</span><small>Context and limits turn yellow at 70% and red at 90%.</small></span></label>
+          <label class="check"><input type="checkbox" name="bar" checked><span><span>Context bar</span><small>A 10-block bar next to the context percentage.</small></span></label>
+          <div class="two">
+            <label>Padding <small>extra spaces on the left</small><input type="number" name="padding" min="0" max="20" value="0" inputmode="numeric"></label>
+            <label>Refresh every <small>seconds, 0 = only on events</small><input type="number" name="refresh" min="0" max="3600" value="0" inputmode="numeric"></label>
+          </div>
+        </div>
+      </details>
+    </form>
+    <div class="panel result" id="sl-result" aria-live="polite"><div class="res-empty"><span>📟</span><p>Loading the generator…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>📖 The guide · 5 min read</span></div>
+
+<div class="wrap guide-layout"><article class="article guide" id="guide">
+<h2 id="what-is-the-claude-code-status-line">What is the Claude Code status line?</h2>
+<p>The <strong>status line</strong> is a row under the prompt in Claude Code that you design yourself. Claude Code runs a script of yours, hands it the session's details as JSON, and shows whatever the script prints. Typical things to show: which model is answering, how full the context window is, what the session has cost, and your git branch.</p>
+<p>It runs on your computer and uses no API tokens. It hides for a moment during permission prompts and the help menu.</p>
+
+<h2 id="how-to-set-it-up">How to set it up</h2>
+<ol>
+<li><strong>Save the script</strong> from the tool above in <code>~/.claude/</code> (on Windows, <code>C:\Users\you\.claude\</code>).</li>
+<li><strong>Add the <code>statusLine</code> setting</strong> to <code>~/.claude/settings.json</code>. Put it in a project's <code>.claude/settings.json</code> instead if only that project should have it.</li>
+<li><strong>Send a message.</strong> The status line shows up on the next update. No restart needed.</li>
+</ol>
+<p>The settings part looks like this:</p>
+<pre><code class="language-json">{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh",
+    "padding": 2
+  }
+}</code></pre>
+<ul>
+<li><code>command</code> runs in a shell: a script path, or an inline command.</li>
+<li><code>padding</code> (optional) adds spaces on the left. Default 0.</li>
+<li><code>refreshInterval</code> (optional) also re-runs the command every N seconds, minimum 1. Useful for a clock, or when background agents change git while the session is idle.</li>
+<li><code>hideVimModeIndicator</code> (optional) hides the built-in <code>-- INSERT --</code> text when your script shows the vim mode itself. The tool adds it when you pick Vim mode.</li>
+</ul>
+<p><strong>Prefer to ask?</strong> Type <code>/statusline show model name and context percentage with a progress bar</code> in Claude Code and it writes a script for you. The generator above is handy when you want to see the result first, or need a version that works on Windows.</p>
+
+<h2 id="what-data-your-script-gets">What data your script gets</h2>
+<p>Claude Code sends JSON on stdin. The fields people use most:</p>
+<table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>model.display_name</code></td><td>The model, like <code>Opus</code></td></tr>
+<tr><td><code>workspace.current_dir</code></td><td>The working folder (same as <code>cwd</code>)</td></tr>
+<tr><td><code>context_window.used_percentage</code></td><td>How full the context is. Can be null early in a session</td></tr>
+<tr><td><code>cost.total_cost_usd</code></td><td>Estimated session cost at list prices. Can differ from your bill</td></tr>
+<tr><td><code>cost.total_duration_ms</code></td><td>How long the session has run, in milliseconds</td></tr>
+<tr><td><code>cost.total_lines_added</code>, <code>cost.total_lines_removed</code></td><td>Lines of code changed</td></tr>
+<tr><td><code>rate_limits.five_hour.used_percentage</code>, <code>rate_limits.seven_day.used_percentage</code></td><td>Plan usage, 0 to 100. Pro, Max and Ultra only, after the first reply</td></tr>
+<tr><td><code>effort.level</code></td><td><code>low</code> to <code>max</code>. Absent if the model has no effort setting</td></tr>
+<tr><td><code>vim.mode</code></td><td><code>NORMAL</code>, <code>INSERT</code>, <code>VISUAL</code> or <code>VISUAL LINE</code>, when vim mode is on</td></tr>
+<tr><td><code>pr.number</code>, <code>pr.url</code></td><td>The open pull request for this branch, if there is one</td></tr>
+<tr><td><code>version</code>, <code>session_id</code></td><td>Claude Code version and the session's ID</td></tr>
+</tbody></table>
+<p>There's more: worktree details, prompt cache stats, the output style, the agent name. The <a href="https://code.claude.com/docs/en/statusline#available-data" rel="noopener">official docs</a> list every field. Fields can be missing or null, so a good script always has a fallback. Every script from this tool does.</p>
+
+<h2 id="when-it-updates">When it updates</h2>
+<p>The script runs when a session starts or resumes, and again when a new reply arrives, after <code>/compact</code>, when the permission or vim mode changes, and when a usage window resets. Updates wait 300 ms so quick changes run the script once. If an update comes while your script is still running, the old run is cancelled. That's why a status line should be fast: a slow <code>git status</code> on a big repo can make it lag.</p>
+
+<h2 id="windows">Windows</h2>
+<p>On Windows, Claude Code runs the command through <strong>Git Bash</strong> if it's installed, and through <strong>PowerShell</strong> if not. Two things trip people up:</p>
+<ul>
+<li><strong>Backslashes vanish.</strong> Git Bash treats <code>\</code> as an escape, so <code>C:\Users\you\statusline.ps1</code> fails without an error. Use forward slashes in the command.</li>
+<li><strong><code>~</code> only works in Git Bash.</strong> We tested it: under PowerShell, <code>~/.claude/…</code> isn't found. The tool writes <code>"$HOME/.claude/…"</code> for Windows, which works in both.</li>
+</ul>
+<p>The PowerShell script needs nothing installed. It's plain ASCII, because Windows PowerShell 5.1 misreads UTF-8 files, and sets UTF-8 output so the emoji and bar survive.</p>
+
+<h2 id="if-it-doesn-t-show-up">If it doesn't show up</h2>
+<ul>
+<li><strong>Make it executable</strong> (Bash): <code>chmod +x ~/.claude/statusline.sh</code>.</li>
+<li><strong>Run the test command</strong> from step 3. If it prints nothing or an error, Claude Code shows nothing either. Only output from a script that exits with code 0 is shown.</li>
+<li><strong>Accept the trust prompt.</strong> The status line stays blank in a folder you haven't trusted yet.</li>
+<li><strong>Check two settings:</strong> <code>disableAllHooks: true</code> also turns off your status line, and a company <code>allowManagedHooksOnly</code> policy hides custom ones.</li>
+<li><strong>Run <code>claude --debug</code>.</strong> It logs your script's errors on every run.</li>
+<li><strong>Shows <code>0%</code> or empty values?</strong> Some fields are null until the first reply. Send a message.</li>
+</ul>
+
+<h2 id="tips">Tips</h2>
+<ul>
+<li><strong>Keep it short.</strong> Lines wider than the terminal get cut off with <code>…</code>. Claude Code passes the width in <code>COLUMNS</code>; stay at least 4 columns under it, and count each emoji as 2.</li>
+<li><strong>Two lines beat one long one.</strong> Model, folder and branch on top; context, cost and limits below.</li>
+<li><strong>Want themes?</strong> Community projects like <a href="https://github.com/sirmalloc/ccstatusline" rel="noopener">ccstatusline</a> and <a href="https://github.com/martinemde/starship-claude" rel="noopener">starship-claude</a> go further, as packages you install.</li>
+</ul>
+<p class="meta">Source: <a href="https://code.claude.com/docs/en/statusline" rel="noopener">Claude Code docs: Customize your status line</a>. Checked December 17, 2026. More Claude Code tools: <a href="/tools/claude-code-hooks-generator/">hooks generator</a>, <a href="/tools/mcp-config-generator/">MCP config generator</a>.</p>
+
+<div class="faq-head"><span class="kicker">Quick answers</span><h2 id="faq">FAQ</h2><p>7 questions people ask. Click one to open it.</p></div><div class="faq-list"><details class="faq-item"><summary><h3 id="does-the-claude-code-status-line-cost-tokens">Does the Claude Code status line cost tokens?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>No. The status line runs on your computer and does not use API tokens. Claude Code just runs your script and shows what it prints.</p></div></details><details class="faq-item"><summary><h3 id="how-do-i-remove-or-turn-off-the-status-line">How do I remove or turn off the status line?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Type /statusline delete (or /statusline clear) in Claude Code, or delete the &quot;statusLine&quot; part from your settings.json.</p></div></details><details class="faq-item"><summary><h3 id="why-is-my-status-line-blank">Why is my status line blank?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>The usual reasons: the script is not executable (run chmod +x on it), it prints to stderr instead of stdout, it exits with an error, or you have not accepted the workspace trust prompt for the folder. On Windows, a backslash path in the command is the common one. Run claude --debug to see your script's errors.</p></div></details><details class="faq-item"><summary><h3 id="why-don-t-my-usage-limits-show">Why don't my usage limits show?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>The rate_limits data is only sent for claude.ai Pro, Max and Ultra subscribers (or behind a company gateway with spend limits), and only after the first reply in a session. With an API key the segment stays hidden.</p></div></details><details class="faq-item"><summary><h3 id="is-the-session-cost-exact">Is the session cost exact?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>No. Claude Code works it out on your computer at list prices, so it can differ from your real bill. On a subscription plan it is an estimate of the API value, not what you pay. It resets when /clear starts a new session.</p></div></details><details class="faq-item"><summary><h3 id="can-the-status-line-have-more-than-one-line">Can the status line have more than one line?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. Every line your script prints becomes its own row. Pick &quot;Two lines&quot; under Customize to put the session numbers on a second row.</p></div></details><details class="faq-item"><summary><h3 id="does-it-work-on-windows">Does it work on Windows?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. Claude Code runs the command in Git Bash when it is installed, otherwise in PowerShell. The PowerShell script from this tool needs nothing extra. We tested it in Windows PowerShell 5.1, through Git Bash and through PowerShell.</p></div></details></div>
+</article><aside class="guide-side"><nav class="guide-toc" aria-label="In this guide"><p class="toc-h">In this guide <small>5 min read</small></p><ol><li><a href="#what-is-the-claude-code-status-line"><span>01</span>What is the Claude Code status line?</a></li><li><a href="#how-to-set-it-up"><span>02</span>How to set it up</a></li><li><a href="#what-data-your-script-gets"><span>03</span>What data your script gets</a></li><li><a href="#when-it-updates"><span>04</span>When it updates</a></li><li><a href="#windows"><span>05</span>Windows</a></li><li><a href="#if-it-doesn-t-show-up"><span>06</span>If it doesn't show up</a></li><li><a href="#tips"><span>07</span>Tips</a></li><li><a href="#faq"><span>?</span>FAQ</a></li></ol><a class="toc-top" href="#tool">↑ Back to the tool</a></nav></aside></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/chat.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/tool-statusline.js?v=mxtbtla7"></script>
+</body>
+</html>

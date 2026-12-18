@@ -18,6 +18,7 @@ import { CHECKED as HOOKS_CHECKED } from './src/tools/hooks-recipes.js';
 import { RULES as SECRET_RULES } from './src/tools/secret-rules.js';
 import { CHECKED as RULES_CHECKED } from './src/tools/rules-convert.js';
 import { CHECKED as LLMS_CHECKED, emit as llmsEmit, check as llmsCheck } from './src/tools/llms-txt.js';
+import { CHECKED as SL_CHECKED } from './src/tools/statusline-gen.js';
 import { MODELS as COST_MODELS, PROVIDERS as COST_PROVIDERS, TIERS as COST_TIERS, PRESETS as COST_PRESETS, DEFAULTS as COST_DEFAULTS, CHECKED as COST_CHECKED, CHECKED_MONTH as COST_CHECKED_MONTH } from './src/tools/ai-cost.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
@@ -144,7 +145,7 @@ ${body}
 <div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
 <div><p class="foot-h">Free tools</p><nav aria-label="Tools">${TOOLS.map((t) => `<a href="${t.url}">${esc(t.short)}</a>`).join('')}<a href="/tools/">All tools</a></nav></div>
-<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
 <div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="${SOCIAL.youtube}" rel="noopener">YouTube</a><a href="${SOCIAL.github}" rel="noopener">GitHub</a></nav></div>
 </div>
 <div class="foot-base"><span>© ${new Date().getFullYear()} Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
@@ -247,12 +248,25 @@ const TOOLS = [
     blurb: 'What your Claude, OpenAI or Gemini app costs per month, with prompt caching and batch discounts worked in. Compare the same workload on every model.',
     art: ['$ / month', 'Cost calculator'],
   },
+  {
+    url: '/tools/claude-code-statusline-generator/',
+    name: 'Claude Code statusline generator',
+    short: 'Statusline generator',
+    blurb: 'Design the line under your Claude Code prompt: model, context bar, cost, git branch, usage limits. See it live, copy a tested script for Bash, Node, Python or PowerShell.',
+    art: ['▓▓▓░░ 55%', 'Statusline generator'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-17', 'Claude Code statusline generator', '/tools/claude-code-statusline-generator/', 'Tool'],
+  ['2026-12-17', 'Guide: your .claude folder can run code (AI Hulud)', '/blog/repo-files-that-run-code/', 'Guide'],
+  ['2026-12-17', 'Guide: Cursor is now Grok Build, where your rules go', '/blog/cursor-is-now-grok-build/', 'Guide'],
+  ['2026-12-17', 'Guide: MCP events in Claude Code', '/blog/claude-code-mcp-events/', 'Guide'],
+  ['2026-12-17', 'Guide: 8 Claude Code statusline examples', '/blog/claude-code-statusline-examples/', 'Guide'],
+  ['2026-12-17', 'Fixes: 4 MCP errors solved (ENOENT, Failed to connect, timeouts, big output)', '/fix/', 'Guides'],
   ['2026-12-16', 'AI API cost calculator (Claude, OpenAI, Gemini)', '/tools/ai-api-cost-calculator/', 'Tool'],
   ['2026-12-14', 'Guide: does llms.txt actually do anything?', '/blog/does-llms-txt-work/', 'Guide'],
   ['2026-12-14', 'Guide: moving from Cursor to Claude Code', '/blog/cursor-rules-to-claude-code/', 'Guide'],
@@ -1639,6 +1653,156 @@ ${COST_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </article>`,
 });
 
+const SL_FAQ = [
+  ['Does the Claude Code status line cost tokens?', 'No. The status line runs on your computer and does not use API tokens. Claude Code just runs your script and shows what it prints.'],
+  ['How do I remove or turn off the status line?', 'Type /statusline delete (or /statusline clear) in Claude Code, or delete the "statusLine" part from your settings.json.'],
+  ['Why is my status line blank?', 'The usual reasons: the script is not executable (run chmod +x on it), it prints to stderr instead of stdout, it exits with an error, or you have not accepted the workspace trust prompt for the folder. On Windows, a backslash path in the command is the common one. Run claude --debug to see your script\'s errors.'],
+  ['Why don\'t my usage limits show?', 'The rate_limits data is only sent for claude.ai Pro, Max and Ultra subscribers (or behind a company gateway with spend limits), and only after the first reply in a session. With an API key the segment stays hidden.'],
+  ['Is the session cost exact?', 'No. Claude Code works it out on your computer at list prices, so it can differ from your real bill. On a subscription plan it is an estimate of the API value, not what you pay. It resets when /clear starts a new session.'],
+  ['Can the status line have more than one line?', 'Yes. Every line your script prints becomes its own row. Pick "Two lines" under Customize to put the session numbers on a second row.'],
+  ['Does it work on Windows?', 'Yes. Claude Code runs the command in Git Bash when it is installed, otherwise in PowerShell. The PowerShell script from this tool needs nothing extra. We tested it in Windows PowerShell 5.1, through Git Bash and through PowerShell.'],
+];
+pages.push({
+  url: '/tools/claude-code-statusline-generator/',
+  title: 'Claude Code Statusline Generator: Model, Context %, Cost & Git',
+  description: 'Build a Claude Code status line in your browser: model, context bar, cost, git branch, usage limits. Get a tested script for Bash, Node, Python or PowerShell.',
+  type: 'article',
+  scripts: ['tool-statusline.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/claude-code-statusline-generator/', 'Claude Code statusline generator']]),
+    {
+      '@type': 'WebApplication',
+      name: 'Claude Code Statusline Generator',
+      url: `${ORIGIN}/tools/claude-code-statusline-generator/`,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${ORIGIN}/#org` },
+    },
+    { '@type': 'FAQPage', mainEntity: SL_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/claude-code-statusline-generator/', 'Claude Code statusline generator']])}
+<span class="eyebrow">📟 Free tool</span>
+<h1><span class="hl">Claude Code status line</span> generator</h1>
+<p class="lead">Pick what you want to see under the prompt: model, context used, cost, git branch, usage limits. See it live, then copy a script that works on macOS, Linux and Windows. Every script is tested against the real data Claude Code sends.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="duo" aria-label="Claude Code statusline generator">
+    <form id="sl" class="panel pick-panel" autocomplete="off">
+      <div class="step-head"><h2>What should it show?</h2></div>
+      <div class="picks" id="sl-picks" role="group" aria-label="Parts of the status line"></div>
+      <fieldset class="seg mini"><legend>Your computer</legend>
+        <label><input type="radio" name="os" value="mac"> macOS</label>
+        <label><input type="radio" name="os" value="linux"> Linux</label>
+        <label><input type="radio" name="os" value="win"> Windows</label>
+      </fieldset>
+      <details class="adv"><summary>Customize <small>layout, icons, colors, separator</small></summary>
+        <div class="adv-body">
+          <fieldset class="seg mini"><legend>Layout</legend>
+            <label><input type="radio" name="layout" value="one" checked> One line</label>
+            <label><input type="radio" name="layout" value="two"> Two lines</label>
+          </fieldset>
+          <fieldset class="seg mini"><legend>Separator</legend>
+            <label><input type="radio" name="sep" value="pipe" checked> a | b</label>
+            <label><input type="radio" name="sep" value="dot"> a · b</label>
+            <label><input type="radio" name="sep" value="space"> a&nbsp;&nbsp;b</label>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="icons" checked><span><span>Emoji icons</span><small>Off: short text labels instead.</small></span></label>
+          <label class="check"><input type="checkbox" name="color" checked><span><span>Colors</span><small>Context and limits turn yellow at 70% and red at 90%.</small></span></label>
+          <label class="check"><input type="checkbox" name="bar" checked><span><span>Context bar</span><small>A 10-block bar next to the context percentage.</small></span></label>
+          <div class="two">
+            <label>Padding <small>extra spaces on the left</small><input type="number" name="padding" min="0" max="20" value="0" inputmode="numeric"></label>
+            <label>Refresh every <small>seconds, 0 = only on events</small><input type="number" name="refresh" min="0" max="3600" value="0" inputmode="numeric"></label>
+          </div>
+        </div>
+      </details>
+    </form>
+    <div class="panel result" id="sl-result" aria-live="polite"><div class="res-empty"><span>📟</span><p>Loading the generator…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>What is the Claude Code status line?</h2>
+<p>The <strong>status line</strong> is a row under the prompt in Claude Code that you design yourself. Claude Code runs a script of yours, hands it the session's details as JSON, and shows whatever the script prints. Typical things to show: which model is answering, how full the context window is, what the session has cost, and your git branch.</p>
+<p>It runs on your computer and uses no API tokens. It hides for a moment during permission prompts and the help menu.</p>
+
+<h2>How to set it up</h2>
+<ol>
+<li><strong>Save the script</strong> from the tool above in <code>~/.claude/</code> (on Windows, <code>C:\\Users\\you\\.claude\\</code>).</li>
+<li><strong>Add the <code>statusLine</code> setting</strong> to <code>~/.claude/settings.json</code>. Put it in a project's <code>.claude/settings.json</code> instead if only that project should have it.</li>
+<li><strong>Send a message.</strong> The status line shows up on the next update. No restart needed.</li>
+</ol>
+<p>The settings part looks like this:</p>
+<pre><code class="language-json">{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh",
+    "padding": 2
+  }
+}</code></pre>
+<ul>
+<li><code>command</code> runs in a shell: a script path, or an inline command.</li>
+<li><code>padding</code> (optional) adds spaces on the left. Default 0.</li>
+<li><code>refreshInterval</code> (optional) also re-runs the command every N seconds, minimum 1. Useful for a clock, or when background agents change git while the session is idle.</li>
+<li><code>hideVimModeIndicator</code> (optional) hides the built-in <code>-- INSERT --</code> text when your script shows the vim mode itself. The tool adds it when you pick Vim mode.</li>
+</ul>
+<p><strong>Prefer to ask?</strong> Type <code>/statusline show model name and context percentage with a progress bar</code> in Claude Code and it writes a script for you. The generator above is handy when you want to see the result first, or need a version that works on Windows.</p>
+
+<h2>What data your script gets</h2>
+<p>Claude Code sends JSON on stdin. The fields people use most:</p>
+<table><thead><tr><th>Field</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>model.display_name</code></td><td>The model, like <code>Opus</code></td></tr>
+<tr><td><code>workspace.current_dir</code></td><td>The working folder (same as <code>cwd</code>)</td></tr>
+<tr><td><code>context_window.used_percentage</code></td><td>How full the context is. Can be null early in a session</td></tr>
+<tr><td><code>cost.total_cost_usd</code></td><td>Estimated session cost at list prices. Can differ from your bill</td></tr>
+<tr><td><code>cost.total_duration_ms</code></td><td>How long the session has run, in milliseconds</td></tr>
+<tr><td><code>cost.total_lines_added</code>, <code>cost.total_lines_removed</code></td><td>Lines of code changed</td></tr>
+<tr><td><code>rate_limits.five_hour.used_percentage</code>, <code>rate_limits.seven_day.used_percentage</code></td><td>Plan usage, 0 to 100. Pro, Max and Ultra only, after the first reply</td></tr>
+<tr><td><code>effort.level</code></td><td><code>low</code> to <code>max</code>. Absent if the model has no effort setting</td></tr>
+<tr><td><code>vim.mode</code></td><td><code>NORMAL</code>, <code>INSERT</code>, <code>VISUAL</code> or <code>VISUAL LINE</code>, when vim mode is on</td></tr>
+<tr><td><code>pr.number</code>, <code>pr.url</code></td><td>The open pull request for this branch, if there is one</td></tr>
+<tr><td><code>version</code>, <code>session_id</code></td><td>Claude Code version and the session's ID</td></tr>
+</tbody></table>
+<p>There's more: worktree details, prompt cache stats, the output style, the agent name. The <a href="https://code.claude.com/docs/en/statusline#available-data" rel="noopener">official docs</a> list every field. Fields can be missing or null, so a good script always has a fallback. Every script from this tool does.</p>
+
+<h2>When it updates</h2>
+<p>The script runs when a session starts or resumes, and again when a new reply arrives, after <code>/compact</code>, when the permission or vim mode changes, and when a usage window resets. Updates wait 300 ms so quick changes run the script once. If an update comes while your script is still running, the old run is cancelled. That's why a status line should be fast: a slow <code>git status</code> on a big repo can make it lag.</p>
+
+<h2>Windows</h2>
+<p>On Windows, Claude Code runs the command through <strong>Git Bash</strong> if it's installed, and through <strong>PowerShell</strong> if not. Two things trip people up:</p>
+<ul>
+<li><strong>Backslashes vanish.</strong> Git Bash treats <code>\\</code> as an escape, so <code>C:\\Users\\you\\statusline.ps1</code> fails without an error. Use forward slashes in the command.</li>
+<li><strong><code>~</code> only works in Git Bash.</strong> We tested it: under PowerShell, <code>~/.claude/…</code> isn't found. The tool writes <code>"$HOME/.claude/…"</code> for Windows, which works in both.</li>
+</ul>
+<p>The PowerShell script needs nothing installed. It's plain ASCII, because Windows PowerShell 5.1 misreads UTF-8 files, and sets UTF-8 output so the emoji and bar survive.</p>
+
+<h2>If it doesn't show up</h2>
+<ul>
+<li><strong>Make it executable</strong> (Bash): <code>chmod +x ~/.claude/statusline.sh</code>.</li>
+<li><strong>Run the test command</strong> from step 3. If it prints nothing or an error, Claude Code shows nothing either. Only output from a script that exits with code 0 is shown.</li>
+<li><strong>Accept the trust prompt.</strong> The status line stays blank in a folder you haven't trusted yet.</li>
+<li><strong>Check two settings:</strong> <code>disableAllHooks: true</code> also turns off your status line, and a company <code>allowManagedHooksOnly</code> policy hides custom ones.</li>
+<li><strong>Run <code>claude --debug</code>.</strong> It logs your script's errors on every run.</li>
+<li><strong>Shows <code>0%</code> or empty values?</strong> Some fields are null until the first reply. Send a message.</li>
+</ul>
+
+<h2>Tips</h2>
+<ul>
+<li><strong>Keep it short.</strong> Lines wider than the terminal get cut off with <code>…</code>. Claude Code passes the width in <code>COLUMNS</code>; stay at least 4 columns under it, and count each emoji as 2.</li>
+<li><strong>Two lines beat one long one.</strong> Model, folder and branch on top; context, cost and limits below.</li>
+<li><strong>Want themes?</strong> Community projects like <a href="https://github.com/sirmalloc/ccstatusline" rel="noopener">ccstatusline</a> and <a href="https://github.com/martinemde/starship-claude" rel="noopener">starship-claude</a> go further, as packages you install.</li>
+</ul>
+<p class="meta">Source: <a href="https://code.claude.com/docs/en/statusline" rel="noopener">Claude Code docs: Customize your status line</a>. Checked ${SL_CHECKED}. More Claude Code tools: <a href="/tools/claude-code-hooks-generator/">hooks generator</a>, <a href="/tools/mcp-config-generator/">MCP config generator</a>.</p>
+
+<h2>FAQ</h2>
+${SL_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -1682,23 +1846,26 @@ const frontmatter = (src, file) => {
   );
   return { data, body: src.slice(m[0].length) };
 };
-const POSTS = fs.existsSync('content/blog')
+// content/fix/ works the same way, plus: error (the message people search for), symptom (true = not exact text), where
+const loadArticles = (dir) => fs.existsSync(`content/${dir}`)
   ? fs
-      .readdirSync('content/blog')
+      .readdirSync(`content/${dir}`)
       .filter((f) => f.endsWith('.md'))
       .map((f) => {
-        const { data, body } = frontmatter(read(`content/blog/${f}`), f);
-        for (const k of ['title', 'description', 'date']) if (!data[k]) throw new Error(`content/blog/${f}: needs "${k}"`);
-        if (data.description.length > 158) throw new Error(`content/blog/${f}: description is ${data.description.length} chars (max 158)`);
+        const { data, body } = frontmatter(read(`content/${dir}/${f}`), f);
+        for (const k of ['title', 'description', 'date']) if (!data[k]) throw new Error(`content/${dir}/${f}: needs "${k}"`);
+        if (data.description.length > 158) throw new Error(`content/${dir}/${f}: description is ${data.description.length} chars (max 158)`);
         const words = body.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
         const html = marked.parse(body);
         const toc = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<a class="anchor"/g)].map(([, id, t]) => ({ id, t: t.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') }));
         const tldr = (data.tldr || '').split('|').map((s) => s.trim()).filter(Boolean);
-        return { ...data, slug: f.replace(/\.md$/, ''), url: `/blog/${f.replace(/\.md$/, '')}/`, html, toc, tldr, minutes: Math.max(1, Math.round(words / 220)), updated: data.updated || data.date };
+        return { ...data, slug: f.replace(/\.md$/, ''), url: `/${dir}/${f.replace(/\.md$/, '')}/`, html, toc, tldr, minutes: Math.max(1, Math.round(words / 220)), updated: data.updated || data.date };
       })
       .filter((p) => p.draft !== 'true')
       .sort((a, b) => b.date.localeCompare(a.date))
   : [];
+const POSTS = loadArticles('blog');
+const FIXES = loadArticles('fix');
 const postArt = (p) => {
   const tool = TOOLS.find((t) => t.url === p.tool);
   return `<div class="post-art" aria-hidden="true"><span>${esc(p.emoji || '📝')}</span>${tool ? `<small>${esc(tool.art[0])}</small>` : ''}</div>`;
@@ -1711,10 +1878,16 @@ const SHARE = (p) => {
   return `<a class="share-btn" href="https://x.com/intent/post?text=${encodeURIComponent(p.title)}&amp;url=${u}" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button>`;
 };
 
-for (const [i, p] of POSTS.entries()) {
+// One reading page per article. sec: where it lives (/blog/ guides or /fix/ error fixes).
+const SEC = {
+  blog: { base: '/blog/', name: 'Blog', label: 'Guide', all: 'All guides →', more: 'More guides', schema: 'BlogPosting' },
+  fix: { base: '/fix/', name: 'Fixes', label: 'Fix', all: 'All fixes →', more: 'More fixes', schema: 'TechArticle' },
+};
+const articlePages = (list, sec) => {
+for (const [i, p] of list.entries()) {
   const tool = TOOLS.find((t) => t.url === p.tool);
-  const others = POSTS.filter((x) => x !== p).slice(0, 3);
-  const next = POSTS.length > 1 ? POSTS[(i + 1) % POSTS.length] : null;
+  const others = list.filter((x) => x !== p).slice(0, 3);
+  const next = list.length > 1 ? list[(i + 1) % list.length] : null;
   pages.push({
     url: p.url,
     title: p.title,
@@ -1724,9 +1897,9 @@ for (const [i, p] of POSTS.entries()) {
     post: true,
     schema: [
       ORG,
-      crumbSchema([['/', 'Home'], ['/blog/', 'Blog'], [p.url, p.title]]),
+      crumbSchema([['/', 'Home'], [sec.base, sec.name], [p.url, p.title]]),
       {
-        '@type': 'BlogPosting',
+        '@type': sec.schema,
         headline: p.title,
         description: p.description,
         datePublished: p.date,
@@ -1741,16 +1914,17 @@ for (const [i, p] of POSTS.entries()) {
     scripts: ['blog.js'],
     body: `
 <div class="wrap post-hero">
-<div>${crumbs([['/', 'Home'], ['/blog/', 'Blog'], [p.url, p.title]])}
-<span class="eyebrow">${esc(p.emoji || '📝')} Guide</span>
+<div>${crumbs([['/', 'Home'], [sec.base, sec.name], [p.url, p.title]])}
+<span class="eyebrow">${esc(p.emoji || '📝')} ${sec.label}</span>
 <h1>${esc(p.title)}</h1>
 <p class="lead">${esc(p.description)}</p>
+${p.error ? `<div class="fix-err"><span class="fix-err-k">${p.symptom === 'true' ? 'The problem' : 'The error'}</span><code>${esc(p.error)}</code>${p.where ? `<small>${esc(p.where)}</small>` : ''}</div>` : ''}
 <div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span>${p.updated !== p.date ? `Updated <time datetime="${p.updated}">${niceDate(p.updated)}</time>` : `<time datetime="${p.date}">${niceDate(p.date)}</time>`} · ${p.minutes} min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
 </div>
 ${postArt(p)}
 </div>
 <div class="wrap post-layout">
-<article class="post" id="post" data-slug="${p.slug}" data-minutes="${p.minutes}" data-total="${POSTS.length}">
+<article class="post" id="post" data-slug="${p.slug}" data-minutes="${p.minutes}" data-total="${list.length}">
 ${p.tldr.length ? `<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul>${p.tldr.map((t) => `<li>${marked.parseInline(t)}</li>`).join('')}</ul></aside>` : ''}
 ${p.html}
 <section class="finish" id="finish" aria-labelledby="finish-h">
@@ -1769,9 +1943,12 @@ ${tool ? `<div class="tool-cta"><div><span class="kicker">Try it yourself</span>
 </nav>
 </aside>
 </div>
-${others.length ? `<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2>${next ? 'Up next' : 'More guides'}</h2></div><a href="/blog/">All guides →</a></div><div class="cards">${(next ? [next, ...others.filter((o) => o !== next)] : others).slice(0, 3).map((o, k) => postCard(o, k === 0 && next ? ' next' : '')).join('')}</div></section>` : ''}`,
+${others.length ? `<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2>${next ? 'Up next' : sec.more}</h2></div><a href="${sec.base}">${sec.all}</a></div><div class="cards">${(next ? [next, ...others.filter((o) => o !== next)] : others).slice(0, 3).map((o, k) => postCard(o, k === 0 && next ? ' next' : '')).join('')}</div></section>` : ''}`,
   });
 }
+};
+articlePages(POSTS, SEC.blog);
+articlePages(FIXES, SEC.fix);
 const FEATURED = POSTS.find((p) => p.featured === 'true') || POSTS[0];
 // home page: the latest guides (the home page is built before the posts are read, so it leaves a marker)
 pages[0].body = pages[0].body.replace('<!--LATEST-GUIDES-->', POSTS.length ? `<section id="guides"><div class="wrap">
@@ -1796,6 +1973,27 @@ ${postCard(FEATURED, ' featured')}
 ${POSTS.length > 1 ? `<div class="cards">${POSTS.filter((p) => p !== FEATURED).map((p) => postCard(p)).join('\n')}</div>` : ''}
 </div>`,
     scripts: ['blog.js'],
+  });
+
+// ---- fixes: one page per error message people search for ----
+const fixCard = (p) =>
+  `<a class="card fix-card" href="${p.url}"><div class="body"><code class="fix-code">${esc(p.error)}</code><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><span class="go">See the fix →</span></div></a>`;
+if (FIXES.length)
+  pages.push({
+    url: '/fix/',
+    title: 'Fix It: Claude Code, MCP & AI Coding Tool Errors, Solved · Byte Buddy',
+    description: 'Exact error messages from Claude Code, MCP servers and AI coding tools, with the cause and the fix. Every fix checked against the official docs.',
+    schema: [ORG, crumbSchema([['/', 'Home'], ['/fix/', 'Fixes']]), { '@type': 'CollectionPage', name: 'Byte Buddy error fixes', url: `${ORIGIN}/fix/`, publisher: { '@id': `${ORIGIN}/#org` } }],
+    body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/fix/', 'Fixes']])}
+<span class="eyebrow">🧯 Fixes</span>
+<h1>Got an error? <span class="hl">Here's the fix.</span></h1>
+<p class="lead">Exact error messages from Claude Code, MCP servers and AI coding tools, with why they happen and how to fix them on macOS, Linux and Windows. Every fix is checked against the official docs.</p>
+</div>
+<div class="wrap fix-list" style="padding-bottom:80px">
+<div class="cards">${FIXES.map(fixCard).join('\n')}</div>
+<p class="meta">Hit an error that isn't here? <a href="/contact/">Tell us</a>, or ask Bugsy in the corner.</p>
+</div>`,
   });
 
 // ---- about / contact / privacy ----
@@ -1940,6 +2138,7 @@ await build({ entryPoints: ['src/scene.js'], bundle: true, minify: true, format:
 await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-skill-md.js` });
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
+await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
 await build({ entryPoints: ['src/tools/cost.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-cost.js` });
 await build({ entryPoints: ['src/tools/rules.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-rules.js` });
 await build({ entryPoints: ['src/tools/secrets.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-secrets.js` });
@@ -1972,6 +2171,7 @@ fs.writeFileSync(
     sections: [
       { name: 'Tools', pages: TOOLS.map((t) => ({ url: ORIGIN + t.url, title: t.name, note: t.blurb })) },
       { name: 'Guides', pages: POSTS.map((p) => ({ url: ORIGIN + p.url, title: p.title, note: p.description })) },
+      { name: 'Error fixes', pages: FIXES.map((p) => ({ url: ORIGIN + p.url, title: p.title, note: p.description })) },
       {
         name: 'Lists',
         pages: [

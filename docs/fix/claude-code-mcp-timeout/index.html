@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Fix Claude Code MCP &quot;Connection timed out at startup&quot;</title>
+<meta name="description" content="Your MCP server takes too long to start in Claude Code. Raise MCP_TIMEOUT (default 30s), and the other MCP limits: tool calls, idle calls, HTTP requests.">
+<link rel="canonical" href="https://bytebuddydev.com/fix/claude-code-mcp-timeout/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fix Claude Code MCP &quot;Connection timed out at startup&quot;">
+<meta property="og:description" content="Your MCP server takes too long to start in Claude Code. Raise MCP_TIMEOUT (default 30s), and the other MCP limits: tool calls, idle calls, HTTP requests.">
+<meta property="og:url" content="https://bytebuddydev.com/fix/claude-code-mcp-timeout/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxtbtla7">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Fixes","item":"https://bytebuddydev.com/fix/"},{"@type":"ListItem","position":3,"name":"Fix Claude Code MCP \"Connection timed out at startup\"","item":"https://bytebuddydev.com/fix/claude-code-mcp-timeout/"}]},{"@type":"TechArticle","headline":"Fix Claude Code MCP \"Connection timed out at startup\"","description":"Your MCP server takes too long to start in Claude Code. Raise MCP_TIMEOUT (default 30s), and the other MCP limits: tool calls, idle calls, HTTP requests.","datePublished":"2026-12-17","dateModified":"2026-12-17","url":"https://bytebuddydev.com/fix/claude-code-mcp-timeout/","mainEntityOfPage":"https://bytebuddydev.com/fix/claude-code-mcp-timeout/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/fix/">Fixes</a> / Fix Claude Code MCP &quot;Connection timed out at startup&quot;</nav>
+<span class="eyebrow">⏱️ Fix</span>
+<h1>Fix Claude Code MCP &quot;Connection timed out at startup&quot;</h1>
+<p class="lead">Your MCP server takes too long to start in Claude Code. Raise MCP_TIMEOUT (default 30s), and the other MCP limits: tool calls, idle calls, HTTP requests.</p>
+<div class="fix-err"><span class="fix-err-k">The problem</span><code>Connection timed out at startup</code><small>Claude Code · stdio servers started with npx or uvx · slow HTTP servers</small></div>
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-17">December 17, 2026</time> · 3 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>⏱️</span><small>mcp.json</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="claude-code-mcp-timeout" data-minutes="3" data-total="4">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>Claude Code gives each MCP server <strong>30 seconds</strong> to start. A first <code>npx</code> run often needs longer, because it downloads the package.</li><li>Raise it for one run: <code>MCP_TIMEOUT=60000 claude</code> (milliseconds). PowerShell: <code>$env:MCP_TIMEOUT = &quot;60000&quot;; claude</code>.</li><li>Tool calls have separate limits: <code>MCP_TOOL_TIMEOUT</code> overall, a per-server <code>timeout</code>, and an idle limit of 30 min (stdio) or 5 min (HTTP).</li><li>Running an old version? Before 2.1.299 some HTTP servers timed out whatever you set. Update.</li></ul></aside>
+<p>Claude Code starts every MCP server when a session begins and waits up to <strong>30 seconds</strong> for each one. A server that takes longer is marked as failed, and its tools are missing from the session. The Claude Code docs call this <strong>&quot;Connection timed out at startup&quot;</strong>.</p>
+<p>The most common reason is harmless. The first time a server runs with <code>npx -y</code> or <code>uvx</code>, the package has to download, and that can take longer than 30 seconds on a slow connection. Later runs use the cached copy and start quickly.</p>
+<h2 id="quick-fix-wait-then-try-again">Quick fix: wait, then try again<a class="anchor" href="#quick-fix-wait-then-try-again" aria-label="Link to this section">#</a></h2>
+<p>Often the download finishes in the background. Run <code>claude mcp list</code> again after a minute, or start a new session. If the server now shows <code>✔ Connected</code>, you&#39;re done.</p>
+<h2 id="give-servers-more-time-to-start">Give servers more time to start<a class="anchor" href="#give-servers-more-time-to-start" aria-label="Link to this section">#</a></h2>
+<p>Set <code>MCP_TIMEOUT</code>, in milliseconds, when you start Claude Code. This gives every server 60 seconds:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">MCP_TIMEOUT=60000 claude</code></pre></figure>
+<p>In PowerShell, set it first on the same line:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">PowerShell</span></figcaption><pre><code class="hljs"><span class="hljs-variable">$env:MCP_TIMEOUT</span> = <span class="hljs-string">&quot;60000&quot;</span>; claude</code></pre></figure>
+<p>To make it permanent, add it to your shell profile (<code>~/.zshrc</code> or <code>~/.bashrc</code>):</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-built_in">export</span> MCP_TIMEOUT=60000</code></pre></figure>
+<p>On Windows, add it as a user environment variable (Start → &quot;Edit environment variables for your account&quot;), then open a new terminal.</p>
+<h2 id="speed-the-server-up-instead">Speed the server up instead<a class="anchor" href="#speed-the-server-up-instead" aria-label="Link to this section">#</a></h2>
+<p>A longer timeout hides the problem; these fix it:</p>
+<ul>
+<li><strong>Pre-download the package.</strong> Run the server&#39;s command once in a terminal, such as <code>npx -y @playwright/mcp@latest</code>, and stop it with Ctrl+C when it&#39;s waiting. The next start uses the cache.</li>
+<li><strong>Pin a version.</strong> With <code>@latest</code>, npx asks the npm registry for the newest version on every start. A fixed version, like <code>@playwright/mcp@&lt;version&gt;</code>, can run from the cache.</li>
+<li><strong>Install it globally.</strong> <code>npm install -g &lt;package&gt;</code> and use the installed command, so nothing downloads at startup.</li>
+</ul>
+<h2 id="other-mcp-time-limits">Other MCP time limits<a class="anchor" href="#other-mcp-time-limits" aria-label="Link to this section">#</a></h2>
+<p>Startup isn&#39;t the only clock. Once a server is running, its tool calls have their own limits:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Default</th>
+<th>How to change it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Server startup</td>
+<td>30 seconds</td>
+<td><code>MCP_TIMEOUT</code> (ms)</td>
+</tr>
+<tr>
+<td>A whole tool call</td>
+<td>about 28 hours</td>
+<td><code>MCP_TOOL_TIMEOUT</code> (ms), or a per-server <code>timeout</code> (ms, at least 1000)</td>
+</tr>
+<tr>
+<td>A tool call with no response or progress</td>
+<td>30 min (stdio), 5 min (HTTP, SSE, WebSocket)</td>
+<td><code>CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT</code> (ms, <code>0</code> = no limit)</td>
+</tr>
+<tr>
+<td>Waiting for each HTTP response to start</td>
+<td>60 seconds</td>
+<td><code>MCP_TIMEOUT</code>, or the server&#39;s <code>timeout</code>, above <code>60000</code></td>
+</tr>
+</tbody></table>
+</div><p>A per-server <code>timeout</code> goes in that server&#39;s entry in <code>.mcp.json</code>, and overrides <code>MCP_TOOL_TIMEOUT</code> for that server only:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">JSON</span></figcaption><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;slow-reports&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;npx&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;args&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;-y&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;your-report-server&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;timeout&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">600000</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<p>That&#39;s 10 minutes. Long tool calls don&#39;t block you: Claude Code moves calls that take over two minutes into a background task.</p>
+<h2 id="still-timing-out">Still timing out?<a class="anchor" href="#still-timing-out" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Update Claude Code.</strong> Before version 2.1.299, some connections to HTTP servers that were up timed out at startup no matter what <code>MCP_TIMEOUT</code> said.</li>
+<li><strong>Check the server starts at all.</strong> Run its command yourself. If it never gets to &quot;waiting&quot;, it&#39;s broken, not slow. See <a href="/fix/mcp-server-failed-to-connect/">Fix &quot;Failed to connect&quot;</a>.</li>
+<li><strong>Read the debug log.</strong> Start with <code>claude --debug=mcp</code>, then open <code>~/.claude/debug/&lt;session-id&gt;.txt</code>.</li>
+</ul>
+<h2 id="faq">FAQ<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<h3 id="whats-the-default-mcp-startup-timeout-in-claude-code">What&#39;s the default MCP startup timeout in Claude Code?<a class="anchor" href="#whats-the-default-mcp-startup-timeout-in-claude-code" aria-label="Link to this section">#</a></h3>
+<p>30 seconds per server. Set <code>MCP_TIMEOUT</code> in milliseconds to change it, like <code>MCP_TIMEOUT=60000</code> for 60 seconds.</p>
+<h3 id="is-mcp-timeout-in-seconds-or-milliseconds">Is MCP_TIMEOUT in seconds or milliseconds?<a class="anchor" href="#is-mcp-timeout-in-seconds-or-milliseconds" aria-label="Link to this section">#</a></h3>
+<p>Milliseconds. <code>MCP_TIMEOUT=10000</code> is 10 seconds.</p>
+<h3 id="can-i-set-the-timeout-for-one-server-only">Can I set the timeout for one server only?<a class="anchor" href="#can-i-set-the-timeout-for-one-server-only" aria-label="Link to this section">#</a></h3>
+<p>For tool calls, yes: add <code>&quot;timeout&quot;</code> in milliseconds to that server&#39;s entry. The startup limit, <code>MCP_TIMEOUT</code>, applies to all servers.</p>
+<h3 id="my-tool-returns-a-huge-result-is-that-a-timeout-too">My tool returns a huge result. Is that a timeout too?<a class="anchor" href="#my-tool-returns-a-huge-result-is-that-a-timeout-too" aria-label="Link to this section">#</a></h3>
+<p>No, that&#39;s the output limit: Claude Code saves big results to a file instead of the conversation. See <a href="/fix/mcp-output-too-large/">MCP tool output too large</a>.</p>
+<p><em>Sources: <a href="https://code.claude.com/docs/en/mcp-quickstart" rel="noopener">Claude Code docs: MCP quickstart (troubleshooting)</a>, <a href="https://code.claude.com/docs/en/mcp" rel="noopener">Claude Code docs: MCP</a>, <a href="https://code.claude.com/docs/en/debug-your-config" rel="noopener">Claude Code docs: debug your configuration</a>. Checked December 17, 2026.</em></p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Fix%20Claude%20Code%20MCP%20%22Connection%20timed%20out%20at%20startup%22&amp;url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fclaude-code-mcp-timeout%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fclaude-code-mcp-timeout%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>MCP config generator &amp; converter</strong><p>The exact MCP config for Claude Code, Cursor, VS Code, Codex and 6 more apps, or convert one app's config to another.</p></div><a class="btn btn-primary" href="/tools/mcp-config-generator/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">3 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#quick-fix-wait-then-try-again" data-id="quick-fix-wait-then-try-again">Quick fix: wait, then try again</a></li><li><a href="#give-servers-more-time-to-start" data-id="give-servers-more-time-to-start">Give servers more time to start</a></li><li><a href="#speed-the-server-up-instead" data-id="speed-the-server-up-instead">Speed the server up instead</a></li><li><a href="#other-mcp-time-limits" data-id="other-mcp-time-limits">Other MCP time limits</a></li><li><a href="#still-timing-out" data-id="still-timing-out">Still timing out?</a></li><li><a href="#faq" data-id="faq">FAQ</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/fix/">All fixes →</a></div><div class="cards"><a class="card post-card next" href="/fix/mcp-output-too-large/" data-slug="mcp-output-too-large"><div class="post-art" aria-hidden="true"><span>📦</span><small>mcp.json</small></div><div class="body"><span class="tag">3 min read</span><h3>Claude Code MCP Output Too Large? MAX_MCP_OUTPUT_TOKENS Explained</h3><p>Why Claude Code saves big MCP tool results to a file, what the 10,000 and 25,000 token limits mean, and how to raise them with MAX_MCP_OUTPUT_TOKENS.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/mcp-server-failed-to-connect/" data-slug="mcp-server-failed-to-connect"><div class="post-art" aria-hidden="true"><span>🔌</span><small>mcp.json</small></div><div class="body"><span class="tag">4 min read</span><h3>Claude Code MCP Server &quot;Failed to connect&quot;: How to Fix It</h3><p>Your MCP server shows ✘ Failed to connect in claude mcp list or /mcp. Find the cause in 2 minutes: the status detail, a manual run, and the 6 usual mistakes.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/spawn-npx-enoent/" data-slug="spawn-npx-enoent"><div class="post-art" aria-hidden="true"><span>🧯</span><small>mcp.json</small></div><div class="body"><span class="tag">4 min read</span><h3>Fix spawn npx ENOENT (MCP Server Won't Start)</h3><p>Why MCP servers fail with spawn npx ENOENT in Claude Desktop, Claude Code, Cursor or VS Code, and the fix for Windows, macOS with nvm, and Linux.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/chat.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/blog.js?v=mxtbtla7"></script>
+</body>
+</html>

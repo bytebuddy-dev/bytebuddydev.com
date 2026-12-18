@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cursor Is Now Grok Build: Where Your Rules and MCP Servers Go</title>
+<meta name="description" content="Cursor became Grok Build on November 30. What changed, and the rules trap: the app reads .mdc files, the terminal tool only .md. One setup for both.">
+<link rel="canonical" href="https://bytebuddydev.com/blog/cursor-is-now-grok-build/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cursor Is Now Grok Build: Where Your Rules and MCP Servers Go">
+<meta property="og:description" content="Cursor became Grok Build on November 30. What changed, and the rules trap: the app reads .mdc files, the terminal tool only .md. One setup for both.">
+<meta property="og:url" content="https://bytebuddydev.com/blog/cursor-is-now-grok-build/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxtbtla7">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bytebuddydev.com/blog/"},{"@type":"ListItem","position":3,"name":"Cursor Is Now Grok Build: Where Your Rules and MCP Servers Go","item":"https://bytebuddydev.com/blog/cursor-is-now-grok-build/"}]},{"@type":"BlogPosting","headline":"Cursor Is Now Grok Build: Where Your Rules and MCP Servers Go","description":"Cursor became Grok Build on November 30. What changed, and the rules trap: the app reads .mdc files, the terminal tool only .md. One setup for both.","datePublished":"2026-12-17","dateModified":"2026-12-17","url":"https://bytebuddydev.com/blog/cursor-is-now-grok-build/","mainEntityOfPage":"https://bytebuddydev.com/blog/cursor-is-now-grok-build/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Cursor Is Now Grok Build: Where Your Rules and MCP Servers Go</nav>
+<span class="eyebrow">🔀 Guide</span>
+<h1>Cursor Is Now Grok Build: Where Your Rules and MCP Servers Go</h1>
+<p class="lead">Cursor became Grok Build on November 30. What changed, and the rules trap: the app reads .mdc files, the terminal tool only .md. One setup for both.</p>
+
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-17">December 17, 2026</time> · 5 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>🔀</span><small>.mdc → .md</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="cursor-is-now-grok-build" data-minutes="5" data-total="10">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>Cursor&#39;s desktop app is now <strong>Grok Build</strong>. Your <code>.cursor</code> folder still works: rules in <code>.cursor/rules</code>, MCP servers in <code>.cursor/mcp.json</code>.</li><li><strong>The trap:</strong> the desktop app (Agents Window) reads only <code>.mdc</code> rules; the terminal tool (Terminal UI) reads only plain <code>.md</code> rules. Each ignores the other&#39;s.</li><li><strong>The fix:</strong> put shared rules in <code>AGENTS.md</code>, which both read. Claude Code can use it too.</li><li>Also new: tag <code>@Build</code> instead of <code>@Cursor</code> in Slack, GitHub, Linear and Jira from December 7. OpenAI models aren&#39;t on the list.</li></ul></aside>
+<p>On November 30, 2026, Cursor got a new name: <strong>Grok Build</strong>. SpaceX bought Cursor in August, and the coding app now sits under the Grok brand, next to the Grok chat assistant and the Grok API.</p>
+<p>If you use it every day, most things carry on. Your project&#39;s <code>.cursor</code> folder still works. But there are now two Grok Build apps, and they read your rules differently. That&#39;s the part that can quietly break your setup.</p>
+<h2 id="what-changed">What changed<a class="anchor" href="#what-changed" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The Cursor desktop app is now the Grok Build desktop app.</strong> Its docs call it the <strong>Agents Window</strong>. The main agent window was rewritten, and the new version is in open beta, with a wider rollout over the following weeks.</li>
+<li><strong>Grok Build&#39;s terminal tool</strong> (the docs call it the <strong>Terminal UI</strong>, command <code>grok</code>) is now a companion product that runs Cursor&#39;s agent.</li>
+<li><strong>Tag <code>@Build</code>, not <code>@Cursor</code>.</strong> From December 7, mentions in Slack, GitHub, Linear and Jira use <code>@Build</code>. Command-line and API automations keep working, according to SpaceXSI.</li>
+<li><strong>Models:</strong> Anthropic and Google models stay. OpenAI&#39;s don&#39;t appear on the list: OpenAI said in August it would stop supplying Cursor on November 12, then extended access for a limited time without an end date.</li>
+<li><strong>Your files stay where they are.</strong> The docs still use <code>.cursor/rules</code>, <code>.cursor/mcp.json</code> and <code>~/.cursor/mcp.json</code>.</li>
+</ul>
+<h2 id="the-rules-trap-mdc-vs-md">The rules trap: .mdc vs .md<a class="anchor" href="#the-rules-trap-mdc-vs-md" aria-label="Link to this section">#</a></h2>
+<p>The desktop app and the terminal tool both read rules from <code>.cursor/rules</code>, but <strong>not the same files</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Desktop app (Agents Window)</th>
+<th>Terminal tool (Terminal UI)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.mdc</code> files in <code>.cursor/rules</code></td>
+<td>✅ Read</td>
+<td>❌ Not read</td>
+</tr>
+<tr>
+<td>Plain <code>.md</code> files in <code>.cursor/rules</code></td>
+<td>❌ Ignored</td>
+<td>✅ Read</td>
+</tr>
+<tr>
+<td><code>.md</code> files in <code>.grok/rules/</code> and <code>.claude/rules/</code></td>
+<td>Not mentioned in its docs</td>
+<td>✅ Read</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code> (root and subfolders)</td>
+<td>✅ Read</td>
+<td>✅ Read</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td>Not mentioned in its docs</td>
+<td>✅ Read</td>
+</tr>
+<tr>
+<td>How rules apply</td>
+<td>4 types: always, by file pattern (<code>globs</code>), when relevant (<code>description</code>), or manual</td>
+<td>Every rule, in full, every session. <code>globs</code> and <code>alwaysApply</code> are ignored</td>
+</tr>
+</tbody></table>
+</div><p>Grok Build&#39;s docs say it directly: these are real differences between the two surfaces, not out-of-date documentation.</p>
+<p>So if you built a rule set in Cursor, which means <code>.mdc</code> files, <strong>the terminal tool sees none of it</strong>. And a plain <code>.md</code> file you drop into <code>.cursor/rules</code> does nothing in the desktop app.</p>
+<p>There&#39;s a second difference. In the terminal tool, every rule loads in every session, so a rule meant only for <code>*.sql</code> files is also sent while you edit CSS. Ten scoped rules become ten always-on rules, and you pay for those tokens on every request.</p>
+<h2 id="one-setup-that-works-in-both">One setup that works in both<a class="anchor" href="#one-setup-that-works-in-both" aria-label="Link to this section">#</a></h2>
+<p><strong>Put the rules that matter everywhere in <code>AGENTS.md</code>.</strong> Both surfaces read it, in the project root and in subfolders. A subfolder&#39;s <code>AGENTS.md</code> applies to the files inside it, so a monorepo can keep frontend and backend rules apart:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">project/
+  AGENTS.md            <span class="hljs-comment"># rules for the whole repo</span>
+  frontend/
+    AGENTS.md          <span class="hljs-comment"># &quot;Use React. Prefer CSS modules.&quot;</span>
+  backend/
+    AGENTS.md          <span class="hljs-comment"># &quot;Use Express. Follow REST conventions.&quot;</span></code></pre></figure>
+<p>Then:</p>
+<ol>
+<li><strong>Keep <code>.mdc</code> rules only for things the desktop app should scope</strong>, like a rule that applies only to <code>**/*.sql</code>. The terminal tool won&#39;t see them, and that&#39;s fine.</li>
+<li><strong>If you live in the terminal tool</strong>, copy scoped rules into <code>.grok/rules/</code> as <code>.md</code> files. Remember each one loads every session, so keep them short.</li>
+<li><strong>Using Claude Code too?</strong> It reads <code>CLAUDE.md</code>, not <code>AGENTS.md</code>, if both exist. Put one line in your <code>CLAUDE.md</code>:</li>
+</ol>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Markdown</span></figcaption><pre><code class="hljs">@AGENTS.md</code></pre></figure>
+<p>That imports the shared rules, so you write them once. Our <a href="/tools/cursor-rules-converter/">Cursor rules ↔ CLAUDE.md converter</a> turns a folder of <code>.mdc</code> rules into an <code>AGENTS.md</code> and Claude Code rules, with <code>globs</code> carried over where the target supports them.</p>
+<h2 id="mcp-servers-mostly-fine">MCP servers: mostly fine<a class="anchor" href="#mcp-servers-mostly-fine" aria-label="Link to this section">#</a></h2>
+<p>MCP is simpler, because the terminal tool reads the desktop app&#39;s file:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Desktop app</th>
+<th>Terminal tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.cursor/mcp.json</code> (this project)</td>
+<td>✅</td>
+<td>✅ for compatibility</td>
+</tr>
+<tr>
+<td><code>~/.cursor/mcp.json</code> (all projects)</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>~/.grok/config.toml</code> and <code>.grok/config.toml</code></td>
+<td>No</td>
+<td>✅ its own format, written by <code>grok mcp add</code></td>
+</tr>
+<tr>
+<td><code>~/.claude.json</code> and <code>.mcp.json</code> (Claude Code&#39;s files)</td>
+<td>No</td>
+<td>✅</td>
+</tr>
+</tbody></table>
+</div><p>So servers you set up in Cursor keep working in both. The terminal tool also picks up your Claude Code servers. If that&#39;s more than you want, turn it off in its config with <code>[compat.claude] mcps = false</code>, and run <code>grok inspect</code> to see every loaded server and where it came from.</p>
+<p>Hosted cloud agents are the exception: they don&#39;t read <code>~/.cursor/mcp.json</code>. They use the servers you set up in the Grok Build web app.</p>
+<p>If a server won&#39;t start, the terminal tool has <code>grok mcp doctor</code>, and slow first <code>npx</code> starts may need a higher <code>startup_timeout_sec</code>. Our <a href="/tools/mcp-config-generator/">MCP config generator</a> writes the <code>mcp.json</code> for popular servers.</p>
+<h2 id="should-you-stay">Should you stay?<a class="anchor" href="#should-you-stay" aria-label="Link to this section">#</a></h2>
+<p>That&#39;s your call, and it depends on what you used Cursor for. Two practical points:</p>
+<ul>
+<li><strong>If you relied on OpenAI models in Cursor,</strong> check the model list in Grok Build before your next billing cycle.</li>
+<li><strong>Keeping your rules in <code>AGENTS.md</code> keeps you free to switch.</strong> Claude Code, Grok Build, OpenAI&#39;s Codex and most other agents read it, so moving tools stops meaning rewriting your setup. Our guide <a href="/blog/cursor-rules-to-claude-code/">Moving from Cursor to Claude Code</a> covers the full move if you decide to go.</li>
+</ul>
+<h2 id="faq">FAQ<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<h3 id="do-my-cursor-rules-still-work-in-grok-build">Do my .cursor/rules still work in Grok Build?<a class="anchor" href="#do-my-cursor-rules-still-work-in-grok-build" aria-label="Link to this section">#</a></h3>
+<p>In the desktop app, yes: it still reads <code>.mdc</code> files from <code>.cursor/rules</code>. The terminal tool doesn&#39;t read <code>.mdc</code> files at all.</p>
+<h3 id="why-doesnt-the-grok-build-terminal-tool-follow-my-rules">Why doesn&#39;t the Grok Build terminal tool follow my rules?<a class="anchor" href="#why-doesnt-the-grok-build-terminal-tool-follow-my-rules" aria-label="Link to this section">#</a></h3>
+<p>It reads only plain <code>.md</code> files, from <code>.grok/rules/</code>, <code>.cursor/rules/</code> and <code>.claude/rules/</code>, plus <code>AGENTS.md</code> and <code>CLAUDE.md</code>. Rules saved as <code>.mdc</code> are skipped. Copy them to <code>.grok/rules/</code> as <code>.md</code>, or move them into <code>AGENTS.md</code>.</p>
+<h3 id="where-does-grok-build-store-mcp-servers">Where does Grok Build store MCP servers?<a class="anchor" href="#where-does-grok-build-store-mcp-servers" aria-label="Link to this section">#</a></h3>
+<p>The desktop app uses <code>.cursor/mcp.json</code> in a project and <code>~/.cursor/mcp.json</code> for all projects. The terminal tool reads those too, plus its own <code>config.toml</code> and Claude Code&#39;s <code>.mcp.json</code> and <code>~/.claude.json</code>.</p>
+<h3 id="do-i-need-to-change-cursor-mentions">Do I need to change @Cursor mentions?<a class="anchor" href="#do-i-need-to-change-cursor-mentions" aria-label="Link to this section">#</a></h3>
+<p>Yes. From December 7, tag <code>@Build</code> in Slack, GitHub, Linear and Jira. Command-line and API automations keep working.</p>
+<p><em>Sources: <a href="https://docs.grok.com/build/agents-window/rules" rel="noopener">Grok Build docs: Rules (Agents Window)</a>, <a href="https://docs.grok.com/build/features/project-rules" rel="noopener">Grok Build docs: AGENTS.md and rules in the Terminal UI</a>, <a href="https://docs.grok.com/build/agents-window/mcp" rel="noopener">Grok Build docs: MCP</a>, <a href="https://docs.grok.com/build/features/mcp-servers" rel="noopener">Grok Build docs: MCP servers in the Terminal UI</a>, <a href="https://cursor.com/blog/joining-spacex" rel="noopener">Cursor blog: Cursor is now a part of SpaceX</a>, <a href="https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window" rel="noopener">The Next Web: SpaceX renames Cursor as Grok Build</a> (December 1, 2026). Checked December 17, 2026.</em></p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Cursor%20Is%20Now%20Grok%20Build%3A%20Where%20Your%20Rules%20and%20MCP%20Servers%20Go&amp;url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fcursor-is-now-grok-build%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fcursor-is-now-grok-build%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>Cursor rules ↔ CLAUDE.md converter</strong><p>Move your AI rules between Cursor, Claude Code, AGENTS.md, Copilot and Windsurf. Drop the folder, pick a tool, download the files. Globs and rule types come along.</p></div><a class="btn btn-primary" href="/tools/cursor-rules-converter/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">5 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#what-changed" data-id="what-changed">What changed</a></li><li><a href="#the-rules-trap-mdc-vs-md" data-id="the-rules-trap-mdc-vs-md">The rules trap: .mdc vs .md</a></li><li><a href="#one-setup-that-works-in-both" data-id="one-setup-that-works-in-both">One setup that works in both</a></li><li><a href="#mcp-servers-mostly-fine" data-id="mcp-servers-mostly-fine">MCP servers: mostly fine</a></li><li><a href="#should-you-stay" data-id="should-you-stay">Should you stay?</a></li><li><a href="#faq" data-id="faq">FAQ</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/blog/">All guides →</a></div><div class="cards"><a class="card post-card next" href="/blog/repo-files-that-run-code/" data-slug="repo-files-that-run-code"><div class="post-art" aria-hidden="true"><span>🪱</span><small>.env</small></div><div class="body"><span class="tag">6 min read</span><h3>Your .claude Folder Can Run Code: Check a Repo Before You Open It</h3><p>The AI Hulud worm planted agent config files in 385+ GitHub repos. Which repo files run code when you open them, and a 1-minute check for Mac or Windows.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/claude-code-mcp-events/" data-slug="claude-code-mcp-events"><div class="post-art" aria-hidden="true"><span>📡</span><small>mcp.json</small></div><div class="body"><span class="tag">4 min read</span><h3>MCP Events in Claude Code: Let Claude React When Your Build Finishes</h3><p>New in Claude Code (beta, Dec 15): Claude can subscribe to events from MCP servers and act when they arrive. What it needs, how to turn it on, and the risks.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/claude-code-statusline-examples/" data-slug="claude-code-statusline-examples"><div class="post-art" aria-hidden="true"><span>📟</span><small>▓▓▓░░ 55%</small></div><div class="body"><span class="tag">4 min read</span><h3>8 Claude Code Statusline Examples (Copy, Paste, Done)</h3><p>Eight Claude Code status line setups, from a model name to a two-row dashboard with context, cost and usage limits. Each opens ready-made in our generator.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/chat.js?v=mxtbtla7"></script>
+<script type="module" src="/assets/blog.js?v=mxtbtla7"></script>
+</body>
+</html>

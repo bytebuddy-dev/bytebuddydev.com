@@ -12,15 +12,27 @@
 - [Cursor rules ↔ CLAUDE.md converter](https://bytebuddydev.com/tools/cursor-rules-converter/): Move your AI rules between Cursor, Claude Code, AGENTS.md, Copilot and Windsurf. Drop the folder, pick a tool, download the files. Globs and rule types come along.
 - [llms.txt generator & checker](https://bytebuddydev.com/tools/llms-txt-generator/): Paste your sitemap or drop your site folder: get an llms.txt sorted into sections, so AI agents find your important pages. Or check one against the spec.
 - [AI API cost calculator](https://bytebuddydev.com/tools/ai-api-cost-calculator/): What your Claude, OpenAI or Gemini app costs per month, with prompt caching and batch discounts worked in. Compare the same workload on every model.
+- [Claude Code statusline generator](https://bytebuddydev.com/tools/claude-code-statusline-generator/): Design the line under your Claude Code prompt: model, context bar, cost, git branch, usage limits. See it live, copy a tested script for Bash, Node, Python or PowerShell.
 
 ## Guides
 
+- [MCP Events in Claude Code: Let Claude React When Your Build Finishes](https://bytebuddydev.com/blog/claude-code-mcp-events/): New in Claude Code (beta, Dec 15): Claude can subscribe to events from MCP servers and act when they arrive. What it needs, how to turn it on, and the risks.
+- [8 Claude Code Statusline Examples (Copy, Paste, Done)](https://bytebuddydev.com/blog/claude-code-statusline-examples/): Eight Claude Code status line setups, from a model name to a two-row dashboard with context, cost and usage limits. Each opens ready-made in our generator.
+- [Cursor Is Now Grok Build: Where Your Rules and MCP Servers Go](https://bytebuddydev.com/blog/cursor-is-now-grok-build/): Cursor became Grok Build on November 30. What changed, and the rules trap: the app reads .mdc files, the terminal tool only .md. One setup for both.
+- [Your .claude Folder Can Run Code: Check a Repo Before You Open It](https://bytebuddydev.com/blog/repo-files-that-run-code/): The AI Hulud worm planted agent config files in 385+ GitHub repos. Which repo files run code when you open them, and a 1-minute check for Mac or Windows.
 - [Moving From Cursor to Claude Code? Bring Your Rules With You](https://bytebuddydev.com/blog/cursor-rules-to-claude-code/): Your .cursor/rules and .cursorrules don't work in Claude Code as-is. Here's where each kind of Cursor rule goes in Claude Code, with before and after files.
 - [Does llms.txt Actually Do Anything? An Honest Answer](https://bytebuddydev.com/blog/does-llms-txt-work/): Google says Search doesn't use llms.txt. So why do Anthropic, OpenAI and Stripe all publish one? Who really reads it, and whether your site needs one.
 - [Pushed Your .env to GitHub? Do These 4 Things Now](https://bytebuddydev.com/blog/pushed-env-to-github/): Leaked an API key in a commit? Deleting the file doesn't fix it. Revoke the key, check for damage, untrack .env, then clean the history. Step by step.
 - [How to Add an MCP Server to Cursor (and Fix It When It Won't Start)](https://bytebuddydev.com/blog/add-mcp-server-to-cursor/): Where Cursor's mcp.json lives, the exact format for local and remote servers, how to keep API keys out of it, and the 5 mistakes that stop servers.
 - [AGENTS.md vs CLAUDE.md: Which One Do You Need?](https://bytebuddydev.com/blog/agents-md-vs-claude-md/): AGENTS.md is read by most coding agents, CLAUDE.md by Claude Code. How they differ, and the one-line setup that keeps both in sync.
 - [Claude Code Hooks: 10 Copy-Paste Examples That Actually Work](https://bytebuddydev.com/blog/claude-code-hooks-examples/): Ten tested Claude Code hooks: notifications, auto-format, blocking rm -rf and force-push, protecting .env, running tests before Claude stops. Windows too.
+
+## Error fixes
+
+- [Fix Claude Code MCP "Connection timed out at startup"](https://bytebuddydev.com/fix/claude-code-mcp-timeout/): Your MCP server takes too long to start in Claude Code. Raise MCP_TIMEOUT (default 30s), and the other MCP limits: tool calls, idle calls, HTTP requests.
+- [Claude Code MCP Output Too Large? MAX_MCP_OUTPUT_TOKENS Explained](https://bytebuddydev.com/fix/mcp-output-too-large/): Why Claude Code saves big MCP tool results to a file, what the 10,000 and 25,000 token limits mean, and how to raise them with MAX_MCP_OUTPUT_TOKENS.
+- [Claude Code MCP Server "Failed to connect": How to Fix It](https://bytebuddydev.com/fix/mcp-server-failed-to-connect/): Your MCP server shows ✘ Failed to connect in claude mcp list or /mcp. Find the cause in 2 minutes: the status detail, a manual run, and the 6 usual mistakes.
+- [Fix spawn npx ENOENT (MCP Server Won't Start)](https://bytebuddydev.com/fix/spawn-npx-enoent/): Why MCP servers fail with spawn npx ENOENT in Claude Desktop, Claude Code, Cursor or VS Code, and the fix for Windows, macOS with nvm, and Linux.
 
 ## Lists
 

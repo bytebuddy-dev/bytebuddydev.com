@@ -4,7 +4,6 @@ description: "Leaked an API key in a commit? Deleting the file doesn't fix it. R
 date: 2026-11-30
 tool: /tools/secret-leak-checker/
 emoji: 🔑
-featured: true
 tldr: "Revoke every key in the file and make new ones. Do it first: it's the only step that makes the leaked keys useless. | Deleting the file in a new commit doesn't remove it. It's still in your Git history. | Add `.env` to `.gitignore`, run `git rm --cached .env`, and commit a `.env.example` with names only. | Rewriting history is the last step, not the first, and it can't reach forks or other people's clones."
 ---
 
