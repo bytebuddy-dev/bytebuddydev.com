@@ -359,7 +359,7 @@ pages.push({
 <section id="tools"><div class="wrap">
   <div class="section-head"><div><span class="kicker">Free tools</span><h2>Set up your AI coding agent in minutes</h2></div><p>Generators and checkers built on the official specs.</p></div>
   <div class="bento">
-${[TOOLS.at(-1), ...TOOLS.slice(0, -1)].map((t, i) => toolCard(t, i === 0)).join('\n')}
+${[...TOOLS].reverse().map((t, i) => toolCard(t, i === 0)).join('\n')}
     <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>📝 New guides, twice a week</li><li>🧮 A new dev tool every week or two</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
   </div>
 </div></section>
@@ -554,22 +554,62 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 });
 
 // ---- tools ----
+// Tools page: category, icon and launch date for each tool (newest first inside each category).
+const TOOL_META = {
+  '/tools/ai-image-checker/': ['everyone', '🕵️', '2026-12-19'],
+  '/tools/claude-code-statusline-generator/': ['claude', '📟', '2026-12-17'],
+  '/tools/ai-api-cost-calculator/': ['safety', '💰', '2026-12-16'],
+  '/tools/llms-txt-generator/': ['setup', '📜', '2026-12-03'],
+  '/tools/cursor-rules-converter/': ['setup', '🔁', '2026-12-02'],
+  '/tools/secret-leak-checker/': ['safety', '🔐', '2026-11-30'],
+  '/tools/claude-code-hooks-generator/': ['claude', '🪝', '2026-11-27'],
+  '/tools/mcp-config-generator/': ['setup', '🔌', '2026-11-26'],
+  '/tools/agents-md-generator/': ['setup', '🤖', '2026-11-26'],
+  '/tools/skill-md-generator/': ['claude', '🧩', '2026-11-26'],
+};
+const TOOL_CATS = [
+  { id: 'everyone', name: 'For everyone', icon: '🌍', blurb: 'Useful whoever you are. No tech skills needed.' },
+  { id: 'claude', name: 'Claude Code', icon: '✳️', blurb: 'Make Claude Code work your way: hooks, status line, skills.' },
+  { id: 'setup', name: 'AI coding setup', icon: '⚙️', blurb: 'Config files for Cursor, Copilot, Codex, Gemini CLI and other AI agents.' },
+  { id: 'safety', name: 'Security & costs', icon: '🛡️', blurb: 'Catch leaked keys before they ship, and know what your AI app will cost.' },
+];
+const toolsSorted = TOOLS.map((t) => {
+  const m = TOOL_META[t.url];
+  if (!m) throw new Error('TOOL_META missing for ' + t.url);
+  return { ...t, cat: m[0], icon: m[1], added: m[2] };
+}).sort((a, b) => b.added.localeCompare(a.added));
+const isNew = (d) => Date.now() - new Date(d + 'T12:00:00Z').getTime() < 14 * 864e5;
+const shortDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const tcard = (t) =>
+  `<a class="tcard cat-${t.cat}" href="${t.url}"><span class="tc-icon" aria-hidden="true">${t.icon}</span><span class="tc-body"><span class="tc-top">${isNew(t.added) ? '<span class="tc-new">New</span>' : ''}<span class="tc-date">Added ${shortDate(t.added)}</span></span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="tc-go">Open the tool <span aria-hidden="true">→</span></span></span></a>`;
+const newest = toolsSorted[0];
 pages.push({
   url: '/tools/',
-  title: 'Free AI Developer Tools · Byte Buddy',
-  description: 'Free tools for AI coding agents: Claude Code hooks, MCP config, AGENTS.md and CLAUDE.md, SKILL.md. No sign-up, nothing leaves your browser.',
-  schema: [ORG, crumbSchema([['/', 'Home'], ['/tools/', 'Tools']])],
+  title: 'Free AI Tools: Image Checker, Claude Code & Dev Tools',
+  description: 'Free tools that run in your browser: check if an image is AI, build Claude Code hooks and status lines, MCP configs, AGENTS.md and more. No sign-up.',
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools']]),
+    { '@type': 'ItemList', name: 'Free tools by Byte Buddy', itemListElement: toolsSorted.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${ORIGIN}${t.url}`, name: t.name })) },
+  ],
   body: `
-<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools']])}
+<div class="wrap page-hero tools-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools']])}
 <span class="eyebrow">🛠️ Free tools</span>
-<h1>Free tools for <span class="hl">AI-powered</span> developers</h1>
-<p class="lead">Small, fast tools for working with Claude Code and other AI coding agents. No sign-up, no tracking: everything runs in your browser.</p>
+<h1>Free tools that <span class="hl">just work</span></h1>
+<p class="lead">Check if an image was made by AI, set up Claude Code, catch leaked keys. Every tool runs in your browser: no sign-up, nothing uploaded.</p>
+<ul class="tools-stats" aria-label="At a glance"><li><strong>${TOOLS.length}</strong> free tools</li><li><strong>0</strong> sign-ups</li><li><strong>100%</strong> in your browser</li></ul>
 </div>
-<div class="wrap" style="padding-bottom:80px">
-<div class="cards">
-${TOOLS.map(toolCard).join('\n')}
-</div>
-<p class="meta" style="margin-top:28px">More on the way: a new tool every week or two.</p>
+<div class="wrap tools-page">
+<a class="tfeat cat-${newest.cat}" href="${newest.url}">
+  <span class="tf-art" aria-hidden="true"><span class="tf-icon">${newest.icon}</span><span class="tf-art-t">${esc(TOOL_CATS.find((c) => c.id === newest.cat).name)}</span></span>
+  <span class="tf-body"><span class="tc-top"><span class="tc-new">Newest tool</span><span class="tc-date">Added ${shortDate(newest.added)}</span></span><h2>${esc(newest.name)}</h2><p>${esc(newest.blurb)}</p><span class="btn btn-primary">Try it free <span aria-hidden="true">→</span></span></span>
+</a>
+<nav class="tcats" aria-label="Tool categories">${TOOL_CATS.map((c) => `<a href="#${c.id}" class="cat-${c.id}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)} <small>${toolsSorted.filter((t) => t.cat === c.id).length}</small></a>`).join('')}</nav>
+${TOOL_CATS.map((c) => {
+  const list = toolsSorted.filter((t) => t.cat === c.id);
+  return list.length ? `<section class="tsec" id="${c.id}" aria-labelledby="h-${c.id}"><div class="tsec-head"><span class="tsec-icon cat-${c.id}" aria-hidden="true">${c.icon}</span><div><h2 id="h-${c.id}">${esc(c.name)}</h2><p>${esc(c.blurb)}</p></div></div><div class="tgrid">${list.map(tcard).join('')}</div></section>` : '';
+}).join('\n')}
+<div class="tools-more"><p><strong>A new tool every week or two.</strong> Got an idea for one? <a href="/contact/">Tell us</a> or ask Bugsy, the chat in the corner.</p></div>
 </div>`,
 });
 
