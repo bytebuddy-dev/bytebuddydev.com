@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Why the AI Label Disappears From Images (We Tested It)</title>
+<meta name="description" content="We took an image labeled as made by ChatGPT, then resized it, re-saved it and screenshotted it. Every copy lost the label. Here's why, and how to keep it.">
+<link rel="canonical" href="https://bytebuddydev.com/blog/why-ai-labels-disappear/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why the AI Label Disappears From Images (We Tested It)">
+<meta property="og:description" content="We took an image labeled as made by ChatGPT, then resized it, re-saved it and screenshotted it. Every copy lost the label. Here's why, and how to keep it.">
+<meta property="og:url" content="https://bytebuddydev.com/blog/why-ai-labels-disappear/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxte94mt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bytebuddydev.com/blog/"},{"@type":"ListItem","position":3,"name":"Why the AI Label Disappears From Images (We Tested It)","item":"https://bytebuddydev.com/blog/why-ai-labels-disappear/"}]},{"@type":"BlogPosting","headline":"Why the AI Label Disappears From Images (We Tested It)","description":"We took an image labeled as made by ChatGPT, then resized it, re-saved it and screenshotted it. Every copy lost the label. Here's why, and how to keep it.","datePublished":"2026-12-19","dateModified":"2026-12-19","url":"https://bytebuddydev.com/blog/why-ai-labels-disappear/","mainEntityOfPage":"https://bytebuddydev.com/blog/why-ai-labels-disappear/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Why the AI Label Disappears From Images (We Tested It)</nav>
+<span class="eyebrow">🫥 Guide</span>
+<h1>Why the AI Label Disappears From Images (We Tested It)</h1>
+<p class="lead">We took an image labeled as made by ChatGPT, then resized it, re-saved it and screenshotted it. Every copy lost the label. Here's why, and how to keep it.</p>
+
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-19">December 19, 2026</time> · 4 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>🫥</span><small>🤖 or 📷?</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="why-ai-labels-disappear" data-minutes="4" data-total="12">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>AI labels live in the file&#39;s <strong>metadata</strong>, not in the picture. Anything that makes a new file from the pixels throws them away.</li><li>In our test, an image labeled <strong>&quot;made by generative AI, signed by OpenAI&quot;</strong> lost the label every time: resized, re-saved as JPEG, PNG or WebP, or screenshotted.</li><li>Social and messaging apps re-save your uploads, so <strong>most images you see online have no label left</strong>.</li><li>So &quot;no AI label&quot; never means &quot;real&quot;. To keep a label, share the <strong>original file</strong>, not a screenshot.</li></ul></aside>
+<p>You download an image from ChatGPT, drop it into an <a href="/tools/ai-image-checker/">AI image checker</a>, and it says &quot;made by generative AI, signed by OpenAI&quot;. Your friend checks the same picture from your WhatsApp message and gets &quot;no metadata at all&quot;. Same image, different answer. Here&#39;s what happened.</p>
+<h2 id="where-the-label-actually-lives">Where the label actually lives<a class="anchor" href="#where-the-label-actually-lives" aria-label="Link to this section">#</a></h2>
+<p>An image file holds two things: the <strong>pixels</strong> you see, and <strong>metadata</strong>, a bundle of notes about the picture. Camera model, date, copyright, and now AI labels all go in the metadata. The two common AI labels are:</p>
+<ul>
+<li><strong>Content Credentials (C2PA):</strong> a signed record of which tool made the image and how. ChatGPT, Gemini, Adobe Firefly and others add it.</li>
+<li><strong>The IPTC AI tag:</strong> a &quot;made by generative AI&quot; note used by Meta AI, Midjourney and Google Photos.</li>
+</ul>
+<p>The key point: these notes are stored <strong>next to</strong> the pixels, not inside them. Any app that reads the pixels and saves a new file only carries the notes over if it chooses to, and most don&#39;t.</p>
+<h2 id="our-test-five-ways-to-lose-a-label">Our test: five ways to lose a label<a class="anchor" href="#our-test-five-ways-to-lose-a-label" aria-label="Link to this section">#</a></h2>
+<p>We took a JPEG carrying a real OpenAI Content Credentials record (&quot;made by generative AI&quot;, made with ChatGPT, signed by OpenAI). Then we did what apps do every day to images, using the same browser image functions many web apps use, and checked each copy with our <a href="/tools/ai-image-checker/">AI image checker</a>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What we did</th>
+<th>File size</th>
+<th>AI label?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Original download</td>
+<td>68 KB</td>
+<td>✅ Made by generative AI (ChatGPT, signed by OpenAI)</td>
+</tr>
+<tr>
+<td>Resized and saved as JPEG</td>
+<td>19 KB</td>
+<td>❌ No metadata at all</td>
+</tr>
+<tr>
+<td>Resized and saved as PNG</td>
+<td>158 KB</td>
+<td>❌ No metadata at all</td>
+</tr>
+<tr>
+<td>Resized and saved as WebP</td>
+<td>9 KB</td>
+<td>❌ No metadata at all</td>
+</tr>
+<tr>
+<td>Screenshot</td>
+<td>277 KB</td>
+<td>❌ No metadata at all</td>
+</tr>
+</tbody></table>
+</div><p>Every copy looked the same as the original. None of them kept the label, or any metadata at all.</p>
+<h2 id="why-apps-throw-the-label-away">Why apps throw the label away<a class="anchor" href="#why-apps-throw-the-label-away" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Social media and messaging apps re-save your upload.</strong> They shrink and recompress images to save bandwidth, which makes a new file. Most also strip metadata on purpose, because it can contain private things like the GPS location where a photo was taken.</li>
+<li><strong>Screenshots are brand-new images.</strong> Your phone records what&#39;s on the screen. It has no idea the picture came from a file with a label.</li>
+<li><strong>Editors only keep what they understand.</strong> Photoshop and Lightroom support Content Credentials. Many other editors and filter apps don&#39;t, and save without them.</li>
+<li><strong>Content Credentials are tied to the exact file.</strong> The signed record includes a fingerprint of the file. Change the pixels and a careful app knows the old record no longer fits.</li>
+</ul>
+<p>Some platforms do read the labels when you upload. Meta, for example, says it uses C2PA and IPTC labels to add its &quot;AI info&quot; tag on Facebook, Instagram and Threads. But the copy other people see or download is a re-saved file, and platforms don&#39;t promise to keep the metadata in it.</p>
+<h2 id="what-survives-invisible-watermarks">What survives: invisible watermarks<a class="anchor" href="#what-survives-invisible-watermarks" aria-label="Link to this section">#</a></h2>
+<p>Some AI companies also hide a watermark in the <strong>pixels</strong>. Google&#39;s <strong>SynthID</strong> is built to survive screenshots, resizing and compression. You can&#39;t read it from metadata (our tool can&#39;t either), but the <a href="/blog/how-to-tell-if-image-is-ai/">Gemini app can check for it</a>: upload the image and ask &quot;Was this made with Google AI?&quot; It only detects images from Google&#39;s own AI.</p>
+<h2 id="how-to-keep-an-ai-label-when-you-share">How to keep an AI label when you share<a class="anchor" href="#how-to-keep-an-ai-label-when-you-share" aria-label="Link to this section">#</a></h2>
+<p>If you make AI images and want people to know (or you work somewhere that requires it):</p>
+<ul>
+<li><strong>Share the original file</strong>: as an email attachment, a cloud-drive link, or &quot;send as document/file&quot; in a chat app, instead of as a photo.</li>
+<li><strong>Don&#39;t screenshot</strong> an AI image to share it.</li>
+<li><strong>Edit in apps that support Content Credentials</strong> if you edit at all.</li>
+<li><strong>Say it in words too.</strong> A caption like &quot;made with ChatGPT&quot; survives every re-save.</li>
+</ul>
+<h2 id="what-this-means-when-you-check-an-image">What this means when you check an image<a class="anchor" href="#what-this-means-when-you-check-an-image" aria-label="Link to this section">#</a></h2>
+<p>When a checker finds an AI label, that&#39;s strong evidence. When it finds <strong>nothing</strong>, it usually just means the file was re-saved somewhere along the way. That&#39;s why our checker says &quot;no AI label found does not mean the image is real&quot;, and why you should follow up with a reverse image search and the other checks in our guide on <a href="/blog/how-to-tell-if-image-is-ai/">how to tell if an image is AI-generated</a>.</p>
+<p>Sources: <a href="https://spec.c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html" rel="noopener">C2PA specification</a>, <a href="https://help.openai.com/en/articles/8912793" rel="noopener">OpenAI: C2PA in ChatGPT images</a>, <a href="https://about.fb.com/news/2024/02/labeling-ai-generated-images-on-facebook-instagram-and-threads/" rel="noopener">Meta: labeling AI-generated images</a>, <a href="https://blog.google/technology/ai/ai-image-verification-gemini-app/" rel="noopener">Google: AI image verification in the Gemini app</a>, <a href="https://iptc.org/news/ai-disclosure-on-social-media-a-work-in-progress/" rel="noopener">IPTC: AI disclosure on social media</a>. Test run on December 19, 2026, with Chrome&#39;s canvas re-encoder and a full-page screenshot.</p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Why%20the%20AI%20Label%20Disappears%20From%20Images%20(We%20Tested%20It)&amp;url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fwhy-ai-labels-disappear%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fwhy-ai-labels-disappear%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>AI image checker</strong><p>Was this image made by AI? Drop it in to read the labels ChatGPT, Gemini, Firefly, Midjourney and Stable Diffusion leave inside the file. Nothing is uploaded.</p></div><a class="btn btn-primary" href="/tools/ai-image-checker/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">4 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#where-the-label-actually-lives" data-id="where-the-label-actually-lives">Where the label actually lives</a></li><li><a href="#our-test-five-ways-to-lose-a-label" data-id="our-test-five-ways-to-lose-a-label">Our test: five ways to lose a label</a></li><li><a href="#why-apps-throw-the-label-away" data-id="why-apps-throw-the-label-away">Why apps throw the label away</a></li><li><a href="#what-survives-invisible-watermarks" data-id="what-survives-invisible-watermarks">What survives: invisible watermarks</a></li><li><a href="#how-to-keep-an-ai-label-when-you-share" data-id="how-to-keep-an-ai-label-when-you-share">How to keep an AI label when you share</a></li><li><a href="#what-this-means-when-you-check-an-image" data-id="what-this-means-when-you-check-an-image">What this means when you check an image</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/blog/">All guides →</a></div><div class="cards"><a class="card post-card next" href="/blog/claude-code-mcp-events/" data-slug="claude-code-mcp-events"><div class="post-art" aria-hidden="true"><span>📡</span><small>mcp.json</small></div><div class="body"><span class="tag">4 min read</span><h3>MCP Events in Claude Code: Let Claude React When Your Build Finishes</h3><p>New in Claude Code (beta, Dec 15): Claude can subscribe to events from MCP servers and act when they arrive. What it needs, how to turn it on, and the risks.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/how-to-tell-if-image-is-ai/" data-slug="how-to-tell-if-image-is-ai"><div class="post-art" aria-hidden="true"><span>🕵️</span><small>🤖 or 📷?</small></div><div class="body"><span class="tag">4 min read</span><h3>How to Tell If an Image Is AI-Generated: 6 Checks That Work in 2026</h3><p>Is that photo real? 6 checks, from the label hidden in the file to Google's SynthID test, what each can prove, and a 2-minute routine for viral images.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/claude-code-statusline-examples/" data-slug="claude-code-statusline-examples"><div class="post-art" aria-hidden="true"><span>📟</span><small>▓▓▓░░ 55%</small></div><div class="body"><span class="tag">4 min read</span><h3>8 Claude Code Statusline Examples (Copy, Paste, Done)</h3><p>Eight Claude Code status line setups, from a model name to a two-row dashboard with context, cost and usage limits. Each opens ready-made in our generator.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/ai-image-checker/">AI image checker</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxte94mt"></script>
+<script type="module" src="/assets/chat.js?v=mxte94mt"></script>
+<script type="module" src="/assets/blog.js?v=mxte94mt"></script>
+</body>
+</html>

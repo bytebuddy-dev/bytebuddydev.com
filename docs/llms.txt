@@ -17,6 +17,8 @@
 
 ## Guides
 
+- [How to Tell If an Image Is AI-Generated: 6 Checks That Work in 2026](https://bytebuddydev.com/blog/how-to-tell-if-image-is-ai/): Is that photo real? 6 checks, from the label hidden in the file to Google's SynthID test, what each can prove, and a 2-minute routine for viral images.
+- [Why the AI Label Disappears From Images (We Tested It)](https://bytebuddydev.com/blog/why-ai-labels-disappear/): We took an image labeled as made by ChatGPT, then resized it, re-saved it and screenshotted it. Every copy lost the label. Here's why, and how to keep it.
 - [MCP Events in Claude Code: Let Claude React When Your Build Finishes](https://bytebuddydev.com/blog/claude-code-mcp-events/): New in Claude Code (beta, Dec 15): Claude can subscribe to events from MCP servers and act when they arrive. What it needs, how to turn it on, and the risks.
 - [8 Claude Code Statusline Examples (Copy, Paste, Done)](https://bytebuddydev.com/blog/claude-code-statusline-examples/): Eight Claude Code status line setups, from a model name to a two-row dashboard with context, cost and usage limits. Each opens ready-made in our generator.
 - [Cursor Is Now Grok Build: Where Your Rules and MCP Servers Go](https://bytebuddydev.com/blog/cursor-is-now-grok-build/): Cursor became Grok Build on November 30. What changed, and the rules trap: the app reads .mdc files, the terminal tool only .md. One setup for both.

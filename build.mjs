@@ -269,6 +269,8 @@ const toolCard = (t, big = false) =>
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-19', 'Guide: how to tell if an image is AI-generated', '/blog/how-to-tell-if-image-is-ai/', 'Guide'],
+  ['2026-12-19', 'Guide: why the AI label disappears from images (we tested it)', '/blog/why-ai-labels-disappear/', 'Guide'],
   ['2026-12-19', 'AI image checker: was this image made by AI?', '/tools/ai-image-checker/', 'Tool'],
   ['2026-12-17', 'Claude Code statusline generator', '/tools/claude-code-statusline-generator/', 'Tool'],
   ['2026-12-17', 'Guide: your .claude folder can run code (AI Hulud)', '/blog/repo-files-that-run-code/', 'Guide'],
@@ -1902,7 +1904,8 @@ pages.push({
 <li><strong>Social media and messaging apps</strong> (Facebook, X, WhatsApp and most others) remove metadata when you upload.</li>
 <li><strong>Many AI tools add nothing</strong>, and anyone can delete labels with a free metadata tool.</li>
 </ul>
-<p>So a label is good evidence, and no label is no evidence. When the tool finds nothing, it suggests what to try next: a reverse image search, Google's SynthID check in the Gemini app, and a close look at hands, text and backgrounds.</p>
+<p>We tested this: an image labeled by OpenAI lost its label every time we resized, re-saved or screenshotted it. <a href="/blog/why-ai-labels-disappear/">See the test and why it happens</a>.</p>
+<p>So a label is good evidence, and no label is no evidence. When the tool finds nothing, it suggests what to try next: a reverse image search, Google's SynthID check in the Gemini app, and a close look at hands, text and backgrounds. Our guide <a href="/blog/how-to-tell-if-image-is-ai/">How to tell if an image is AI-generated</a> walks through all six checks.</p>
 
 <h2>Can AI labels be faked?</h2>
 <p>Plain metadata can. EXIF, XMP and PNG text are just text in the file, and anyone can edit them. Content Credentials are different: they are signed with a certificate, so a changed or fake record fails a signature check. This tool shows who signed the credentials but does not verify the signature. If it matters (a news photo, a court case, a viral claim), open the file in the <a href="https://contentcredentials.org/verify" rel="noopener">Content Credentials Verify</a> tool as well.</p>
