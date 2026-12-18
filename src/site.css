@@ -1209,3 +1209,52 @@ main section.tsec { padding: 6px 0 0; scroll-margin-top: 140px; }
   main section.tsec { scroll-margin-top: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .tfeat, .tcard, .tc-icon, .tf-icon, .tc-go span { transition: none; } }
+
+/* ---- QR code scam checker ---- */
+.qr-pick { display: grid; gap: 14px; align-content: start; }
+.qr-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.qr-tabs button { padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: 700 15px var(--body, inherit); cursor: pointer; }
+.qr-tabs button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+.qr-pick .drop { padding: 40px 18px; cursor: pointer; position: relative; }
+.qr-pick .drop .big { font-size: 40px; line-height: 1; }
+.qr-pick .drop p { margin: 0; }
+.qr-pick .drop input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.qr-cam { margin-top: 10px; width: 100%; justify-content: center; }
+.qr-video { width: 100%; margin-top: 10px; border-radius: 12px; background: #000; aspect-ratio: 4 / 3; object-fit: cover; }
+.qr-tlabel { display: block; font-weight: 700; margin-bottom: 6px; }
+.qr-pick textarea { width: 100%; resize: vertical; font: 15px/1.5 var(--mono); padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); margin-bottom: 10px; }
+.qr-pick .privacy { display: flex; gap: 8px; font-size: 14px; color: var(--muted); margin: 0; }
+.qr-what { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.qr-what.qw-danger { border-color: rgba(255, 90, 90, 0.55); background: rgba(255, 90, 90, 0.09); }
+.qr-what.qw-warn { border-color: rgba(245, 180, 0, 0.6); background: rgba(245, 180, 0, 0.1); }
+.qr-ic { font-size: 30px; line-height: 1; }
+.qr-label { margin: 0; font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.qr-action { margin: 2px 0 0; font: 800 19px var(--heading); overflow-wrap: anywhere; }
+.qr-link { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; border-top-width: 4px; }
+.qr-link.qv-danger { border-top-color: var(--bad); }
+.qr-link.qv-warn { border-top-color: #f5b400; }
+.qr-link.qv-good, .qr-link.qv-ok { border-top-color: var(--good); }
+.qr-host { margin: 0; font: 400 clamp(20px, 2.6vw, 26px)/1.25 var(--heading); overflow-wrap: anywhere; }
+.qr-host strong { font-weight: 800; }
+.qr-host .qr-sub { color: var(--muted); }
+.qr-full { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.qr-full code { white-space: normal; word-break: break-all; }
+.qr-verdict { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.qv-danger .qr-verdict { background: rgba(255, 90, 90, 0.10); }
+.qv-warn .qr-verdict { background: rgba(245, 180, 0, 0.12); }
+.qv-good .qr-verdict, .qv-ok .qr-verdict { background: rgba(34, 197, 94, 0.10); }
+.qr-verdict > span { font-size: 24px; line-height: 1; }
+.qr-verdict strong { display: block; font: 800 18px var(--heading); }
+.qr-verdict p { margin: 3px 0 0; font-size: 14.5px; }
+.qr-flags { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.qr-flags li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.qr-flags li.qf-danger { border-color: rgba(255, 90, 90, 0.45); }
+.qr-flags li.qf-warn { border-color: rgba(245, 180, 0, 0.5); }
+.qr-flags li.qf-good { border-color: rgba(34, 197, 94, 0.45); }
+.qr-inner { padding-left: 12px; border-left: 3px solid var(--line); }
+.qr-more { margin: 0; font-size: 13.5px; color: var(--muted); }
+.qr-tips { padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--line); }
+.qr-tips ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14.5px; }
+.qr-rawd { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.qr-rawd summary { cursor: pointer; font-weight: 700; font-size: 14.5px; }
+.qr-rawd pre { margin: 8px 0 0; white-space: pre-wrap; word-break: break-all; }

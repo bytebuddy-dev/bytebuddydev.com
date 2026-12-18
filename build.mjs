@@ -20,6 +20,7 @@ import { CHECKED as RULES_CHECKED } from './src/tools/rules-convert.js';
 import { CHECKED as LLMS_CHECKED, emit as llmsEmit, check as llmsCheck } from './src/tools/llms-txt.js';
 import { CHECKED as SL_CHECKED } from './src/tools/statusline-gen.js';
 import { CHECKED as AI_CHECKED } from './src/tools/ai-image-meta.js';
+import { CHECKED as QR_CHECKED } from './src/tools/link-check.js';
 import { MODELS as COST_MODELS, PROVIDERS as COST_PROVIDERS, TIERS as COST_TIERS, PRESETS as COST_PRESETS, DEFAULTS as COST_DEFAULTS, CHECKED as COST_CHECKED, CHECKED_MONTH as COST_CHECKED_MONTH } from './src/tools/ai-cost.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
@@ -263,12 +264,20 @@ const TOOLS = [
     blurb: 'Was this image made by AI? Drop it in to read the labels ChatGPT, Gemini, Firefly, Midjourney and Stable Diffusion leave inside the file. Nothing is uploaded.',
     art: ['🤖 or 📷?', 'AI image checker'],
   },
+  {
+    url: '/tools/qr-code-scam-checker/',
+    name: 'QR code scam checker',
+    short: 'QR scam checker',
+    blurb: 'Scan a QR code or paste a link or text message. See where it really goes and what it would do, with plain warnings for scam tricks. Nothing is opened.',
+    art: ['🔳 → ?', 'QR scam checker'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-19', 'QR code scam checker: is this QR code or link safe?', '/tools/qr-code-scam-checker/', 'Tool'],
   ['2026-12-19', 'Guide: how to tell if an image is AI-generated', '/blog/how-to-tell-if-image-is-ai/', 'Guide'],
   ['2026-12-19', 'Guide: why the AI label disappears from images (we tested it)', '/blog/why-ai-labels-disappear/', 'Guide'],
   ['2026-12-19', 'AI image checker: was this image made by AI?', '/tools/ai-image-checker/', 'Tool'],
@@ -556,6 +565,7 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 // ---- tools ----
 // Tools page: category, icon and launch date for each tool (newest first inside each category).
 const TOOL_META = {
+  '/tools/qr-code-scam-checker/': ['everyone', '🔳', '2026-12-19'],
   '/tools/ai-image-checker/': ['everyone', '🕵️', '2026-12-19'],
   '/tools/claude-code-statusline-generator/': ['claude', '📟', '2026-12-17'],
   '/tools/ai-api-cost-calculator/': ['safety', '💰', '2026-12-16'],
@@ -1960,6 +1970,117 @@ ${AI_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
 </article>`,
 });
 
+// ---- QR code scam checker ----
+const QR_FAQ = [
+  ['Is it safe to scan a QR code?', 'Scanning only reads the code. The danger is what you do next: opening a fake website, paying, or installing an app. This tool shows what a code does before you open anything, so you can decide.'],
+  ['How can I scan a QR code from a screenshot or photo?', 'Drop or paste the image into the tool above (Ctrl+V or ⌘V works for screenshots). It finds the code in the picture and shows its contents. Nothing is uploaded.'],
+  ['Does this tool open the link?', 'No. It only reads the text of the link and checks it for warning signs. Your browser never visits the site, and nothing is sent to us. The optional Google Safe Browsing and VirusTotal buttons do share the link with those services, and only when you click them.'],
+  ['Can it tell for sure that a link is safe?', 'No tool can. Brand-new scam sites can look completely normal. The checker catches the common tricks (fake brand names, lookalike letters, hidden redirects, free hosting, short links), but if a page asks you to log in or pay, go to the company\'s own app or website instead.'],
+  ['What is "quishing"?', 'QR code phishing: a scam that hides a fake link inside a QR code, often on a sticker over a real code on a parking meter, or in an email or letter. People can\'t read a QR code with their eyes, so they can\'t see where it goes until they scan it.'],
+  ['Someone sent me a QR code to receive money. Is that real?', 'No. A payment QR code (UPI, PayPal, crypto) only ever sends money from you. You never need to scan a code or enter a PIN to receive money. It\'s one of the most common scams.'],
+  ['I already opened a scam link. What now?', 'If you typed a password, change it on the real site and turn on 2-step login. If you entered card details, call your bank and block the card. If you installed something, uninstall it and run your phone\'s security scan. You can report scam texts by forwarding them to 7726 (SPAM) in the US and UK.'],
+];
+pages.push({
+  url: '/tools/qr-code-scam-checker/',
+  title: 'QR Code Scanner & Scam Checker: Is This Link Safe? (Free)',
+  description: 'Scan a QR code from a photo, screenshot or camera, or paste a link or text, and see where it really goes and any scam signs. Nothing is opened or uploaded.',
+  type: 'article',
+  scripts: ['tool-qr.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/qr-code-scam-checker/', 'QR code scam checker']]),
+    {
+      '@type': 'WebApplication',
+      name: 'QR Code Scanner & Scam Checker',
+      url: `${ORIGIN}/tools/qr-code-scam-checker/`,
+      applicationCategory: 'SecurityApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': `${ORIGIN}/#org` },
+    },
+    { '@type': 'FAQPage', mainEntity: QR_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/qr-code-scam-checker/', 'QR code scam checker']])}
+<span class="eyebrow">🔳 Free tool</span>
+<h1>Is this QR code <span class="hl">a scam?</span></h1>
+<p class="lead">Scan a QR code, drop a screenshot, or paste a link or text message. See where it really goes and what it would do, with plain warnings for the tricks scammers use. Nothing is opened, nothing is uploaded.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="duo" aria-label="QR code scam checker">
+    <div class="panel pick-panel qr-pick">
+      <div class="qr-tabs" role="tablist" aria-label="What to check">
+        <button type="button" role="tab" id="tab-scan" aria-controls="qr-scan" aria-selected="true" class="on">🔳 QR code</button>
+        <button type="button" role="tab" id="tab-text" aria-controls="qr-textp" aria-selected="false">🔗 Link or message</button>
+      </div>
+      <div id="qr-scan" role="tabpanel" aria-labelledby="tab-scan">
+        <label class="drop" id="qr-drop">
+          <span class="big" aria-hidden="true">🔳</span>
+          <p><strong>Drop a photo or screenshot</strong> of the QR code, or click to choose one</p>
+          <p class="hint">Or paste it with Ctrl+V (⌘V on Mac).</p>
+          <input type="file" id="qr-file" accept="image/*">
+        </label>
+        <button type="button" class="btn btn-ghost qr-cam" id="qr-cam">📷 Use camera</button>
+        <video id="qr-video" class="qr-video" playsinline muted hidden></video>
+      </div>
+      <div id="qr-textp" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <form id="qr-text-form" autocomplete="off">
+          <label for="qr-text" class="qr-tlabel">Paste a link, or a whole text message or email</label>
+          <textarea id="qr-text" rows="6" spellcheck="false" placeholder="USPS: Your package could not be delivered. Update your address: usps-redelivery-help.com/track"></textarea>
+          <button type="submit" class="btn btn-primary">Check it</button>
+        </form>
+      </div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Checked in your browser. We never open the link and nothing is sent to us.</span></p>
+    </div>
+    <div class="panel result" id="qr-result" aria-live="polite"><div class="res-empty"><span>🔳</span><p>Loading the checker…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>Why QR codes are perfect for scams</h2>
+<p>You can't read a QR code with your eyes, so you can't see where it goes until you've already scanned it. That's why "quishing" (QR code phishing) has taken off. The US Federal Trade Commission warns about fake QR codes stuck over real ones on <strong>parking meters</strong>, and about codes sent in texts and emails that claim there's a delivery problem or an account issue. The scanned code opens a fake site that asks for your login or card details.</p>
+<p>Text-message scams work the same way with a plain link. The FBI's crime center has warned about texts claiming you owe an <strong>unpaid toll</strong>, with a link that copies the toll agency's name. Its advice: don't click, check your account on the agency's official site, and delete the text.</p>
+
+<h2>What this checker looks for</h2>
+<p>It reads the code or link and explains it in plain words, then checks for these warning signs:</p>
+<ul>
+<li><strong>The real site name.</strong> In <code>paypal.com.secure-login.xyz</code>, the site you'd open is <code>secure-login.xyz</code>. Only the end of the name counts, and the checker highlights it.</li>
+<li><strong>Brand copies</strong>: names that contain a company's name (<code>usps-redelivery.com</code>) or are one letter off (<code>amazom.com</code>, <code>paypa1.com</code>).</li>
+<li><strong>Fake letters</strong> from other alphabets that look like English ones, like a Cyrillic "а" in "pаypal".</li>
+<li><strong>Hidden destinations</strong>: short links (bit.ly and others), links that forward you to another site, and the old <code>@</code> trick.</li>
+<li><strong>Free website builders</strong> (netlify.app, vercel.app, web.app and others), where anyone can make a site in minutes.</li>
+<li><strong>Downloads</strong>: links that install an app (.apk, .exe) instead of opening a page.</li>
+<li><strong>Payment codes</strong> (UPI, crypto) that send money, and Wi-Fi, text, call and 2-step-login codes that do something you might not expect.</li>
+<li><strong>Scam wording</strong> in messages: unpaid tolls, failed deliveries, locked accounts, prizes, "reply Y", "Hi Mum, new number".</li>
+</ul>
+
+<h2>How to spot a fake QR code in real life</h2>
+<ol>
+<li><strong>Touch it.</strong> A sticker on top of a printed code, on a parking meter, EV charger or restaurant table, is a big red flag.</li>
+<li><strong>Ask why it's there.</strong> Codes in unexpected texts, emails or letters about "missed deliveries" or "account problems" are almost always scams.</li>
+<li><strong>Read the address before you open it.</strong> Your phone camera shows it. Or check it here first.</li>
+<li><strong>Use the official app</strong> to pay for parking, tolls and deliveries instead of the code.</li>
+<li><strong>Never enter a password, card number or PIN</strong> on a page you reached from a QR code you didn't expect.</li>
+</ol>
+
+<h2>What the result means</h2>
+<ul>
+<li>🚨 <strong>Looks like a scam</strong>: a clear trick, such as a fake brand name or fake letters. Don't open it.</li>
+<li>⚠️ <strong>Be careful</strong>: some warning signs, like a short link or a free website. Only open it if you trust the source.</li>
+<li>✅ <strong>Real address</strong>: the site belongs to the company it names. A good sign, but scams can also live on real sites (a shared file, a form).</li>
+<li>🟢 <strong>No warning signs found</strong>: nothing suspicious in the link itself. New scam sites can still look normal, so be careful with anything asking for logins or money.</li>
+</ul>
+<p>Want another opinion? Each result has buttons for <strong>Google Safe Browsing</strong> and <strong>VirusTotal</strong>, which check the link against lists of known bad sites. Those do share the link with Google or VirusTotal, so they only run when you click.</p>
+
+<p class="meta">Sources: <a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information" rel="noopener">FTC: scammers hide harmful links in QR codes</a>, <a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" rel="noopener">FTC: how to recognize phishing</a>, <a href="https://www.ic3.gov/PSA/2024/PSA240412" rel="noopener">FBI IC3: toll smishing warning</a>. Checked ${QR_CHECKED}. More: <a href="/tools/ai-image-checker/">AI image checker</a>, <a href="/tools/secret-leak-checker/">secret leak checker</a>.</p>
+
+<h2>FAQ</h2>
+${QR_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -2296,6 +2417,7 @@ await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
 await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
+await build({ entryPoints: ['src/tools/qr-check.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-qr.js` });
 await build({ entryPoints: ['src/tools/ai-image.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-ai-image.js` });
 await build({ entryPoints: ['src/tools/cost.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-cost.js` });
 await build({ entryPoints: ['src/tools/rules.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-rules.js` });

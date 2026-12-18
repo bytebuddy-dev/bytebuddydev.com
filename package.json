@@ -10,7 +10,9 @@
   "devDependencies": {
     "esbuild": "0.28.1",
     "highlight.js": "11.10.0",
+    "jsqr": "1.4.0",
     "marked": "15.0.12",
+    "qrcode": "1.5.4",
     "three": "0.187.0"
   }
 }
