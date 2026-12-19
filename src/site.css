@@ -1441,3 +1441,28 @@ main section.tsec { padding: 6px 0 0; scroll-margin-top: 140px; }
 .wa-table td:nth-child(n+2), .wa-table th:nth-child(n+2) { text-align: right; white-space: nowrap; }
 .wa-card-panel canvas { width: 100%; max-width: 432px; height: auto; display: block; border-radius: 16px; margin: 6px 0 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
 @media (max-width: 860px) { .wa-grid, .wa-two { grid-template-columns: 1fr; } .wa-stats { grid-template-columns: 1fr 1fr; } }
+
+/* QR code generator */
+.qg-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; }
+.qg-types .chip[aria-pressed="true"], .qg-design .chip[aria-pressed="true"] { background: var(--yellow); color: #000; border-color: var(--yellow); }
+.qg-fields { display: grid; gap: 12px; }
+.qg-field { display: grid; gap: 6px; }
+.qg-field > span { font-size: 14px; font-weight: 600; color: var(--muted); }
+.qg-field input, .qg-field textarea, .qg-field select { width: 100%; font: 16px var(--body); padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+.qg-field textarea { resize: vertical; }
+.qg-field[hidden] { display: none; }
+.qg-design { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+.qg-design summary { cursor: pointer; font-weight: 700; }
+.qg-design-body { display: grid; gap: 12px; padding-top: 12px; }
+.qg-design-body .qr-label { margin: 0; }
+.qg-colors { display: flex; gap: 18px; flex-wrap: wrap; }
+.qg-colors label { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.qg-colors input { width: 44px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; }
+.qg-stage { display: grid; place-items: center; padding: 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.qg-code { width: min(100%, 340px); border-radius: 10px; overflow: hidden; }
+.qg-code svg { display: block; width: 100%; height: auto; }
+.qg-code p { margin: -4px 0 0; padding: 0 8px 12px; text-align: center; font: 700 17px var(--body); }
+.qg-test { margin: 12px 0 0; font-size: 14.5px; }
+.qg-test.ok { color: #2ea043; }
+.qg-test.bad { color: #e5534b; }
+.qg-warn { margin: 8px 0 0; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 170, 0, 0.12); border: 1px solid rgba(255, 170, 0, 0.35); }

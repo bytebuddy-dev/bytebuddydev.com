@@ -311,12 +311,20 @@ const TOOLS = [
     blurb: 'Open an exported chat to see who texts more, who replies faster, your busiest hours, top emoji and fun awards, with a card to share. Your chat is never uploaded.',
     art: ['💬 Who texts more?', 'Chat analyzer'],
   },
+  {
+    url: '/tools/qr-code-generator/',
+    name: 'QR code generator',
+    short: 'QR code generator',
+    blurb: 'Free QR codes for links, Wi-Fi, WhatsApp, contacts, email, phone and text. Static codes that never expire, no sign-up, no tracking, tested before you download.',
+    art: ['🔳 Never expires', 'QR generator'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-20', 'QR code generator: static codes that never expire', '/tools/qr-code-generator/', 'Tool'],
   ['2026-12-20', 'WhatsApp chat analyzer: who texts more, reply times, awards', '/tools/whatsapp-chat-analyzer/', 'Tool'],
   ['2026-12-19', 'Fixes: GH013 push blocked by a secret, and secret found in git history', '/fix/gh013-push-cannot-contain-secrets/', 'Guides'],
   ['2026-12-19', 'Fixes: 3 Claude Code errors (usage limit, Prompt is too long, command not found)', '/fix/claude-code-usage-limit/', 'Guides'],
@@ -617,6 +625,7 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 // ---- tools ----
 // Tools page: category, icon and launch date for each tool (newest first inside each category).
 const TOOL_META = {
+  '/tools/qr-code-generator/': ['everyone', '🔳', '2026-12-20'],
   '/tools/whatsapp-chat-analyzer/': ['everyone', '💬', '2026-12-20'],
   '/tools/ai-token-counter/': ['everyone', '🔢', '2026-12-19'],
   '/tools/screenshot-beautifier/': ['everyone', '✨', '2026-12-19'],
@@ -2705,6 +2714,113 @@ ${WA_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\
 </article>`,
 });
 
+// ---- QR code generator ----
+const QG_FAQ = [
+  ['Is this QR code generator really free?', 'Yes. No sign-up, no trial, no watermark and no limit on how many codes you make or how many times they are scanned.'],
+  ['Will my QR code expire?', 'No. These are static codes: the link, Wi-Fi password or contact details are stored inside the code itself, so there is nothing on a server that can be switched off. A static code works for as long as the thing it points to exists.'],
+  ['Why did my QR code stop working?', 'Usually because it was a "dynamic" code from a generator that sends every scan through its own short link. When the free trial ends or the subscription lapses, that link stops forwarding and every printed code breaks. Many people only find out after the codes are printed. Static codes, like the ones made here, don\'t have this problem.'],
+  ['Static or dynamic QR code: which do I need?', 'Static is right for almost everything: links, Wi-Fi, contact cards, menus. Choose dynamic only if you need to change where a printed code goes later, or need scan statistics, and then use a provider you trust and pay for. You can get much of the same with a static code that points to a page you control: change the page, not the code.'],
+  ['Can I change the link after printing?', 'Not with a static code: the link is part of the pattern. Tip: point the code at a page you control (your site, a Linktree-style page or a Google Doc) and update that page instead.'],
+  ['Does it track scans?', 'No. Scanning one of these codes goes straight to your link, number or network, with nothing in between. We don\'t know when or where your codes are scanned, and neither does anyone else.'],
+  ['What size should I print a QR code?', 'At least 2 cm (0.8 in) wide for something held in the hand, like a business card. For posters, a common rule of thumb is 1 cm of code for every 10 cm of scanning distance. Keep the white border (the quiet zone) around it.'],
+  ['Will colors or dots stop it scanning?', 'They can. Keep a dark code on a light background with strong contrast. The tool tests every code by scanning it back, and warns you about weak contrast or light-on-dark codes.'],
+];
+pages.push({
+  url: '/tools/qr-code-generator/',
+  title: 'Free QR Code Generator: No Sign-Up, Never Expires',
+  description: 'Make QR codes for links, Wi-Fi, WhatsApp, contacts, email and text. Static codes that never expire, no sign-up, no tracking. Download PNG or SVG.',
+  type: 'article',
+  scripts: ['tool-qr-gen.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/qr-code-generator/', 'QR code generator']]),
+    {
+      '@type': 'WebApplication',
+      name: 'Free QR Code Generator',
+      url: ORIGIN + '/tools/qr-code-generator/',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORIGIN + '/#org' },
+    },
+    { '@type': 'FAQPage', mainEntity: QG_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/qr-code-generator/', 'QR code generator']])}
+<span class="eyebrow">🔳 Free tool</span>
+<h1>Free QR codes that <span class="hl">never expire</span></h1>
+<p class="lead">Make a QR code for a link, Wi-Fi, WhatsApp, a contact card, email, phone, SMS or text. No sign-up, no tracking and no trial that breaks your printed codes later. Every code is tested before you download it.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="duo" aria-label="QR code generator">
+    <form class="panel pick-panel" id="qg-form">
+      <p class="qr-label">What's the code for?</p>
+      <div class="qg-types">${Object.entries({ link: '🔗 Link', wifi: '📶 Wi-Fi', whatsapp: '💬 WhatsApp', contact: '👤 Contact', text: '📝 Text', email: '✉️ Email', phone: '📞 Phone', sms: '📱 SMS' }).map(([k, l]) => '<button type="button" class="chip" data-type="' + k + '" aria-pressed="false">' + l + '</button>').join('')}</div>
+      <div id="qg-fields" class="qg-fields"></div>
+      <details class="qg-design"><summary>Design</summary>
+        <div class="qg-design-body">
+          <p class="qr-label">Style</p>
+          <div class="ap-chips"><button type="button" class="chip" data-style="square" aria-pressed="true">Square</button><button type="button" class="chip" data-style="rounded" aria-pressed="false">Rounded</button><button type="button" class="chip" data-style="dots" aria-pressed="false">Dots</button></div>
+          <div class="qg-colors"><label>Code <input type="color" id="qg-fg" value="#000000"></label><label>Background <input type="color" id="qg-bg" value="#ffffff"></label></div>
+          <label class="qg-field"><span>Text under the code (optional)</span><input type="text" id="qg-caption" maxlength="40" placeholder="Scan for the menu"></label>
+          <label class="qg-field"><span>Damage resistance</span><select id="qg-ecc"><option value="L">Low (smallest code)</option><option value="M" selected>Medium (recommended)</option><option value="Q">High</option><option value="H">Highest (for codes that get scratched or dirty)</option></select></label>
+        </div>
+      </details>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Made in your browser. Nothing you type is sent anywhere.</span></p>
+    </form>
+    <div class="panel result" id="qg-result" aria-live="polite"><div class="res-empty"><span>🔳</span><p>Loading…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>Why "free" QR codes stop working</h2>
+<p>Many QR code sites make <strong>dynamic</strong> codes by default. The code doesn't contain your link: it contains the site's own short link, which forwards to yours. That lets them count scans, and it lets them switch your code off. When the free trial ends, the forwarding stops, and every menu, flyer and business card you printed now leads to a sign-up page. People find out when customers start complaining.</p>
+<p>Every code made here is <strong>static</strong>. Your link, Wi-Fi details or contact card are written into the pattern itself. There's no middleman, so there's nothing to expire, nothing to pay for later, and no one counting your scans.</p>
+
+<h2>Static vs dynamic QR codes</h2>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Static (made here)</th><th>Dynamic</th></tr></thead>
+<tbody>
+<tr><td>Expires?</td><td>Never</td><td>When the subscription or trial ends</td></tr>
+<tr><td>Cost</td><td>Free</td><td>Usually a monthly fee</td></tr>
+<tr><td>Change the link after printing</td><td>No (tip: link to a page you control)</td><td>Yes</td></tr>
+<tr><td>Scan statistics</td><td>No</td><td>Yes</td></tr>
+<tr><td>Privacy</td><td>Scans go straight to you</td><td>Every scan passes through the provider</td></tr>
+<tr><td>Works offline (Wi-Fi, contact, text)</td><td>Yes</td><td>Needs the provider's server</td></tr>
+</tbody></table></div>
+
+<h2>What each type does</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>When scanned</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td><a href="?type=link">Link</a></td><td>Opens a web page</td><td>Menus, websites, forms, reviews</td></tr>
+<tr><td><a href="?type=wifi">Wi-Fi</a></td><td>Offers to join the network, no typing</td><td>Guests at home, cafés, offices, Airbnbs</td></tr>
+<tr><td><a href="?type=whatsapp">WhatsApp</a></td><td>Opens a WhatsApp chat with you, message ready</td><td>Shops, orders, support, bookings</td></tr>
+<tr><td><a href="?type=contact">Contact</a></td><td>Saves your name, number and email</td><td>Business cards, events, name badges</td></tr>
+<tr><td><a href="?type=email">Email</a></td><td>Opens a new email to you</td><td>Feedback, sign-ups, support</td></tr>
+<tr><td><a href="?type=phone">Phone</a> / <a href="?type=sms">SMS</a></td><td>Calls you or starts a text</td><td>Posters, vans, emergency info</td></tr>
+<tr><td><a href="?type=text">Text</a></td><td>Shows the text</td><td>Labels, instructions, puzzles</td></tr>
+</tbody></table></div>
+
+<h2>Tips for QR codes that always scan</h2>
+<ul>
+<li><strong>Dark on light.</strong> Black on white is safest. Some cameras can't read light codes on dark backgrounds.</li>
+<li><strong>Keep the border.</strong> The plain margin around the code (the "quiet zone") helps cameras find it. Don't crop it off.</li>
+<li><strong>Size it for the distance.</strong> About 1 cm of code for every 10 cm the person stands away, and at least 2 cm wide on a card.</li>
+<li><strong>Less is better.</strong> Short links make simpler codes that scan faster from further away.</li>
+<li><strong>Test before you print.</strong> We scan every code back for you; also try it with your own phone.</li>
+<li><strong>Say what it does.</strong> "Scan for the menu" or "Join our Wi-Fi" next to the code gets more scans, and it helps people trust it. Scammers stick fake QR codes on top of real ones, which is why people are careful. If you scan codes, our <a href="/tools/qr-code-scam-checker/">QR code scam checker</a> shows where they really go.</li>
+</ul>
+
+<p class="meta">Guide: <a href="/blog/qr-code-scams/">7 QR code scams and a 10-second check</a>. More free tools: <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>, <a href="/tools/whatsapp-chat-analyzer/">WhatsApp chat analyzer</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
+
+<h2>FAQ</h2>
+${QG_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -3041,6 +3157,7 @@ await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
 await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
+await build({ entryPoints: ['src/tools/qr-gen-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-qr-gen.js` });
 await build({ entryPoints: ['src/tools/chat-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-chat.js` });
 await build({ entryPoints: ['src/tools/tokens-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-tokens.js` });
 await build({ entryPoints: ['src/tools/o200k-entry.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tok-o200k.js`, legalComments: 'none' });

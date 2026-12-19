@@ -20,6 +20,7 @@
 - [Screenshot beautifier](https://bytebuddydev.com/tools/screenshot-beautifier/): Turn any screenshot into a clean image with a gradient background, rounded corners, shadow and a Mac or browser frame. Sized for X, Instagram and YouTube.
 - [AI token counter](https://bytebuddydev.com/tools/ai-token-counter/): Paste text or drop a file to count tokens: exact for GPT models, estimates for Claude and Gemini, and what it costs on each model. See every token.
 - [WhatsApp chat analyzer](https://bytebuddydev.com/tools/whatsapp-chat-analyzer/): Open an exported chat to see who texts more, who replies faster, your busiest hours, top emoji and fun awards, with a card to share. Your chat is never uploaded.
+- [QR code generator](https://bytebuddydev.com/tools/qr-code-generator/): Free QR codes for links, Wi-Fi, WhatsApp, contacts, email, phone and text. Static codes that never expire, no sign-up, no tracking, tested before you download.
 
 ## Guides
 
