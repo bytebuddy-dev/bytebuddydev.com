@@ -300,6 +300,10 @@ const toolCard = (t, big = false) =>
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-19', 'Guide: How to make screenshots look professional', '/blog/make-screenshots-look-good/', 'Guide'],
+  ['2026-12-19', 'Guide: How to find and remove invisible characters', '/blog/remove-invisible-characters/', 'Guide'],
+  ['2026-12-19', 'Guide: QR code scams: 7 tricks and a 10-second check', '/blog/qr-code-scams/', 'Guide'],
+  ['2026-12-19', 'Guide: ChatGPT Plus vs Claude Pro vs Google AI Pro', '/blog/chatgpt-plus-vs-claude-pro-vs-gemini/', 'Guide'],
   ['2026-12-19', 'Screenshot beautifier: backgrounds, frames, social sizes', '/tools/screenshot-beautifier/', 'Tool'],
   ['2026-12-19', 'Which AI subscription should I buy? Plan picker', '/tools/which-ai-subscription/', 'Tool'],
   ['2026-12-19', 'Invisible character detector & remover', '/tools/invisible-character-detector/', 'Tool'],
@@ -2103,7 +2107,7 @@ pages.push({
 </ul>
 <p>Want another opinion? Each result has buttons for <strong>Google Safe Browsing</strong> and <strong>VirusTotal</strong>, which check the link against lists of known bad sites. Those do share the link with Google or VirusTotal, so they only run when you click.</p>
 
-<p class="meta">Sources: <a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information" rel="noopener">FTC: scammers hide harmful links in QR codes</a>, <a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" rel="noopener">FTC: how to recognize phishing</a>, <a href="https://www.ic3.gov/PSA/2024/PSA240412" rel="noopener">FBI IC3: toll smishing warning</a>. Checked ${QR_CHECKED}. More: <a href="/tools/ai-image-checker/">AI image checker</a>, <a href="/tools/secret-leak-checker/">secret leak checker</a>.</p>
+<p class="meta">Sources: <a href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information" rel="noopener">FTC: scammers hide harmful links in QR codes</a>, <a href="https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams" rel="noopener">FTC: how to recognize phishing</a>, <a href="https://www.ic3.gov/PSA/2024/PSA240412" rel="noopener">FBI IC3: toll smishing warning</a>. Checked ${QR_CHECKED}. Guide: <a href="/blog/qr-code-scams/">7 QR code scams and a 10-second check</a>. More: <a href="/tools/ai-image-checker/">AI image checker</a>, <a href="/tools/secret-leak-checker/">secret leak checker</a>.</p>
 
 <h2>FAQ</h2>
 ${QR_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
@@ -2203,7 +2207,7 @@ pages.push({
 <li>Click <strong>Copy clean text</strong> and paste it where you need it.</li>
 </ol>
 
-<p class="meta">Sources: <a href="https://community.openai.com/t/gpt-5-non-reasoning-outputs-u-202f-narrow-no-break-space-instead-of-normal-spaces-breaks-text-rendering-on-macos-apps/1362321" rel="noopener">OpenAI forum: GPT-5 and U+202F</a>, <a href="https://embracethered.com/blog/posts/2024/hiding-and-finding-text-with-unicode-tags/" rel="noopener">Embrace The Red: hiding text with Unicode tags</a>, <a href="https://paulbutler.org/2025/smuggling-arbitrary-data-through-an-emoji/" rel="noopener">Paul Butler: smuggling data through an emoji</a>, <a href="https://trojansource.codes/" rel="noopener">Trojan Source</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-42574" rel="noopener">CVE-2021-42574</a>. Checked ${HC_CHECKED}. More: <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>, <a href="/tools/ai-image-checker/">AI image checker</a>.</p>
+<p class="meta">Sources: <a href="https://community.openai.com/t/gpt-5-non-reasoning-outputs-u-202f-narrow-no-break-space-instead-of-normal-spaces-breaks-text-rendering-on-macos-apps/1362321" rel="noopener">OpenAI forum: GPT-5 and U+202F</a>, <a href="https://embracethered.com/blog/posts/2024/hiding-and-finding-text-with-unicode-tags/" rel="noopener">Embrace The Red: hiding text with Unicode tags</a>, <a href="https://paulbutler.org/2025/smuggling-arbitrary-data-through-an-emoji/" rel="noopener">Paul Butler: smuggling data through an emoji</a>, <a href="https://trojansource.codes/" rel="noopener">Trojan Source</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-42574" rel="noopener">CVE-2021-42574</a>. Checked ${HC_CHECKED}. Guide: <a href="/blog/remove-invisible-characters/">remove invisible characters in Word, Excel and code</a>. More: <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>, <a href="/tools/ai-image-checker/">AI image checker</a>.</p>
 
 <h2>FAQ</h2>
 ${HC_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}
@@ -2314,7 +2318,7 @@ ${apGroups.map((g) => AP_PLANS.filter((p) => p.p === g).map((p) => '<tr><td><str
 <h2>How the picker decides</h2>
 <p>Each plan gets a score for the six jobs above, based on what the plan includes: which models, image and video tools, research tools, coding tools and Office or Google integration. The picker averages the scores for the jobs you choose, removes plans over your budget, and prefers plans whose limits match how often you'll use AI, so light users aren't pushed into a $200 plan. Apps you already use, storage and family sharing add points. The scores are our judgement and we update them when plans change. Nobody pays us for a recommendation.</p>
 
-<p class="meta">Official pricing pages: ${apGroups.map((g) => '<a href="' + AP_PROVIDERS[g].url + '" rel="noopener">' + esc(AP_PROVIDERS[g].name) + '</a>').join(', ')}. Checked ${AP_CHECKED} (US prices). More free tools: <a href="/tools/ai-image-checker/">AI image checker</a>, <a href="/tools/invisible-character-detector/">invisible character detector</a>, <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>.</p>
+<p class="meta">Official pricing pages: ${apGroups.map((g) => '<a href="' + AP_PROVIDERS[g].url + '" rel="noopener">' + esc(AP_PROVIDERS[g].name) + '</a>').join(', ')}. Checked ${AP_CHECKED} (US prices). Read: <a href="/blog/chatgpt-plus-vs-claude-pro-vs-gemini/">ChatGPT Plus vs Claude Pro vs Google AI Pro</a>. More free tools: <a href="/tools/ai-image-checker/">AI image checker</a>, <a href="/tools/invisible-character-detector/">invisible character detector</a>, <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>.</p>
 
 <h2>FAQ</h2>
 ${AP_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
@@ -2426,7 +2430,7 @@ pages.push({
 <li><strong>Keep one style.</strong> The same background and size on every post makes your posts easy to recognise.</li>
 </ul>
 
-<p class="meta">More free tools: <a href="/tools/which-ai-subscription/">Which AI subscription should I buy?</a>, <a href="/tools/ai-image-checker/">AI image checker</a>, <a href="/tools/invisible-character-detector/">invisible character detector</a>.</p>
+<p class="meta">Guide: <a href="/blog/make-screenshots-look-good/">how to make screenshots look professional</a>. More free tools: <a href="/tools/which-ai-subscription/">Which AI subscription should I buy?</a>, <a href="/tools/ai-image-checker/">AI image checker</a>, <a href="/tools/invisible-character-detector/">invisible character detector</a>.</p>
 
 <h2>FAQ</h2>
 ${SB_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How to Find and Remove Invisible Characters (Word, Excel, Docs, Code)</title>
+<meta name="description" content="Zero-width spaces and no-break spaces break formulas, logins and code. How to find and remove them in Word, Excel, Google Sheets, VS Code and with one regex.">
+<link rel="canonical" href="https://bytebuddydev.com/blog/remove-invisible-characters/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Find and Remove Invisible Characters (Word, Excel, Docs, Code)">
+<meta property="og:description" content="Zero-width spaces and no-break spaces break formulas, logins and code. How to find and remove them in Word, Excel, Google Sheets, VS Code and with one regex.">
+<meta property="og:url" content="https://bytebuddydev.com/blog/remove-invisible-characters/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxuh0iuu">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bytebuddydev.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Find and Remove Invisible Characters (Word, Excel, Docs, Code)","item":"https://bytebuddydev.com/blog/remove-invisible-characters/"}]},{"@type":"BlogPosting","headline":"How to Find and Remove Invisible Characters (Word, Excel, Docs, Code)","description":"Zero-width spaces and no-break spaces break formulas, logins and code. How to find and remove them in Word, Excel, Google Sheets, VS Code and with one regex.","datePublished":"2026-12-19","dateModified":"2026-12-19","url":"https://bytebuddydev.com/blog/remove-invisible-characters/","mainEntityOfPage":"https://bytebuddydev.com/blog/remove-invisible-characters/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / How to Find and Remove Invisible Characters (Word, Excel, Docs, Code)</nav>
+<span class="eyebrow">👻 Guide</span>
+<h1>How to Find and Remove Invisible Characters (Word, Excel, Docs, Code)</h1>
+<p class="lead">Zero-width spaces and no-break spaces break formulas, logins and code. How to find and remove them in Word, Excel, Google Sheets, VS Code and with one regex.</p>
+
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-19">December 19, 2026</time> · 4 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>👻</span><small>ZWSP · NBSP</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="remove-invisible-characters" data-minutes="4" data-total="16">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>Invisible characters sneak in when you copy from websites, PDFs, chat apps and AI chatbots. The usual suspects: <strong>zero-width space</strong> (U+200B), <strong>no-break space</strong> (U+00A0) and <strong>narrow no-break space</strong> (U+202F).</li><li>Fastest fix anywhere: paste into our <a href="/tools/invisible-character-detector/">invisible character detector</a>, see them highlighted, copy the clean text.</li><li>In <strong>Excel or Sheets</strong>, <code>TRIM</code> doesn&#39;t remove them; use <code>SUBSTITUTE</code> with <code>UNICHAR(160)</code> and <code>UNICHAR(8203)</code>.</li><li>In <strong>code</strong>, one regex search finds them all (below).</li></ul></aside>
+<p>A formula that should match doesn&#39;t. A password that&#39;s definitely right gets rejected. Code fails with &quot;invalid character&quot; on a line that looks perfect. Nine times out of ten it&#39;s an <strong>invisible character</strong>: something you copied along with the text that takes up no space, or looks exactly like a normal space but isn&#39;t.</p>
+<p>Here&#39;s how to find and remove them in the tools you actually use.</p>
+<h2 id="the-usual-suspects">The usual suspects<a class="anchor" href="#the-usual-suspects" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Code</th>
+<th>Looks like</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Zero-width space</td>
+<td>U+200B</td>
+<td>Nothing</td>
+<td>Websites, chat apps, social media</td>
+</tr>
+<tr>
+<td>No-break space</td>
+<td>U+00A0</td>
+<td>A normal space</td>
+<td>Word, web pages, PDFs, <code>&amp;nbsp;</code></td>
+</tr>
+<tr>
+<td>Narrow no-break space</td>
+<td>U+202F</td>
+<td>A slightly thin space</td>
+<td>Some ChatGPT answers, French text, macOS time formats</td>
+</tr>
+<tr>
+<td>Byte order mark</td>
+<td>U+FEFF</td>
+<td>Nothing</td>
+<td>The start of files saved by Notepad and Excel</td>
+</tr>
+<tr>
+<td>Word joiner</td>
+<td>U+2060</td>
+<td>Nothing</td>
+<td>Copied web text</td>
+</tr>
+<tr>
+<td>Soft hyphen</td>
+<td>U+00AD</td>
+<td>Nothing (a hyphen only at a line break)</td>
+<td>Web pages, PDFs</td>
+</tr>
+</tbody></table>
+</div><p>There are more, including direction controls and hidden &quot;tag&quot; text that can carry whole sentences, but these six cause most everyday problems.</p>
+<h2 id="the-fastest-way-paste-and-see">The fastest way: paste and see<a class="anchor" href="#the-fastest-way-paste-and-see" aria-label="Link to this section">#</a></h2>
+<p>Paste your text into our <a href="/tools/invisible-character-detector/">invisible character detector</a>. Every hidden character shows up as a coloured label like <code>ZWSP</code> or <code>NBSP</code>, with a short explanation, and <strong>Copy clean text</strong> gives you a fixed version. It runs in your browser, so nothing you paste is uploaded. This works for text from anywhere, including Google Docs, which has no way to show these characters itself.</p>
+<p>If you&#39;d rather fix them where they are, read on.</p>
+<h2 id="microsoft-word">Microsoft Word<a class="anchor" href="#microsoft-word" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Press <strong>Ctrl+Shift+8</strong> (Cmd+8 on a Mac) to show formatting marks. A no-break space appears as a small raised circle (°) instead of a dot.</li>
+<li>Open <strong>Find and Replace</strong> (Ctrl+H).</li>
+<li>To find no-break spaces, type <code>^s</code> in <strong>Find what</strong> and a normal space in <strong>Replace with</strong>.</li>
+<li>To find a zero-width space, type <code>^u8203</code> in <strong>Find what</strong> (Word uses the decimal code) and leave <strong>Replace with</strong> empty.</li>
+<li>Click <strong>Replace All</strong>.</li>
+</ol>
+<h2 id="excel-and-google-sheets">Excel and Google Sheets<a class="anchor" href="#excel-and-google-sheets" aria-label="Link to this section">#</a></h2>
+<p><code>TRIM</code> only removes normal spaces, and <code>CLEAN</code> only removes old control characters (codes 0 to 31). Neither touches no-break or zero-width spaces, which is why a lookup still fails after you &quot;cleaned&quot; the data.</p>
+<p>Use this instead (it works in both Excel and Google Sheets):</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Code</span></figcaption><pre><code class="hljs">=TRIM(SUBSTITUTE(SUBSTITUTE(A1, UNICHAR(160), &quot; &quot;), UNICHAR(8203), &quot;&quot;))</code></pre></figure>
+<p>That turns no-break spaces into normal spaces, deletes zero-width spaces, then trims. To find which cells are affected, compare lengths: <code>=LEN(A1)</code> is bigger than the number of characters you can see.</p>
+<h2 id="vs-code-and-other-code-editors">VS Code and other code editors<a class="anchor" href="#vs-code-and-other-code-editors" aria-label="Link to this section">#</a></h2>
+<p>VS Code highlights invisible and confusable Unicode characters by default, with a box around them. To search the whole project:</p>
+<ol>
+<li>Open search (Ctrl+Shift+F) and turn on regular expressions (Alt+R).</li>
+<li>Search for:</li>
+</ol>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Code</span></figcaption><pre><code class="hljs">[\u200B-\u200D\u2060\uFEFF\u00A0\u202F]</code></pre></figure>
+<ol start="3">
+<li>Replace with nothing (or a space, for the last two).</li>
+</ol>
+<p>If a script fails with &quot;invalid character&quot; or &quot;unexpected token&quot; on a line that looks fine, this search finds the reason in seconds.</p>
+<h2 id="in-your-own-code">In your own code<a class="anchor" href="#in-your-own-code" aria-label="Link to this section">#</a></h2>
+<p>JavaScript:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">JavaScript</span></figcaption><pre><code class="hljs"><span class="hljs-keyword">const</span> clean = text
+  .<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/[\u200B-\u200D\u2060\uFEFF]/g</span>, <span class="hljs-string">&#x27;&#x27;</span>)   <span class="hljs-comment">// remove zero-width characters</span>
+  .<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/[\u00A0\u202F\u2007\u2009]/g</span>, <span class="hljs-string">&#x27; &#x27;</span>); <span class="hljs-comment">// odd spaces → normal space</span></code></pre></figure>
+<p>Python:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Code</span></figcaption><pre><code class="hljs">import re
+clean = re.sub(r'[\u200b-\u200d\u2060\ufeff]', '', text)
+clean = re.sub(r'[\u00a0\u202f\u2007\u2009]', ' ', clean)</code></pre></figure>
+<p>On Linux, find files that contain them with <code>grep</code> (needs a UTF-8 terminal, which is the default almost everywhere):</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">grep -rnP <span class="hljs-string">&#x27;[\x{200B}-\x{200D}\x{2060}\x{FEFF}\x{00A0}\x{202F}]&#x27;</span> .</code></pre></figure>
+<h2 id="dont-remove-these">Don&#39;t remove these<a class="anchor" href="#dont-remove-these" aria-label="Link to this section">#</a></h2>
+<p>A few invisible characters are there on purpose:</p>
+<ul>
+<li><strong>Emoji joiners.</strong> 👨‍👩‍👧 is three emoji glued together with zero-width joiners. Remove them and you get three separate faces. The same goes for skin tones and many flags.</li>
+<li><strong>Persian, Arabic and Indian scripts</strong> use the zero-width non-joiner to control how letters connect. Removing it changes the spelling.</li>
+<li><strong>No-break spaces in documents</strong> keep things like &quot;10 kg&quot; or &quot;Mr. Smith&quot; on one line. They only cause trouble when the text goes into code, data or a form.</li>
+</ul>
+<p>Our <a href="/tools/invisible-character-detector/">detector</a> knows these cases and leaves normal emoji and scripts alone.</p>
+<h2 id="does-chatgpt-add-invisible-characters">Does ChatGPT add invisible characters?<a class="anchor" href="#does-chatgpt-add-invisible-characters" aria-label="Link to this section">#</a></h2>
+<p>Sometimes. Some ChatGPT models have been seen putting narrow no-break spaces (U+202F) into longer answers. OpenAI hasn&#39;t said it&#39;s a watermark, and removing them won&#39;t make AI text undetectable: detectors and readers judge the wording, not the spaces. It&#39;s still worth cleaning them out if the text goes into code, a website or a spreadsheet, where they can break things.</p>
+<h2 id="quick-reference">Quick reference<a class="anchor" href="#quick-reference" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Likely culprit</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VLOOKUP or MATCH fails on identical text</td>
+<td>No-break space</td>
+<td><code>SUBSTITUTE(A1, UNICHAR(160), &quot; &quot;)</code></td>
+</tr>
+<tr>
+<td>Password or username rejected after pasting</td>
+<td>Zero-width space</td>
+<td>Type it by hand or clean it first</td>
+</tr>
+<tr>
+<td>&quot;Invalid character&quot; in code</td>
+<td>No-break or zero-width space</td>
+<td>Regex search above</td>
+</tr>
+<tr>
+<td>First column name in a CSV doesn&#39;t match</td>
+<td>Byte order mark</td>
+<td>Save as &quot;UTF-8&quot; without BOM</td>
+</tr>
+<tr>
+<td>Text looks fine but search can&#39;t find it</td>
+<td>Any of the above, or lookalike letters</td>
+<td>Paste into the <a href="/tools/invisible-character-detector/">detector</a></td>
+</tr>
+</tbody></table>
+</div>
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=How%20to%20Find%20and%20Remove%20Invisible%20Characters%20(Word%2C%20Excel%2C%20Docs%2C%20Code)&amp;url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fremove-invisible-characters%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fremove-invisible-characters%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>Invisible character detector</strong><p>Paste text to see zero-width spaces, odd spaces from ChatGPT, hidden messages and direction tricks, highlighted. Copy a clean version in one click.</p></div><a class="btn btn-primary" href="/tools/invisible-character-detector/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">4 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#the-usual-suspects" data-id="the-usual-suspects">The usual suspects</a></li><li><a href="#the-fastest-way-paste-and-see" data-id="the-fastest-way-paste-and-see">The fastest way: paste and see</a></li><li><a href="#microsoft-word" data-id="microsoft-word">Microsoft Word</a></li><li><a href="#excel-and-google-sheets" data-id="excel-and-google-sheets">Excel and Google Sheets</a></li><li><a href="#vs-code-and-other-code-editors" data-id="vs-code-and-other-code-editors">VS Code and other code editors</a></li><li><a href="#in-your-own-code" data-id="in-your-own-code">In your own code</a></li><li><a href="#dont-remove-these" data-id="dont-remove-these">Don't remove these</a></li><li><a href="#does-chatgpt-add-invisible-characters" data-id="does-chatgpt-add-invisible-characters">Does ChatGPT add invisible characters?</a></li><li><a href="#quick-reference" data-id="quick-reference">Quick reference</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/blog/">All guides →</a></div><div class="cards"><a class="card post-card next" href="/blog/why-ai-labels-disappear/" data-slug="why-ai-labels-disappear"><div class="post-art" aria-hidden="true"><span>🫥</span><small>🤖 or 📷?</small></div><div class="body"><span class="tag">4 min read</span><h3>Why the AI Label Disappears From Images (We Tested It)</h3><p>We took an image labeled as made by ChatGPT, then resized it, re-saved it and screenshotted it. Every copy lost the label. Here's why, and how to keep it.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/chatgpt-plus-vs-claude-pro-vs-gemini/" data-slug="chatgpt-plus-vs-claude-pro-vs-gemini"><div class="post-art" aria-hidden="true"><span>💳</span><small>$0 · $20 · $200</small></div><div class="body"><span class="tag">4 min read</span><h3>ChatGPT Plus vs Claude Pro vs Google AI Pro: Which $20 Plan to Pay For</h3><p>All three cost about $20 a month. What each one actually gives you, who should pick which, and when a cheaper $5–$10 plan or the free tier is enough.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/how-to-tell-if-image-is-ai/" data-slug="how-to-tell-if-image-is-ai"><div class="post-art" aria-hidden="true"><span>🕵️</span><small>🤖 or 📷?</small></div><div class="body"><span class="tag">4 min read</span><h3>How to Tell If an Image Is AI-Generated: 6 Checks That Work in 2026</h3><p>Is that photo real? 6 checks, from the label hidden in the file to Google's SynthID test, what each can prove, and a 2-minute routine for viral images.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/ai-image-checker/">AI image checker</a><a href="/tools/qr-code-scam-checker/">QR scam checker</a><a href="/tools/invisible-character-detector/">Hidden character finder</a><a href="/tools/which-ai-subscription/">AI subscription picker</a><a href="/tools/screenshot-beautifier/">Screenshot beautifier</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxuh0iuu"></script>
+<script type="module" src="/assets/chat.js?v=mxuh0iuu"></script>
+<script type="module" src="/assets/blog.js?v=mxuh0iuu"></script>
+</body>
+</html>
