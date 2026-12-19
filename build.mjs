@@ -304,12 +304,20 @@ const TOOLS = [
     blurb: 'Paste text or drop a file to count tokens: exact for GPT models, estimates for Claude and Gemini, and what it costs on each model. See every token.',
     art: ['1,234 tokens', 'Token counter'],
   },
+  {
+    url: '/tools/whatsapp-chat-analyzer/',
+    name: 'WhatsApp chat analyzer',
+    short: 'WhatsApp chat analyzer',
+    blurb: 'Open an exported chat to see who texts more, who replies faster, your busiest hours, top emoji and fun awards, with a card to share. Your chat is never uploaded.',
+    art: ['💬 Who texts more?', 'Chat analyzer'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-20', 'WhatsApp chat analyzer: who texts more, reply times, awards', '/tools/whatsapp-chat-analyzer/', 'Tool'],
   ['2026-12-19', 'Fixes: GH013 push blocked by a secret, and secret found in git history', '/fix/gh013-push-cannot-contain-secrets/', 'Guides'],
   ['2026-12-19', 'Fixes: 3 Claude Code errors (usage limit, Prompt is too long, command not found)', '/fix/claude-code-usage-limit/', 'Guides'],
   ['2026-12-19', 'Guide: How many tokens is my prompt? Real counts and costs', '/blog/how-many-tokens/', 'Guide'],
@@ -609,6 +617,7 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 // ---- tools ----
 // Tools page: category, icon and launch date for each tool (newest first inside each category).
 const TOOL_META = {
+  '/tools/whatsapp-chat-analyzer/': ['everyone', '💬', '2026-12-20'],
   '/tools/ai-token-counter/': ['everyone', '🔢', '2026-12-19'],
   '/tools/screenshot-beautifier/': ['everyone', '✨', '2026-12-19'],
   '/tools/which-ai-subscription/': ['everyone', '💳', '2026-12-19'],
@@ -2580,6 +2589,122 @@ ${TK_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\
 </article>`,
 });
 
+// ---- WhatsApp chat analyzer ----
+const WA_FAQ = [
+  ['Is it safe to upload my WhatsApp chat here?', 'Your chat is never uploaded. The file is read and analyzed by JavaScript in your own browser, and nothing is sent to our server or anyone else. You can check: load the page, turn off your internet, then analyze your chat. It still works.'],
+  ['How do I export a WhatsApp chat?', 'On Android, open the chat, tap the three dots, then More, then Export chat, and choose Without media. On iPhone, open the chat, tap the contact or group name at the top, then Export chat, and choose Without media. Save the file, then open it on this page.'],
+  ['Does it work with group chats?', 'Yes. You get the same stats for every member, the awards across the group, and a table with everyone\'s numbers.'],
+  ['Which file do I upload, the .txt or the .zip?', 'Either. iPhone always makes a .zip and Android usually makes a .txt. Upload the file as it is: the tool finds the chat inside the zip. Choosing "Without media" keeps the file small.'],
+  ['How is "reply time" worked out?', 'Each time someone answers a message from someone else, we measure the gap. Your usual reply time is the middle value (the median), so one slow reply doesn\'t ruin it. Gaps over 12 hours are not counted as replies, and a message after 6 hours of silence counts as starting a new conversation.'],
+  ['Why are some messages missing?', 'WhatsApp leaves view-once and disappearing messages out of exports. Deleted messages show as "This message was deleted", and we count those separately.'],
+  ['Does it work in other languages?', 'Yes. Dates and times in any format work, from iPhone or Android. Messages in any language are counted. With WhatsApp set to a language other than English, the "media" count may be lower, because the placeholder text WhatsApp writes for photos is different.'],
+  ['Can I hide names before sharing?', 'Yes. Tick "Hide names" and every name turns into initials, on the page and on the share card.'],
+];
+pages.push({
+  url: '/tools/whatsapp-chat-analyzer/',
+  title: 'WhatsApp Chat Analyzer: Who Texts More? Free & Private',
+  description: 'See who texts more, who replies faster, your busiest hours, top emoji and a shareable card. Free WhatsApp chat analyzer: your chat never leaves your phone.',
+  type: 'article',
+  scripts: ['tool-chat.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/whatsapp-chat-analyzer/', 'WhatsApp chat analyzer']]),
+    {
+      '@type': 'WebApplication',
+      name: 'WhatsApp Chat Analyzer',
+      url: ORIGIN + '/tools/whatsapp-chat-analyzer/',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORIGIN + '/#org' },
+    },
+    {
+      '@type': 'HowTo',
+      name: 'How to analyze a WhatsApp chat',
+      step: [
+        { '@type': 'HowToStep', name: 'Export the chat', text: 'In WhatsApp, open the chat and choose Export chat, then Without media.' },
+        { '@type': 'HowToStep', name: 'Open it here', text: 'Choose the .txt or .zip file WhatsApp made, or drop it on the page.' },
+        { '@type': 'HowToStep', name: 'See the stats', text: 'See who texts more, reply times, busiest hours, top emoji and awards, and download a share card.' },
+      ],
+    },
+    { '@type': 'FAQPage', mainEntity: WA_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/whatsapp-chat-analyzer/', 'WhatsApp chat analyzer']])}
+<span class="eyebrow">💬 Free tool</span>
+<h1>Who <span class="hl">texts more</span>? Analyze your WhatsApp chat</h1>
+<p class="lead">Open an exported chat to see who sends more messages, who replies faster, who starts the conversations, your busiest hours and top emoji, plus a card to share. Your chat never leaves your device.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="wa-grid" aria-label="WhatsApp chat analyzer">
+    <div class="panel wa-in">
+      <label class="sb-drop wa-drop" id="wa-drop">
+        <input type="file" id="wa-file" accept=".txt,.zip,text/plain,application/zip" hidden>
+        <span class="sb-drop-icon" aria-hidden="true">💬</span>
+        <strong>Choose your exported chat</strong>
+        <span class="sb-drop-hint">the .txt or .zip from WhatsApp, or drop it here</span>
+      </label>
+      <div class="wa-actions"><button type="button" class="btn btn-ghost btn-sm" id="wa-sample">Try a sample chat</button><span class="hint" id="wa-note" aria-live="polite"></span></div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Analyzed in your browser. Your chat is never uploaded, saved or seen by anyone.</span></p>
+    </div>
+    <div class="panel wa-how">
+      <p class="qr-label">How to export a chat</p>
+      <div class="qr-tabs" role="tablist"><button type="button" class="on" role="tab" aria-selected="true" data-os="android">Android</button><button type="button" role="tab" aria-selected="false" data-os="iphone">iPhone</button><button type="button" role="tab" aria-selected="false" data-os="web">Computer</button></div>
+      <ol data-steps="android"><li>Open the chat in WhatsApp.</li><li>Tap <b>⋮</b> (top right), then <b>More</b>, then <b>Export chat</b>.</li><li>Choose <b>Without media</b>.</li><li>Save the file (for example to Drive or Files), then choose it here.</li></ol>
+      <ol data-steps="iphone" hidden><li>Open the chat in WhatsApp.</li><li>Tap the <b>contact or group name</b> at the top.</li><li>Scroll down and tap <b>Export chat</b>, then <b>Without media</b>.</li><li>Choose <b>Save to Files</b>, then choose the .zip here.</li></ol>
+      <ol data-steps="web" hidden><li>Open the chat in WhatsApp on your computer.</li><li>Click <b>⋮</b>, then <b>Export chat</b>.</li><li>Pick <b>All messages</b> and click <b>Export</b>.</li><li>Drop the file here.</li></ol>
+    </div>
+  </section>
+  <section id="wa-result" class="wa-result" aria-live="polite" hidden></section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>What the WhatsApp chat analyzer shows</h2>
+<ul>
+<li><strong>Who texts more:</strong> each person's share of the messages.</li>
+<li><strong>Who replies faster:</strong> everyone's usual reply time.</li>
+<li><strong>Who starts the conversations:</strong> who sends the first message after a quiet spell.</li>
+<li><strong>When you talk:</strong> your busiest hours and days of the week, and how your chat has grown or slowed down month by month.</li>
+<li><strong>Your longest streak:</strong> the most days in a row you messaged.</li>
+<li><strong>Top emoji and words</strong>, with everyday words like "the" and "hai" left out.</li>
+<li><strong>Awards:</strong> chatterbox, fastest replier, night owl, emoji champion, novelist, laugh machine and more.</li>
+<li><strong>A share card</strong> to post or send, with an option to hide names.</li>
+</ul>
+
+<h2>How to export a WhatsApp chat</h2>
+<h3>On Android</h3>
+<ol><li>Open the chat.</li><li>Tap the three dots in the top right, then <strong>More</strong>, then <strong>Export chat</strong>.</li><li>Choose <strong>Without media</strong>. Including media makes the file much bigger and doesn't change the stats.</li><li>Save the file, for example to your phone's files or Google Drive, then open it with the button above.</li></ol>
+<h3>On iPhone</h3>
+<ol><li>Open the chat.</li><li>Tap the contact's or group's name at the top.</li><li>Tap <strong>Export chat</strong>, then <strong>Without media</strong>.</li><li>Choose <strong>Save to Files</strong>. You get a .zip file: open it here as it is, no need to unzip.</li></ol>
+<h3>On a computer</h3>
+<p>In WhatsApp on your computer, open the chat, click the three dots, then <strong>Export chat</strong>. Choose all messages or a date range and click <strong>Export</strong>.</p>
+<p>WhatsApp's help pages note that exports don't include view-once or disappearing messages, and that an export is a text file, not a backup: you can't import it back into WhatsApp.</p>
+
+<h2>Is it safe?</h2>
+<p>Most chat analyzer websites upload your chat to their server. This one doesn't. The page downloads a small program to your browser, and your chat is read and counted right there on your phone or computer. Nothing is sent anywhere, saved or logged.</p>
+<p>You don't have to take our word for it: after the page loads, turn on airplane mode or switch off Wi-Fi, then analyze your chat. It still works, because nothing needs the internet.</p>
+
+<h2>What the numbers mean</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Stat</th><th>How we count it</th></tr></thead>
+<tbody>
+<tr><td>Messages</td><td>Every message, including photos and deleted ones. Group notices like "Sam added Alex" are skipped.</td></tr>
+<tr><td>Usual reply time</td><td>The median gap when someone answers someone else. Gaps over 12 hours don't count.</td></tr>
+<tr><td>Started chats</td><td>Messages sent after at least 6 hours of silence.</td></tr>
+<tr><td>Streak</td><td>The most days in a row with at least one message.</td></tr>
+<tr><td>Night owl</td><td>Share of messages sent between midnight and 5 am.</td></tr>
+<tr><td>Words per message</td><td>Average words in text messages, not counting photos and deleted messages.</td></tr>
+</tbody></table></div>
+
+<p class="meta">Sources: <a href="https://faq.whatsapp.com/1180414079177245/" rel="noopener">WhatsApp Help Center: how to export your chat history</a>. Parsing of every export format by <a href="https://github.com/Pustur/whatsapp-chat-parser" rel="noopener">whatsapp-chat-parser</a> (MIT). More free tools: <a href="/tools/invisible-character-detector/">invisible character detector</a>, <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
+
+<h2>FAQ</h2>
+${WA_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -2916,6 +3041,7 @@ await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
 await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
+await build({ entryPoints: ['src/tools/chat-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-chat.js` });
 await build({ entryPoints: ['src/tools/tokens-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-tokens.js` });
 await build({ entryPoints: ['src/tools/o200k-entry.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tok-o200k.js`, legalComments: 'none' });
 await build({ entryPoints: ['src/tools/beautify-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-beautify.js` });
