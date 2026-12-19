@@ -19,7 +19,9 @@
   <url><loc>https://bytebuddydev.com/tools/invisible-character-detector/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bytebuddydev.com/tools/which-ai-subscription/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bytebuddydev.com/tools/screenshot-beautifier/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bytebuddydev.com/tools/ai-token-counter/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bytebuddydev.com/blog/chatgpt-plus-vs-claude-pro-vs-gemini/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bytebuddydev.com/blog/how-many-tokens/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bytebuddydev.com/blog/how-to-tell-if-image-is-ai/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bytebuddydev.com/blog/make-screenshots-look-good/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bytebuddydev.com/blog/qr-code-scams/</loc><lastmod>2026-12-19</lastmod></url>
@@ -35,6 +37,11 @@
   <url><loc>https://bytebuddydev.com/blog/add-mcp-server-to-cursor/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://bytebuddydev.com/blog/agents-md-vs-claude-md/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://bytebuddydev.com/blog/claude-code-hooks-examples/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://bytebuddydev.com/fix/claude-code-prompt-is-too-long/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bytebuddydev.com/fix/claude-code-usage-limit/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bytebuddydev.com/fix/claude-command-not-found/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bytebuddydev.com/fix/gh013-push-cannot-contain-secrets/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bytebuddydev.com/fix/secret-in-git-history/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://bytebuddydev.com/fix/claude-code-mcp-timeout/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://bytebuddydev.com/fix/mcp-output-too-large/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://bytebuddydev.com/fix/mcp-server-failed-to-connect/</loc><lastmod>2026-12-17</lastmod></url>

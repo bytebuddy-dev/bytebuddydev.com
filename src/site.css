@@ -1359,3 +1359,33 @@ main section.tsec { padding: 6px 0 0; scroll-margin-top: 140px; }
   .sb-out { position: static; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* AI token counter */
+.tk-pick textarea { width: 100%; min-height: 260px; resize: vertical; font: 15px/1.55 var(--mono); padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+.tk-pick.drag { outline: 2px dashed var(--yellow); outline-offset: 4px; }
+.tk-file-btn { cursor: pointer; }
+.tk-tabs { margin-bottom: 14px; }
+.tk-big { padding: 18px 20px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); }
+.tk-big .hint { margin: 2px 0 0; }
+.tk-num { font: 800 clamp(40px, 7vw, 58px)/1.05 var(--display, var(--body)); margin: 4px 0 8px; letter-spacing: -0.02em; color: var(--ink); }
+.tk-sure { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--hover); color: var(--muted); border: 1px solid var(--line); vertical-align: 1px; margin-left: 4px; text-transform: none; letter-spacing: 0; }
+.tk-sure.tk-exact { background: rgba(46, 160, 67, 0.15); color: #2ea043; border-color: rgba(46, 160, 67, 0.4); }
+.tk-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.tk-card { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); }
+.tk-card .hint { margin: 0; }
+.tk-mid { font: 800 26px/1.2 var(--display, var(--body)); margin: 4px 0 2px; color: var(--ink); }
+.tk-cost { margin-top: 18px; }
+.tk-cost h3 { margin: 0; font-size: 17px; }
+.tk-runs select { font: 600 14px var(--body); padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.tk-table { width: 100%; font-size: 14px; }
+.tk-table td small { color: var(--muted); }
+.tk-table td:nth-child(n+2), .tk-table th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+.tk-view { color: var(--ink); margin: 8px 0 0; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font: 14.5px/1.9 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 460px; overflow: auto; }
+.tk-t { border-radius: 4px; padding: 1px 0; }
+.tk-c0 { background: rgba(255, 196, 0, 0.32); }
+.tk-c1 { background: rgba(0, 170, 255, 0.28); }
+.tk-c2 { background: rgba(255, 90, 140, 0.28); }
+.tk-c3 { background: rgba(60, 200, 120, 0.3); }
+.tk-c4 { background: rgba(160, 110, 255, 0.3); }
+.tk-c5 { background: rgba(255, 140, 60, 0.3); }
+@media (max-width: 560px) { .tk-cards { grid-template-columns: 1fr; } .tk-table { font-size: 13px; } }

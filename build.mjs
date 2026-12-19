@@ -23,6 +23,9 @@ import { CHECKED as AI_CHECKED } from './src/tools/ai-image-meta.js';
 import { CHECKED as QR_CHECKED } from './src/tools/link-check.js';
 import { CHECKED as HC_CHECKED } from './src/tools/hidden-chars.js';
 import { CHECKED as AP_CHECKED, PLANS as AP_PLANS, PROVIDERS as AP_PROVIDERS, USES as AP_USES, BUDGETS as AP_BUDGETS, HOW_MUCH as AP_HOW, ECOS as AP_ECOS, DEFAULT_ANSWERS as AP_DEFAULT, rank as apRank, money as apMoney } from './src/tools/ai-plans.js';
+import { Tiktoken } from 'js-tiktoken/lite';
+import O200K from 'js-tiktoken/ranks/o200k_base';
+import CL100K from 'js-tiktoken/ranks/cl100k_base';
 import { MODELS as COST_MODELS, PROVIDERS as COST_PROVIDERS, TIERS as COST_TIERS, PRESETS as COST_PRESETS, DEFAULTS as COST_DEFAULTS, CHECKED as COST_CHECKED, CHECKED_MONTH as COST_CHECKED_MONTH } from './src/tools/ai-cost.js';
 const SERVER_COUNT = MCP_SERVERS.length;
 
@@ -294,12 +297,23 @@ const TOOLS = [
     blurb: 'Turn any screenshot into a clean image with a gradient background, rounded corners, shadow and a Mac or browser frame. Sized for X, Instagram and YouTube.',
     art: ['🖼️ → ✨', 'Screenshot beautifier'],
   },
+  {
+    url: '/tools/ai-token-counter/',
+    name: 'AI token counter',
+    short: 'Token counter',
+    blurb: 'Paste text or drop a file to count tokens: exact for GPT models, estimates for Claude and Gemini, and what it costs on each model. See every token.',
+    art: ['1,234 tokens', 'Token counter'],
+  },
 ];
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-19', 'Fixes: GH013 push blocked by a secret, and secret found in git history', '/fix/gh013-push-cannot-contain-secrets/', 'Guides'],
+  ['2026-12-19', 'Fixes: 3 Claude Code errors (usage limit, Prompt is too long, command not found)', '/fix/claude-code-usage-limit/', 'Guides'],
+  ['2026-12-19', 'Guide: How many tokens is my prompt? Real counts and costs', '/blog/how-many-tokens/', 'Guide'],
+  ['2026-12-19', 'AI token counter: GPT, Claude and Gemini tokens and cost', '/tools/ai-token-counter/', 'Tool'],
   ['2026-12-19', 'Guide: How to make screenshots look professional', '/blog/make-screenshots-look-good/', 'Guide'],
   ['2026-12-19', 'Guide: How to find and remove invisible characters', '/blog/remove-invisible-characters/', 'Guide'],
   ['2026-12-19', 'Guide: QR code scams: 7 tricks and a 10-second check', '/blog/qr-code-scams/', 'Guide'],
@@ -595,6 +609,7 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 // ---- tools ----
 // Tools page: category, icon and launch date for each tool (newest first inside each category).
 const TOOL_META = {
+  '/tools/ai-token-counter/': ['everyone', '🔢', '2026-12-19'],
   '/tools/screenshot-beautifier/': ['everyone', '✨', '2026-12-19'],
   '/tools/which-ai-subscription/': ['everyone', '💳', '2026-12-19'],
   '/tools/invisible-character-detector/': ['everyone', '👻', '2026-12-19'],
@@ -2437,6 +2452,134 @@ ${SB_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\
 </article>`,
 });
 
+// ---- AI token counter ----
+const tkEnc = new Tiktoken(O200K);
+const tkCount = (s) => tkEnc.encode(s, [], []).length;
+const tkOld = new Tiktoken(CL100K);
+const tkCountOld = (s) => tkOld.encode(s, [], []).length;
+// Same sentence in several languages, counted at build time with the real o200k_base tokenizer.
+const TK_LANGS = [
+  ['English', 'Good morning! The weather is nice today, so let\'s go for a walk in the park.'],
+  ['Spanish', '¡Buenos días! Hoy hace buen tiempo, así que vamos a dar un paseo por el parque.'],
+  ['German', 'Guten Morgen! Das Wetter ist heute schön, also lass uns im Park spazieren gehen.'],
+  ['Hindi', 'सुप्रभात! आज मौसम अच्छा है, तो चलो पार्क में टहलने चलते हैं।'],
+  ['Arabic', 'صباح الخير! الطقس جميل اليوم، فلنذهب في نزهة في الحديقة.'],
+  ['Japanese', 'おはようございます！今日は天気がいいので、公園を散歩しましょう。'],
+  ['Urdu', 'صبح بخیر! آج موسم اچھا ہے، تو چلو پارک میں سیر کرنے چلتے ہیں۔'],
+];
+const tkLangBase = tkCount(TK_LANGS[0][1]);
+const tkLangBaseOld = tkCountOld(TK_LANGS[0][1]);
+const TK_FAQ = [
+  ['How many tokens is 1,000 words?', 'About 1,300 tokens for normal English text on GPT models, using OpenAI\'s rule that one token is about three quarters of a word. Claude\'s current models use more tokens for the same text, roughly 1,500 to 2,000. Code, numbers and other languages use more. Paste your text above for the exact count.'],
+  ['What is a token?', 'A token is a piece of text an AI model reads and writes: a short word, part of a longer word, a space plus a word, or a punctuation mark. "Hello world" is 2 tokens on GPT models. AI companies charge per million tokens and measure context windows in tokens.'],
+  ['Is this token counter exact?', 'For OpenAI\'s GPT-4o, o-series, GPT-4.1 and GPT-5 models, yes: it uses the same o200k_base tokenizer, running in your browser. GPT-6 models are very close: OpenAI has not published their tokenizer, and outside tests match o200k_base. Claude and Gemini counts are estimates, because neither company publishes its tokenizer.'],
+  ['How do I get an exact Claude or Gemini count?', 'Both have a free token counting API: Anthropic\'s count_tokens endpoint (it needs an API key) and Gemini\'s countTokens. The usage numbers in each API response are the final word for billing.'],
+  ['Why does Claude use more tokens than ChatGPT for the same text?', 'Each company trains its own tokenizer. Anthropic changed Claude\'s tokenizer with Opus 4.7 and said the same text can use up to about 35% more tokens; outside tests found 32% to 45% more. Prices are per token, so compare the cost, not only the price per million.'],
+  ['Do other languages use more tokens?', 'Less than they used to. Tokenizers learn from their training data, which is mostly English, so older ones split words in Hindi, Arabic or Urdu into many pieces. GPT-4o and later use a bigger vocabulary, and in our test the same sentence took only 0 to 20% more tokens than in English. See the table above for the old and new numbers.'],
+  ['Is my text uploaded?', 'No. The tokenizer runs in your browser and nothing you paste or drop is sent anywhere.'],
+];
+pages.push({
+  url: '/tools/ai-token-counter/',
+  title: 'AI Token Counter: GPT, Claude & Gemini Tokens and Cost',
+  description: 'Paste text to count tokens: exact for GPT models, estimates for Claude and Gemini, plus what it costs on each model. See every token. Free, nothing uploaded.',
+  type: 'article',
+  scripts: ['tool-tokens.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/ai-token-counter/', 'AI token counter']]),
+    {
+      '@type': 'WebApplication',
+      name: 'AI Token Counter',
+      url: ORIGIN + '/tools/ai-token-counter/',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORIGIN + '/#org' },
+    },
+    { '@type': 'FAQPage', mainEntity: TK_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/ai-token-counter/', 'AI token counter']])}
+<span class="eyebrow">🔢 Free tool</span>
+<h1>How many <span class="hl">tokens</span> is my text?</h1>
+<p class="lead">Paste a prompt, an essay or a file. Get the exact count for GPT models, estimates for Claude and Gemini, and what it costs on each model. Switch to "See the tokens" to see how the AI splits it. Nothing leaves your browser.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="duo" aria-label="AI token counter">
+    <div class="panel pick-panel tk-pick">
+      <div class="step-head"><h2>Paste your text</h2><button type="button" class="btn btn-ghost btn-sm" id="tk-clear">Clear</button></div>
+      <textarea id="tk-in" rows="12" spellcheck="false" placeholder="Paste a prompt, an article, code or a chat…" aria-label="Text to count"></textarea>
+      <div class="hc-ex"><span>Try:</span>
+        <button type="button" class="chip" data-example="email">An email</button>
+        <button type="button" class="chip" data-example="code">Python code</button>
+        <button type="button" class="chip" data-example="langs">5 languages</button>
+        <label class="chip tk-file-btn">Open a file<input type="file" id="tk-file" accept=".txt,.md,.csv,.json,.jsonl,.xml,.html,.htm,.yaml,.yml,.log,.js,.ts,.tsx,.jsx,.py,.java,.go,.rs,.rb,.php,.cs,.c,.cpp,.h,.sh,.sql,.css,text/*" hidden></label>
+      </div>
+      <p class="hint" id="tk-file-note" aria-live="polite"></p>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Counted in your browser. Nothing you paste is uploaded.</span></p>
+    </div>
+    <div class="panel result" id="tk-result" aria-live="polite"><div class="res-empty"><span>🔢</span><p>Loading…</p></div></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>What is a token?</h2>
+<p>AI models don't read letters or whole words. They read <strong>tokens</strong>: chunks of text the model learned during training. A common word like "the" is one token, a long or rare word is split into a few, and spaces and punctuation are part of tokens too. "Hello world" is 2 tokens on GPT models.</p>
+<p>Tokens matter for two reasons:</p>
+<ul>
+<li><strong>Price.</strong> APIs charge per million tokens, for what you send and, at a higher price, for what the AI writes back.</li>
+<li><strong>Limits.</strong> A model's context window, the most it can read at once, is measured in tokens. So are many usage limits.</li>
+</ul>
+
+<h2>Quick rules of thumb</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Text</th><th>About this many GPT tokens</th></tr></thead>
+<tbody>
+<tr><td>1 token</td><td>4 characters, or ¾ of a word, in English</td></tr>
+<tr><td>100 words</td><td>130 tokens</td></tr>
+<tr><td>1,000 words (2 pages)</td><td>1,300 tokens</td></tr>
+<tr><td>A 300-page novel (~100,000 words)</td><td>130,000 tokens</td></tr>
+<tr><td>1 million tokens</td><td>about 750,000 words, or 7 to 8 novels</td></tr>
+</tbody></table></div>
+<p>These are for English prose, using <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" rel="noopener">OpenAI's rule of thumb</a>. Code, numbers, tables and other languages use more tokens per word. Claude's current models use roughly 15–50% more tokens than GPT for the same text, so for Claude multiply by about 1.3.</p>
+
+<h2>Same sentence, different languages</h2>
+<p>We counted one sentence, "Good morning! The weather is nice today, so let's go for a walk in the park.", translated into ${TK_LANGS.length} languages, with today's GPT tokenizer (o200k_base) and the older one GPT-4 and GPT-3.5 used (cl100k_base):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Language</th><th>GPT-4o and later</th><th>Older GPT-4 tokenizer</th></tr></thead>
+<tbody>
+${TK_LANGS.map(([l, s]) => { const n = tkCount(s); const o = tkCountOld(s); return '<tr><td>' + l + '</td><td>' + n + ' (' + (n / tkLangBase).toFixed(1) + '×)</td><td>' + o + ' (' + (o / tkLangBaseOld).toFixed(1) + '×)</td></tr>'; }).join('\n')}
+</tbody></table></div>
+<p>The newer tokenizer closed most of the gap: the same message now costs about the same in most languages. With the older one, some languages needed several times as many tokens as English. Other companies' tokenizers differ, so paste your own text above to check.</p>
+
+<h2>Exact counts and estimates</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Models</th><th>How we count</th><th>How sure</th></tr></thead>
+<tbody>
+<tr><td>GPT-4o, o-series, GPT-4.1, GPT-5.x</td><td>The o200k_base tokenizer, run in your browser</td><td>Exact</td></tr>
+<tr><td>GPT-6 family</td><td>o200k_base. OpenAI hasn't published the GPT-6 tokenizer; outside tests match it</td><td>Very close</td></tr>
+<tr><td>Claude (Opus 4.7 and later, Sonnet 5.x, Haiku 5.5)</td><td>GPT count × 1.3, with a likely range of × 1.15 to × 1.5</td><td>Estimate</td></tr>
+<tr><td>Gemini</td><td>Google's rule: about 4 characters per token</td><td>Estimate</td></tr>
+</tbody></table></div>
+<p>For an exact Claude or Gemini count, use their free token counting APIs (<a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">Anthropic count_tokens</a>, <a href="https://ai.google.dev/gemini-api/docs/tokens" rel="noopener">Gemini countTokens</a>). The usage in each API response is what you're billed.</p>
+
+<h2>How to use fewer tokens</h2>
+<ul>
+<li><strong>Cut what the model doesn't need.</strong> Long instructions repeated in every message, whole files when one function matters, old chat history.</li>
+<li><strong>Use prompt caching</strong> for the part of your prompt that never changes. Cached tokens cost about 90–95% less on Claude, OpenAI and Gemini.</li>
+<li><strong>Ask for shorter answers.</strong> Output tokens cost about 5 times more than input tokens on most models.</li>
+<li><strong>Pick the right model.</strong> The small models cost 10 to 80 times less than the top ones and are fine for simple jobs.</li>
+</ul>
+
+<p class="meta">Sources: <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" rel="noopener">OpenAI: what are tokens</a>, <a href="https://ai.google.dev/gemini-api/docs/tokens" rel="noopener">Google: understand and count tokens</a>, <a href="https://openrouter.ai/blog/insights/opus-47-tokenizer-analysis/" rel="noopener">OpenRouter: Opus 4.7 tokenizer analysis</a>, <a href="https://simonwillison.net/2026/Apr/20/claude-token-counts/" rel="noopener">Simon Willison: Claude token counts</a>, <a href="https://github.com/dqbd/tiktoken" rel="noopener">js-tiktoken</a>. Prices checked ${COST_CHECKED}. Guide: <a href="/blog/how-many-tokens/">how many tokens is my prompt?</a>. Fix: <a href="/fix/claude-code-prompt-is-too-long/">Claude Code "Prompt is too long"</a>. More: <a href="/tools/ai-api-cost-calculator/">AI API cost calculator</a>, <a href="/tools/which-ai-subscription/">which AI subscription to buy</a>, <a href="/tools/invisible-character-detector/">invisible character detector</a>.</p>
+
+<h2>FAQ</h2>
+${TK_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
+</article>`,
+});
+
 // ---- blog ----
 // One Markdown file per post in content/blog/<slug>.md, with a small frontmatter block:
 //   title, description (≤158 chars), date, updated, tool (a /tools/ url this post supports), emoji, draft
@@ -2773,6 +2916,8 @@ await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });
 await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-llms.js` });
 await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
+await build({ entryPoints: ['src/tools/tokens-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-tokens.js` });
+await build({ entryPoints: ['src/tools/o200k-entry.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tok-o200k.js`, legalComments: 'none' });
 await build({ entryPoints: ['src/tools/beautify-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-beautify.js` });
 await build({ entryPoints: ['src/tools/ai-plans-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-ai-plans.js` });
 await build({ entryPoints: ['src/tools/hidden-chars-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-hidden-chars.js` });

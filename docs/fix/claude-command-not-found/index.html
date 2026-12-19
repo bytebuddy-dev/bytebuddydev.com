@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Fix &quot;claude: command not found&quot; (Claude Code on Mac, Linux, Windows)</title>
+<meta name="description" content="Installed Claude Code but the terminal says claude: command not found or 'claude' is not recognized? Add ~/.local/bin to PATH on Mac, Linux and Windows.">
+<link rel="canonical" href="https://bytebuddydev.com/fix/claude-command-not-found/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fix &quot;claude: command not found&quot; (Claude Code on Mac, Linux, Windows)">
+<meta property="og:description" content="Installed Claude Code but the terminal says claude: command not found or 'claude' is not recognized? Add ~/.local/bin to PATH on Mac, Linux and Windows.">
+<meta property="og:url" content="https://bytebuddydev.com/fix/claude-command-not-found/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxurj36r">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Fixes","item":"https://bytebuddydev.com/fix/"},{"@type":"ListItem","position":3,"name":"Fix \"claude: command not found\" (Claude Code on Mac, Linux, Windows)","item":"https://bytebuddydev.com/fix/claude-command-not-found/"}]},{"@type":"TechArticle","headline":"Fix \"claude: command not found\" (Claude Code on Mac, Linux, Windows)","description":"Installed Claude Code but the terminal says claude: command not found or 'claude' is not recognized? Add ~/.local/bin to PATH on Mac, Linux and Windows.","datePublished":"2026-12-19","dateModified":"2026-12-19","url":"https://bytebuddydev.com/fix/claude-command-not-found/","mainEntityOfPage":"https://bytebuddydev.com/fix/claude-command-not-found/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/fix/">Fixes</a> / Fix &quot;claude: command not found&quot; (Claude Code on Mac, Linux, Windows)</nav>
+<span class="eyebrow">🔎 Fix</span>
+<h1>Fix &quot;claude: command not found&quot; (Claude Code on Mac, Linux, Windows)</h1>
+<p class="lead">Installed Claude Code but the terminal says claude: command not found or 'claude' is not recognized? Add ~/.local/bin to PATH on Mac, Linux and Windows.</p>
+<div class="fix-err"><span class="fix-err-k">The error</span><code>claude: command not found</code><small>macOS (zsh) · Linux (bash) · Windows (PowerShell, CMD) · terminals inside VS Code and other editors</small></div>
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-19">December 19, 2026</time> · 2 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>🔎</span><small>hooks</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="claude-command-not-found" data-minutes="2" data-total="9">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>The installer puts <code>claude</code> in <strong>~/.local/bin</strong>, and that folder isn&#39;t on your PATH yet.</li><li><strong>Mac (zsh):</strong> add <code>~/.local/bin</code> to PATH in <code>~/.zshrc</code> (one line, below), then open a new terminal. Linux: the same in <code>~/.bashrc</code>.</li><li><strong>Windows:</strong> run the two PowerShell lines below to add it to your User PATH, then restart the terminal.</li><li>Opened the terminal or editor before installing? Close it and open a new one.</li><li>Check with <code>claude --version</code>.</li></ul></aside>
+<p>You installed Claude Code, typed <code>claude</code>, and got one of these:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Code</span></figcaption><pre><code class="hljs">zsh: command not found: claude
+bash: claude: command not found
+'claude' is not recognized as an internal or external command
+claude : The term 'claude' is not recognized as the name of a cmdlet</code></pre></figure>
+<p>The installer may also have warned you: <code>Native installation exists but ~/.local/bin is not in your PATH.</code></p>
+<p>Your terminal looks for programs in the folders listed in <code>PATH</code>. The native installer puts <code>claude</code> in <strong><code>~/.local/bin</code></strong> (on Windows, <code>%USERPROFILE%\.local\bin</code>). If that folder isn&#39;t in <code>PATH</code>, the terminal can&#39;t find it.</p>
+<h2 id="causes-most-likely-first">Causes, most likely first<a class="anchor" href="#causes-most-likely-first" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong><code>~/.local/bin</code> isn&#39;t on your PATH.</strong></li>
+<li><strong>The terminal or editor was already open</strong> when you installed, so it still has the old PATH.</li>
+<li><strong>Claude Code isn&#39;t installed.</strong> The VS Code extension on its own doesn&#39;t add a <code>claude</code> command to your terminal.</li>
+<li><strong>On Windows, <code>claude.exe</code> went missing after an update.</strong></li>
+<li><strong>There are two installs</strong> (say npm and native), and the wrong one is found first.</li>
+</ol>
+<h2 id="1-check-its-installed">1. Check it&#39;s installed<a class="anchor" href="#1-check-its-installed" aria-label="Link to this section">#</a></h2>
+<p>macOS or Linux:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-built_in">ls</span> -la ~/.local/bin/claude</code></pre></figure>
+<p>Windows PowerShell:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">PowerShell</span></figcaption><pre><code class="hljs"><span class="hljs-built_in">Test-Path</span> <span class="hljs-string">&quot;<span class="hljs-variable">$env:USERPROFILE</span>\.local\bin\claude.exe&quot;</span></code></pre></figure>
+<p>If it&#39;s not there, install it with the official installer:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-comment"># macOS, Linux, WSL</span>
+curl -fsSL https://claude.ai/install.sh | bash</code></pre></figure>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">PowerShell</span></figcaption><pre><code class="hljs"><span class="hljs-comment"># Windows PowerShell</span>
+<span class="hljs-built_in">irm</span> https://claude.ai/install.ps1 | <span class="hljs-built_in">iex</span></code></pre></figure>
+<p>Homebrew (<code>brew install --cask claude-code</code>), WinGet (<code>winget install Anthropic.ClaudeCode</code>) and npm (<code>npm install -g @anthropic-ai/claude-code@latest</code>, Node 18 or later, never with <code>sudo</code>) work too.</p>
+<h2 id="2-add-the-folder-to-your-path">2. Add the folder to your PATH<a class="anchor" href="#2-add-the-folder-to-your-path" aria-label="Link to this section">#</a></h2>
+<h3 id="macos-zsh-the-default">macOS (zsh, the default)<a class="anchor" href="#macos-zsh-the-default" aria-label="Link to this section">#</a></h3>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#x27;</span> &gt;&gt; ~/.zshrc
+<span class="hljs-built_in">source</span> ~/.zshrc</code></pre></figure>
+<h3 id="linux-bash">Linux (bash)<a class="anchor" href="#linux-bash" aria-label="Link to this section">#</a></h3>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#x27;</span> &gt;&gt; ~/.bashrc
+<span class="hljs-built_in">source</span> ~/.bashrc</code></pre></figure>
+<p>On a Mac that uses bash, use <code>~/.bash_profile</code> instead of <code>~/.bashrc</code>.</p>
+<h3 id="windows-powershell">Windows (PowerShell)<a class="anchor" href="#windows-powershell" aria-label="Link to this section">#</a></h3>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">PowerShell</span></figcaption><pre><code class="hljs"><span class="hljs-variable">$currentPath</span> = [<span class="hljs-type">Environment</span>]::GetEnvironmentVariable(<span class="hljs-string">&#x27;PATH&#x27;</span>, <span class="hljs-string">&#x27;User&#x27;</span>)
+[<span class="hljs-type">Environment</span>]::SetEnvironmentVariable(<span class="hljs-string">&#x27;PATH&#x27;</span>, <span class="hljs-string">&quot;<span class="hljs-variable">$currentPath</span>;<span class="hljs-variable">$env:USERPROFILE</span>\.local\bin&quot;</span>, <span class="hljs-string">&#x27;User&#x27;</span>)</code></pre></figure>
+<p>Or by hand: Start → &quot;Edit environment variables for your account&quot; → <strong>Path</strong> → <strong>New</strong> → <code>%USERPROFILE%\.local\bin</code>.</p>
+<h2 id="3-open-a-new-terminal">3. Open a new terminal<a class="anchor" href="#3-open-a-new-terminal" aria-label="Link to this section">#</a></h2>
+<p>PATH is read when a terminal starts. Close the terminal and open a new one. If you use the terminal inside VS Code, Cursor or another editor, <strong>restart the editor</strong>: its terminals keep the PATH it started with.</p>
+<h2 id="4-still-not-found-look-for-a-second-install">4. Still not found? Look for a second install<a class="anchor" href="#4-still-not-found-look-for-a-second-install" aria-label="Link to this section">#</a></h2>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-built_in">which</span> -a claude      <span class="hljs-comment"># macOS, Linux</span></code></pre></figure>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">PowerShell</span></figcaption><pre><code class="hljs">where.exe claude     <span class="hljs-comment"># Windows</span></code></pre></figure>
+<p>If you see more than one, keep the native one in <code>.local/bin</code> and remove the others, for example <code>npm uninstall -g @anthropic-ai/claude-code</code>.</p>
+<p><strong>Windows, after an update:</strong> if <code>claude.exe</code> is gone but a file like <code>claude.exe.old.1234</code> is in the same folder, rename the newest one back to <code>claude.exe</code>, or run the installer again.</p>
+<p><strong>npm permission errors</strong> (<code>EACCES</code>): don&#39;t use <code>sudo</code>. The docs recommend switching to the native installer instead.</p>
+<h2 id="check-it-worked">Check it worked<a class="anchor" href="#check-it-worked" aria-label="Link to this section">#</a></h2>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">claude --version</code></pre></figure>
+<p>It should print a version, like <code>2.1.211 (Claude Code)</code>. For a full health check, run <code>claude doctor</code>.</p>
+<h2 id="faq">FAQ<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<h3 id="where-is-claude-code-installed">Where is Claude Code installed?<a class="anchor" href="#where-is-claude-code-installed" aria-label="Link to this section">#</a></h3>
+<p>With the native installer, <code>~/.local/bin/claude</code> on macOS and Linux (a link to the real files in <code>~/.local/share/claude/versions/</code>), and <code>%USERPROFILE%\.local\bin\claude.exe</code> on Windows.</p>
+<h3 id="it-works-in-one-terminal-but-not-another">It works in one terminal but not another.<a class="anchor" href="#it-works-in-one-terminal-but-not-another" aria-label="Link to this section">#</a></h3>
+<p>The other one was opened before the PATH change, or uses a different shell (bash vs zsh). Add the PATH line to that shell&#39;s file and open a new window.</p>
+<h3 id="next-step-after-it-works">Next step after it works?<a class="anchor" href="#next-step-after-it-works" aria-label="Link to this section">#</a></h3>
+<p>Set it up: our <a href="/tools/claude-code-hooks-generator/">hooks generator</a> and <a href="/tools/claude-code-statusline-generator/">statusline generator</a> build ready-to-paste settings.</p>
+<p><em>Sources: <a href="https://code.claude.com/docs/en/troubleshoot-install" rel="noopener">Claude Code docs: troubleshoot installation</a>, <a href="https://code.claude.com/docs/en/setup" rel="noopener">Claude Code docs: setup</a>, <a href="https://code.claude.com/docs/en/troubleshooting" rel="noopener">Claude Code docs: troubleshooting</a>. Checked December 19, 2026.</em></p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Fix%20%22claude%3A%20command%20not%20found%22%20(Claude%20Code%20on%20Mac%2C%20Linux%2C%20Windows)&amp;url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fclaude-command-not-found%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fclaude-command-not-found%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>Claude Code hooks generator &amp; checker</strong><p>Notifications, auto-format, blocked dangerous commands, tests before Claude finishes: pick them, copy one settings.json. macOS, Linux and Windows.</p></div><a class="btn btn-primary" href="/tools/claude-code-hooks-generator/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">2 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#causes-most-likely-first" data-id="causes-most-likely-first">Causes, most likely first</a></li><li><a href="#1-check-its-installed" data-id="1-check-its-installed">1. Check it's installed</a></li><li><a href="#2-add-the-folder-to-your-path" data-id="2-add-the-folder-to-your-path">2. Add the folder to your PATH</a></li><li><a href="#3-open-a-new-terminal" data-id="3-open-a-new-terminal">3. Open a new terminal</a></li><li><a href="#4-still-not-found-look-for-a-second-install" data-id="4-still-not-found-look-for-a-second-install">4. Still not found? Look for a second install</a></li><li><a href="#check-it-worked" data-id="check-it-worked">Check it worked</a></li><li><a href="#faq" data-id="faq">FAQ</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/fix/">All fixes →</a></div><div class="cards"><a class="card post-card next" href="/fix/gh013-push-cannot-contain-secrets/" data-slug="gh013-push-cannot-contain-secrets"><div class="post-art" aria-hidden="true"><span>🛑</span><small>.env</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix GH013 &quot;Push cannot contain secrets&quot; (GitHub Push Protection)</h3><p>git push blocked with GH013 Repository rule violations or Push cannot contain secrets? Remove the secret from your commits, or allow it if it is safe.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/claude-code-prompt-is-too-long/" data-slug="claude-code-prompt-is-too-long"><div class="post-art" aria-hidden="true"><span>📏</span><small>1,234 tokens</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix Claude Code &quot;Prompt is too long&quot; (Context Limit Reached)</h3><p>Claude Code says Prompt is too long or Context limit reached? See what is filling the context window and clear it with /compact, /context and /mcp.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/claude-code-usage-limit/" data-slug="claude-code-usage-limit"><div class="post-art" aria-hidden="true"><span>🚦</span><small>▓▓▓░░ 55%</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix Claude Code &quot;You've hit your session limit&quot;</h3><p>Claude Code says you hit your session, weekly, Opus or Sonnet limit, or shows a 429 error? What each one means and what actually helps, per the official docs.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/ai-image-checker/">AI image checker</a><a href="/tools/qr-code-scam-checker/">QR scam checker</a><a href="/tools/invisible-character-detector/">Hidden character finder</a><a href="/tools/which-ai-subscription/">AI subscription picker</a><a href="/tools/screenshot-beautifier/">Screenshot beautifier</a><a href="/tools/ai-token-counter/">Token counter</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxurj36r"></script>
+<script type="module" src="/assets/chat.js?v=mxurj36r"></script>
+<script type="module" src="/assets/blog.js?v=mxurj36r"></script>
+</body>
+</html>

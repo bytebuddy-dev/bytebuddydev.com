@@ -100,7 +100,7 @@ That's why rewriting history is step 4 and not step 1: it can't guarantee the ke
 ## How to catch it next time
 
 - **Before you commit:** run the [secret leak checker](/tools/secret-leak-checker/) on your project folder. It reads your `.gitignore` files and shows which secrets *would be committed*, before they are.
-- **When you push:** GitHub's push protection is on by default for your account when you push to public repos. It blocks many key types and tells you which line they're on. Don't click "bypass" unless you're sure it's a false alarm.
+- **When you push:** GitHub's push protection is on by default for your account when you push to public repos. It blocks many key types and tells you which line they're on. Don't click "bypass" unless you're sure it's a false alarm. If it blocks you, here's [how to fix GH013](/fix/gh013-push-cannot-contain-secrets/). Found a key deeper in old commits? See [secret found in git history](/fix/secret-in-git-history/).
 - **With AI coding tools:** our [Claude Code hooks](/tools/claude-code-hooks-generator/?hooks=secrets,protect) can stop Claude from editing `.env` and block prompts that contain a key.
 - **In frontend code:** variables starting with `VITE_`, `NEXT_PUBLIC_` or `REACT_APP_` are built into the page your visitors download. Never put a secret key in one.
 

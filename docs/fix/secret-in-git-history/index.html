@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Secret Found in Git History: Find It and Remove It</title>
+<meta name="description" content="GitHub secret scanning or a scanner found a key in your git history? Find every commit with git log -S, rotate the key, remove it with git-filter-repo or BFG.">
+<link rel="canonical" href="https://bytebuddydev.com/fix/secret-in-git-history/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Secret Found in Git History: Find It and Remove It">
+<meta property="og:description" content="GitHub secret scanning or a scanner found a key in your git history? Find every commit with git log -S, rotate the key, remove it with git-filter-repo or BFG.">
+<meta property="og:url" content="https://bytebuddydev.com/fix/secret-in-git-history/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxurj36r">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Fixes","item":"https://bytebuddydev.com/fix/"},{"@type":"ListItem","position":3,"name":"Secret Found in Git History: Find It and Remove It","item":"https://bytebuddydev.com/fix/secret-in-git-history/"}]},{"@type":"TechArticle","headline":"Secret Found in Git History: Find It and Remove It","description":"GitHub secret scanning or a scanner found a key in your git history? Find every commit with git log -S, rotate the key, remove it with git-filter-repo or BFG.","datePublished":"2026-12-19","dateModified":"2026-12-19","url":"https://bytebuddydev.com/fix/secret-in-git-history/","mainEntityOfPage":"https://bytebuddydev.com/fix/secret-in-git-history/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/fix/">Fixes</a> / Secret Found in Git History: Find It and Remove It</nav>
+<span class="eyebrow">🧹 Fix</span>
+<h1>Secret Found in Git History: Find It and Remove It</h1>
+<p class="lead">GitHub secret scanning or a scanner found a key in your git history? Find every commit with git log -S, rotate the key, remove it with git-filter-repo or BFG.</p>
+<div class="fix-err"><span class="fix-err-k">The problem</span><code>secret found in git history</code><small>GitHub secret scanning alerts · gitleaks, TruffleHog and other scanners · any git repo</small></div>
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-19">December 19, 2026</time> · 3 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>🧹</span><small>.env</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="secret-in-git-history" data-minutes="3" data-total="9">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li><strong>Rotate the key first.</strong> A dead key in old commits is harmless; a live one is a problem even after you clean the history.</li><li><strong>Find it:</strong> <code>git log -S&#39;the-secret&#39; --all</code> lists every commit that added or removed it.</li><li><strong>Remove it:</strong> put the secret in a file and run <code>git-filter-repo --sensitive-data-removal --replace-text ../passwords.txt</code>, then force-push.</li><li><strong>Close the GitHub alert</strong> by hand: it doesn&#39;t close on its own.</li></ul></aside>
+<p>A scanner (GitHub secret scanning, gitleaks, TruffleHog) told you a key, token or password is in your repository&#39;s history. It&#39;s not in your current code, but it&#39;s in an old commit where anyone with the repo can find it.</p>
+<h2 id="step-1-rotate-the-secret">Step 1: rotate the secret<a class="anchor" href="#step-1-rotate-the-secret" aria-label="Link to this section">#</a></h2>
+<p>Make a new key at the provider and revoke the old one. GitHub&#39;s docs say to treat any committed secret as compromised. Once the old key is revoked, the copy in history can&#39;t be used, and for many teams that&#39;s enough. Clean the history (Step 3) when the data can&#39;t be rotated, like personal data, or when your policy requires it.</p>
+<h2 id="step-2-find-every-commit-that-has-it">Step 2: find every commit that has it<a class="anchor" href="#step-2-find-every-commit-that-has-it" aria-label="Link to this section">#</a></h2>
+<p>Search all branches for commits that added or removed the text:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">git <span class="hljs-built_in">log</span> -S<span class="hljs-string">&#x27;sk-live-1234abcd&#x27;</span> --all</code></pre></figure>
+<p>Add <code>-p</code> to see the changes, or search by pattern with <code>-G</code>:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">git <span class="hljs-built_in">log</span> -G<span class="hljs-string">&#x27;sk-live-[0-9a-z]+&#x27;</span> -p --all</code></pre></figure>
+<p>To see the history of one file:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">git <span class="hljs-built_in">log</span> -p --all -- config/settings.py</code></pre></figure>
+<p>Note every file the secret appears in. You&#39;ll need the secret text itself (or a pattern) for the next step.</p>
+<h2 id="step-3-remove-it-from-history">Step 3: remove it from history<a class="anchor" href="#step-3-remove-it-from-history" aria-label="Link to this section">#</a></h2>
+<h3 id="with-git-filter-repo-githubs-recommended-way">With git-filter-repo (GitHub&#39;s recommended way)<a class="anchor" href="#with-git-filter-repo-githubs-recommended-way" aria-label="Link to this section">#</a></h3>
+<p>Make a text file <strong>outside the repo</strong>, for example <code>../passwords.txt</code>, with one secret per line:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Code</span></figcaption><pre><code class="hljs">sk-live-1234abcd
+regex:ghp_[A-Za-z0-9]{36}</code></pre></figure>
+<p>Each line is matched as plain text unless it starts with <code>regex:</code> or <code>glob:</code>. Matches are replaced with <code>***REMOVED***</code>, or with your own text if you end the line with <code>==&gt;new text</code>.</p>
+<p>Then, in a <strong>fresh clone</strong> (the command can discard local work that isn&#39;t pushed):</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">git-filter-repo --sensitive-data-removal --replace-text ../passwords.txt</code></pre></figure>
+<p>This changes text files only. If the secret is a whole file, remove the file instead:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">git-filter-repo --sensitive-data-removal --invert-paths --path path/to/secret-file</code></pre></figure>
+<p>Check it&#39;s gone, then force-push every branch and tag:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">git <span class="hljs-built_in">log</span> -S<span class="hljs-string">&#x27;sk-live-1234abcd&#x27;</span> --all     <span class="hljs-comment"># should print nothing</span>
+git push --force --mirror origin</code></pre></figure>
+<p>Errors about <code>refs/pull/</code> are expected. You need git-filter-repo 2.47 or later for <code>--sensitive-data-removal</code>.</p>
+<h3 id="with-bfg-repo-cleaner">With BFG Repo-Cleaner<a class="anchor" href="#with-bfg-repo-cleaner" aria-label="Link to this section">#</a></h3>
+<p>BFG is an older, Java-based alternative:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs">git <span class="hljs-built_in">clone</span> --mirror https://github.com/you/your-repo.git
+java -jar bfg.jar --replace-text passwords.txt your-repo.git
+<span class="hljs-built_in">cd</span> your-repo.git
+git reflog expire --expire=now --all &amp;&amp; git gc --prune=now --aggressive
+git push</code></pre></figure>
+<p>By default BFG <strong>doesn&#39;t change your latest commit</strong>, so remove the secret from your current code and commit that first.</p>
+<h2 id="step-4-tell-everyone-and-tidy-up">Step 4: tell everyone and tidy up<a class="anchor" href="#step-4-tell-everyone-and-tidy-up" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Collaborators must clone again.</strong> An old clone can bring the secret back the moment someone pushes or merges. If they keep a clone, the filter-repo manual says to delete all tags and run <code>git fetch --prune --tags</code>, then rebase (not merge) old branches.</li>
+<li><strong>Forks and copies</strong> keep the old history. You can&#39;t change them, which is why rotating comes first.</li>
+<li><strong>Commit IDs change</strong>, so links to old commits break and signatures are removed. Merge or close open pull requests first.</li>
+</ul>
+<h2 id="step-5-close-the-github-alert">Step 5: close the GitHub alert<a class="anchor" href="#step-5-close-the-github-alert" aria-label="Link to this section">#</a></h2>
+<p>Secret scanning alerts <strong>don&#39;t close by themselves</strong> when the secret is removed. Go to the repository&#39;s <strong>Security</strong> tab (called <strong>Security and quality</strong> on some accounts) → <strong>Secret scanning</strong> → open the alert → <strong>Close as</strong> → pick the reason that fits (for a rotated key, revoked) → <strong>Close alert</strong>.</p>
+<h2 id="check-it-worked">Check it worked<a class="anchor" href="#check-it-worked" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The old key fails at the provider.</li>
+<li><code>git log -S&#39;the-secret&#39; --all</code> prints nothing.</li>
+<li>The alert shows as closed.</li>
+</ul>
+<h2 id="faq">FAQ<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<h3 id="is-it-enough-to-delete-the-secret-in-a-new-commit">Is it enough to delete the secret in a new commit?<a class="anchor" href="#is-it-enough-to-delete-the-secret-in-a-new-commit" aria-label="Link to this section">#</a></h3>
+<p>No. The old commits still contain it. A new commit fixes your current code only.</p>
+<h3 id="do-i-have-to-rewrite-history">Do I have to rewrite history?<a class="anchor" href="#do-i-have-to-rewrite-history" aria-label="Link to this section">#</a></h3>
+<p>If the secret is revoked, usually not. A dead key in old commits can&#39;t be used. Rewrite when the data can&#39;t be changed or your company requires a clean history.</p>
+<h3 id="how-do-i-stop-it-happening-again">How do I stop it happening again?<a class="anchor" href="#how-do-i-stop-it-happening-again" aria-label="Link to this section">#</a></h3>
+<p>Keep secrets in a git-ignored <code>.env</code> (see <a href="/blog/pushed-env-to-github/">pushed your .env to GitHub?</a>), turn on GitHub push protection (<a href="/fix/gh013-push-cannot-contain-secrets/">what to do when it blocks you</a>), and check diffs with our <a href="/tools/secret-leak-checker/">secret leak checker</a> before you commit.</p>
+<p><em>Sources: <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" rel="noopener">GitHub Docs: removing sensitive data from a repository</a>, <a href="https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/resolving-alerts" rel="noopener">GitHub Docs: resolving secret scanning alerts</a>, <a href="https://docs.github.com/en/rest/secret-scanning/secret-scanning" rel="noopener">GitHub REST API: secret scanning</a>, <a href="https://git-scm.com/docs/git-log" rel="noopener">git docs: git log</a>, <a href="https://github.com/newren/git-filter-repo/blob/main/Documentation/git-filter-repo.txt" rel="noopener">git-filter-repo manual</a>, <a href="https://rtyley.github.io/bfg-repo-cleaner/" rel="noopener">BFG Repo-Cleaner</a>. Checked December 19, 2026.</em></p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Secret%20Found%20in%20Git%20History%3A%20Find%20It%20and%20Remove%20It&amp;url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fsecret-in-git-history%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fsecret-in-git-history%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>Secret leak checker</strong><p>Paste code or a .env, or scan a whole folder: see which API keys and passwords would end up on GitHub, and where to revoke them. Nothing leaves your browser.</p></div><a class="btn btn-primary" href="/tools/secret-leak-checker/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">3 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#step-1-rotate-the-secret" data-id="step-1-rotate-the-secret">Step 1: rotate the secret</a></li><li><a href="#step-2-find-every-commit-that-has-it" data-id="step-2-find-every-commit-that-has-it">Step 2: find every commit that has it</a></li><li><a href="#step-3-remove-it-from-history" data-id="step-3-remove-it-from-history">Step 3: remove it from history</a></li><li><a href="#step-4-tell-everyone-and-tidy-up" data-id="step-4-tell-everyone-and-tidy-up">Step 4: tell everyone and tidy up</a></li><li><a href="#step-5-close-the-github-alert" data-id="step-5-close-the-github-alert">Step 5: close the GitHub alert</a></li><li><a href="#check-it-worked" data-id="check-it-worked">Check it worked</a></li><li><a href="#faq" data-id="faq">FAQ</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/fix/">All fixes →</a></div><div class="cards"><a class="card post-card next" href="/fix/claude-code-mcp-timeout/" data-slug="claude-code-mcp-timeout"><div class="post-art" aria-hidden="true"><span>⏱️</span><small>mcp.json</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix Claude Code MCP &quot;Connection timed out at startup&quot;</h3><p>Your MCP server takes too long to start in Claude Code. Raise MCP_TIMEOUT (default 30s), and the other MCP limits: tool calls, idle calls, HTTP requests.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/claude-code-prompt-is-too-long/" data-slug="claude-code-prompt-is-too-long"><div class="post-art" aria-hidden="true"><span>📏</span><small>1,234 tokens</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix Claude Code &quot;Prompt is too long&quot; (Context Limit Reached)</h3><p>Claude Code says Prompt is too long or Context limit reached? See what is filling the context window and clear it with /compact, /context and /mcp.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/claude-code-usage-limit/" data-slug="claude-code-usage-limit"><div class="post-art" aria-hidden="true"><span>🚦</span><small>▓▓▓░░ 55%</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix Claude Code &quot;You've hit your session limit&quot;</h3><p>Claude Code says you hit your session, weekly, Opus or Sonnet limit, or shows a 429 error? What each one means and what actually helps, per the official docs.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/ai-image-checker/">AI image checker</a><a href="/tools/qr-code-scam-checker/">QR scam checker</a><a href="/tools/invisible-character-detector/">Hidden character finder</a><a href="/tools/which-ai-subscription/">AI subscription picker</a><a href="/tools/screenshot-beautifier/">Screenshot beautifier</a><a href="/tools/ai-token-counter/">Token counter</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxurj36r"></script>
+<script type="module" src="/assets/chat.js?v=mxurj36r"></script>
+<script type="module" src="/assets/blog.js?v=mxurj36r"></script>
+</body>
+</html>

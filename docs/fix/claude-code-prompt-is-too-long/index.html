@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Fix Claude Code &quot;Prompt is too long&quot; (Context Limit Reached)</title>
+<meta name="description" content="Claude Code says Prompt is too long or Context limit reached? See what is filling the context window and clear it with /compact, /context and /mcp.">
+<link rel="canonical" href="https://bytebuddydev.com/fix/claude-code-prompt-is-too-long/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fix Claude Code &quot;Prompt is too long&quot; (Context Limit Reached)">
+<meta property="og:description" content="Claude Code says Prompt is too long or Context limit reached? See what is filling the context window and clear it with /compact, /context and /mcp.">
+<meta property="og:url" content="https://bytebuddydev.com/fix/claude-code-prompt-is-too-long/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxurj36r">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Fixes","item":"https://bytebuddydev.com/fix/"},{"@type":"ListItem","position":3,"name":"Fix Claude Code \"Prompt is too long\" (Context Limit Reached)","item":"https://bytebuddydev.com/fix/claude-code-prompt-is-too-long/"}]},{"@type":"TechArticle","headline":"Fix Claude Code \"Prompt is too long\" (Context Limit Reached)","description":"Claude Code says Prompt is too long or Context limit reached? See what is filling the context window and clear it with /compact, /context and /mcp.","datePublished":"2026-12-19","dateModified":"2026-12-19","url":"https://bytebuddydev.com/fix/claude-code-prompt-is-too-long/","mainEntityOfPage":"https://bytebuddydev.com/fix/claude-code-prompt-is-too-long/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/fix/">Fixes</a> / Fix Claude Code &quot;Prompt is too long&quot; (Context Limit Reached)</nav>
+<span class="eyebrow">📏 Fix</span>
+<h1>Fix Claude Code &quot;Prompt is too long&quot; (Context Limit Reached)</h1>
+<p class="lead">Claude Code says Prompt is too long or Context limit reached? See what is filling the context window and clear it with /compact, /context and /mcp.</p>
+<div class="fix-err"><span class="fix-err-k">The error</span><code>Prompt is too long</code><small>Claude Code (terminal, IDE, -p mode) · Claude API (400 invalid_request_error)</small></div>
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-19">December 19, 2026</time> · 3 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>📏</span><small>1,234 tokens</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="claude-code-prompt-is-too-long" data-minutes="3" data-total="9">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>The conversation is bigger than the model&#39;s <strong>context window</strong>: the most it can read at once.</li><li>First try <code>/compact</code>. If it says there&#39;s nothing to compact, use <code>/clear</code> and resend with less pasted text.</li><li><code>/context</code> shows what&#39;s filling the space: often MCP tools, a huge CLAUDE.md or one giant paste.</li><li><code>/mcp disable &lt;name&gt;</code> drops tools you aren&#39;t using.</li><li>If it keeps happening, check auto-compact is on in <code>/config</code>.</li></ul></aside>
+<p>Every AI model has a <strong>context window</strong>: the most text it can read at once, measured in tokens. Claude Code sends the whole conversation each time, plus its instructions, your CLAUDE.md files and the descriptions of every MCP tool. When all that is bigger than the window, you see:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Code</span></figcaption><pre><code class="hljs">Prompt is too long</code></pre></figure>
+<p>In an interactive session it usually looks like this:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Code</span></figcaption><pre><code class="hljs">Context limit reached · /compact or /clear to continue</code></pre></figure>
+<p>Other versions of the same problem:</p>
+<ul>
+<li><code>Prompt is too long · automatic compaction failed: ...</code></li>
+<li><code>Prompt is too long · this conversation is a single exchange and cannot be compacted</code>: one message is too big by itself.</li>
+<li>On Amazon Bedrock: <code>Input is too long for requested model.</code></li>
+<li>On the Claude API directly: a <code>400 invalid_request_error</code> saying the prompt is too long.</li>
+</ul>
+<h2 id="fixes-in-order">Fixes, in order<a class="anchor" href="#fixes-in-order" aria-label="Link to this section">#</a></h2>
+<h3 id="1-compact-the-conversation">1. Compact the conversation<a class="anchor" href="#1-compact-the-conversation" aria-label="Link to this section">#</a></h3>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Code</span></figcaption><pre><code class="hljs">/compact</code></pre></figure>
+<p>This replaces earlier turns with a summary and keeps going. You can tell it what to keep: <code>/compact keep the database schema and the failing test</code>.</p>
+<p>If it answers <code>Not enough messages to compact.</code>, the problem is one huge message. Run <code>/clear</code> and send it again with less pasted text, a smaller file or a smaller image.</p>
+<h3 id="2-see-whats-using-the-space">2. See what&#39;s using the space<a class="anchor" href="#2-see-whats-using-the-space" aria-label="Link to this section">#</a></h3>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Code</span></figcaption><pre><code class="hljs">/context</code></pre></figure>
+<p>This shows how much of the window each part takes. If it&#39;s over the limit, it says by how much, for example <code>Context exceeds the 200k-token limit by 94k tokens</code>. Look for:</p>
+<ul>
+<li><strong>MCP tools.</strong> Every connected MCP server adds its tool descriptions to every request. Turn off the ones you&#39;re not using with <code>/mcp disable &lt;name&gt;</code>.</li>
+<li><strong>A big CLAUDE.md.</strong> Trim it, or move instructions that only matter for some folders into path-scoped rules.</li>
+<li><strong>A giant paste or file.</strong> Logs, data files and minified code are full of tokens.</li>
+</ul>
+<p>Want to know how big something is before you paste it? Our <a href="/tools/ai-token-counter/">token counter</a> shows the count in your browser.</p>
+<h3 id="3-turn-auto-compact-back-on">3. Turn auto-compact back on<a class="anchor" href="#3-turn-auto-compact-back-on" aria-label="Link to this section">#</a></h3>
+<p>Claude Code normally compacts by itself before the window fills. If you see <code>auto-compact is off</code> in the message, turn it on in <code>/config</code>, or remove <code>DISABLE_AUTO_COMPACT</code> from your environment. <code>/autocompact</code> sets when it kicks in.</p>
+<h3 id="4-go-back-before-the-big-message">4. Go back before the big message<a class="anchor" href="#4-go-back-before-the-big-message" aria-label="Link to this section">#</a></h3>
+<p>Press <strong>Esc twice</strong> with an empty input (or run <code>/rewind</code>) to go back to an earlier point in the conversation, before the paste that filled it up.</p>
+<h3 id="5-read-big-files-in-pieces">5. Read big files in pieces<a class="anchor" href="#5-read-big-files-in-pieces" aria-label="Link to this section">#</a></h3>
+<p>Ask Claude to read a large file in line ranges, or hand the job to a subagent: a subagent reads the file in its own context and reports back only what matters.</p>
+<h3 id="6-large-output-from-an-mcp-tool">6. Large output from an MCP tool<a class="anchor" href="#6-large-output-from-an-mcp-tool" aria-label="Link to this section">#</a></h3>
+<p>Claude Code limits MCP tool output to 25,000 tokens by default. You can raise it for one session:</p>
+<figure class="code"><figcaption><span class="dots" aria-hidden="true"></span><span class="lang">Terminal</span></figcaption><pre><code class="hljs"><span class="hljs-built_in">export</span> MAX_MCP_OUTPUT_TOKENS=50000
+claude</code></pre></figure>
+<p>Raising it means each big result takes more of your window, so only do this if you need the full output. More in <a href="/fix/mcp-output-too-large/">MCP output too large</a>.</p>
+<h2 id="check-it-worked">Check it worked<a class="anchor" href="#check-it-worked" aria-label="Link to this section">#</a></h2>
+<p>Run <code>/context</code>: the &quot;exceeds&quot; warning should be gone. Send your next message. If it goes through, you&#39;re set.</p>
+<h2 id="faq">FAQ<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<h3 id="whats-claude-codes-context-window">What&#39;s Claude Code&#39;s context window?<a class="anchor" href="#whats-claude-codes-context-window" aria-label="Link to this section">#</a></h3>
+<p>It depends on the model and your plan. <code>/context</code> shows the limit for your current session. Some models have 1M-token versions, but on some plans they need usage credits.</p>
+<h3 id="does-compact-lose-my-work">Does /compact lose my work?<a class="anchor" href="#does-compact-lose-my-work" aria-label="Link to this section">#</a></h3>
+<p>Your files are untouched. Only the conversation history is summarized, so small details from early on may be dropped. Tell <code>/compact</code> what to keep.</p>
+<h3 id="whats-the-difference-between-compact-and-clear">What&#39;s the difference between /compact and /clear?<a class="anchor" href="#whats-the-difference-between-compact-and-clear" aria-label="Link to this section">#</a></h3>
+<p><code>/compact</code> keeps a summary and carries on. <code>/clear</code> starts an empty conversation in the same project.</p>
+<p><em>Sources: <a href="https://code.claude.com/docs/en/errors" rel="noopener">Claude Code docs: errors (prompt is too long)</a>, <a href="https://code.claude.com/docs/en/commands" rel="noopener">Claude Code docs: commands</a>, <a href="https://code.claude.com/docs/en/mcp" rel="noopener">Claude Code docs: MCP</a>, <a href="https://code.claude.com/docs/en/troubleshooting" rel="noopener">Claude Code docs: troubleshooting</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" rel="noopener">Claude API: context windows</a>. Checked December 19, 2026.</em></p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=Fix%20Claude%20Code%20%22Prompt%20is%20too%20long%22%20(Context%20Limit%20Reached)&amp;url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fclaude-code-prompt-is-too-long%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Ffix%2Fclaude-code-prompt-is-too-long%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>AI token counter</strong><p>Paste text or drop a file to count tokens: exact for GPT models, estimates for Claude and Gemini, and what it costs on each model. See every token.</p></div><a class="btn btn-primary" href="/tools/ai-token-counter/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">3 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#fixes-in-order" data-id="fixes-in-order">Fixes, in order</a></li><li><a href="#check-it-worked" data-id="check-it-worked">Check it worked</a></li><li><a href="#faq" data-id="faq">FAQ</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/fix/">All fixes →</a></div><div class="cards"><a class="card post-card next" href="/fix/claude-code-usage-limit/" data-slug="claude-code-usage-limit"><div class="post-art" aria-hidden="true"><span>🚦</span><small>▓▓▓░░ 55%</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix Claude Code &quot;You've hit your session limit&quot;</h3><p>Claude Code says you hit your session, weekly, Opus or Sonnet limit, or shows a 429 error? What each one means and what actually helps, per the official docs.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/claude-command-not-found/" data-slug="claude-command-not-found"><div class="post-art" aria-hidden="true"><span>🔎</span><small>hooks</small></div><div class="body"><span class="tag">2 min read</span><h3>Fix &quot;claude: command not found&quot; (Claude Code on Mac, Linux, Windows)</h3><p>Installed Claude Code but the terminal says claude: command not found or 'claude' is not recognized? Add ~/.local/bin to PATH on Mac, Linux and Windows.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/fix/gh013-push-cannot-contain-secrets/" data-slug="gh013-push-cannot-contain-secrets"><div class="post-art" aria-hidden="true"><span>🛑</span><small>.env</small></div><div class="body"><span class="tag">3 min read</span><h3>Fix GH013 &quot;Push cannot contain secrets&quot; (GitHub Push Protection)</h3><p>git push blocked with GH013 Repository rule violations or Push cannot contain secrets? Remove the secret from your commits, or allow it if it is safe.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/ai-image-checker/">AI image checker</a><a href="/tools/qr-code-scam-checker/">QR scam checker</a><a href="/tools/invisible-character-detector/">Hidden character finder</a><a href="/tools/which-ai-subscription/">AI subscription picker</a><a href="/tools/screenshot-beautifier/">Screenshot beautifier</a><a href="/tools/ai-token-counter/">Token counter</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxurj36r"></script>
+<script type="module" src="/assets/chat.js?v=mxurj36r"></script>
+<script type="module" src="/assets/blog.js?v=mxurj36r"></script>
+</body>
+</html>

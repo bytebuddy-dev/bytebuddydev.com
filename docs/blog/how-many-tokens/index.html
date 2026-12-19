@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How Many Tokens Is My Prompt? Real Counts, Rules of Thumb and Costs</title>
+<meta name="description" content="How many tokens is 1,000 words, a page of JSON or an emoji? Real counts from GPT's tokenizer, how Claude and Gemini differ, and 6 ways to use fewer tokens.">
+<link rel="canonical" href="https://bytebuddydev.com/blog/how-many-tokens/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Many Tokens Is My Prompt? Real Counts, Rules of Thumb and Costs">
+<meta property="og:description" content="How many tokens is 1,000 words, a page of JSON or an emoji? Real counts from GPT's tokenizer, how Claude and Gemini differ, and 6 ways to use fewer tokens.">
+<meta property="og:url" content="https://bytebuddydev.com/blog/how-many-tokens/">
+<meta property="og:image" content="https://bytebuddydev.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=mxurj36r">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://bytebuddydev.com/blog/"},{"@type":"ListItem","position":3,"name":"How Many Tokens Is My Prompt? Real Counts, Rules of Thumb and Costs","item":"https://bytebuddydev.com/blog/how-many-tokens/"}]},{"@type":"BlogPosting","headline":"How Many Tokens Is My Prompt? Real Counts, Rules of Thumb and Costs","description":"How many tokens is 1,000 words, a page of JSON or an emoji? Real counts from GPT's tokenizer, how Claude and Gemini differ, and 6 ways to use fewer tokens.","datePublished":"2026-12-19","dateModified":"2026-12-19","url":"https://bytebuddydev.com/blog/how-many-tokens/","mainEntityOfPage":"https://bytebuddydev.com/blog/how-many-tokens/","image":"https://bytebuddydev.com/img/og.jpg","author":{"@id":"https://bytebuddydev.com/#org"},"publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap post-hero">
+<div><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / How Many Tokens Is My Prompt? Real Counts, Rules of Thumb and Costs</nav>
+<span class="eyebrow">🔢 Guide</span>
+<h1>How Many Tokens Is My Prompt? Real Counts, Rules of Thumb and Costs</h1>
+<p class="lead">How many tokens is 1,000 words, a page of JSON or an emoji? Real counts from GPT's tokenizer, how Claude and Gemini differ, and 6 ways to use fewer tokens.</p>
+
+<div class="byline"><img src="/img/icon-192.png" alt="" width="40" height="40"><div><strong>Byte Buddy</strong><span><time datetime="2026-12-19">December 19, 2026</time> · 4 min read</span></div><span class="checked">✓ Checked against the official docs</span></div>
+</div>
+<div class="post-art" aria-hidden="true"><span>🔢</span><small>1,234 tokens</small></div>
+</div>
+<div class="wrap post-layout">
+<article class="post" id="post" data-slug="how-many-tokens" data-minutes="4" data-total="17">
+<aside class="tldr" aria-label="Key points"><p class="tldr-h">⚡ The 30-second version</p><ul><li>Rule of thumb for English on GPT models: <strong>1 token is about 4 characters or 3/4 of a word</strong>, so 1,000 words is about 1,300 tokens.</li><li>Real text varies: the Gettysburg Address is about 270 words and <strong>317 tokens</strong>. The same data is <strong>106 tokens as pretty JSON, 58 minified and 37 as CSV</strong>.</li><li>Claude&#39;s current models use roughly <strong>15 to 50% more tokens</strong> for the same text, so compare costs, not prices per million.</li><li>For an exact count, paste your text into our <a href="/tools/ai-token-counter/">token counter</a>.</li></ul></aside>
+<p>AI models read and write <strong>tokens</strong>, not words. You pay per token, your context window is measured in tokens, and many usage limits count them too. So &quot;how many tokens is this?&quot; is really &quot;how much will this cost, and will it fit?&quot;</p>
+<p>Here are real numbers, all counted with <code>o200k_base</code>, the tokenizer GPT-4o and later GPT models use. You can check any of them in our <a href="/tools/ai-token-counter/">AI token counter</a>.</p>
+<h2 id="the-quick-answer">The quick answer<a class="anchor" href="#the-quick-answer" aria-label="Link to this section">#</a></h2>
+<p>OpenAI&#39;s rule of thumb for English:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Tokens (about)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 token</td>
+<td>4 characters, or 3/4 of a word</td>
+</tr>
+<tr>
+<td>1 short sentence</td>
+<td>15 to 25</td>
+</tr>
+<tr>
+<td>100 words</td>
+<td>130</td>
+</tr>
+<tr>
+<td>1,000 words (2 pages)</td>
+<td>1,300</td>
+</tr>
+<tr>
+<td>A 300-page novel</td>
+<td>130,000</td>
+</tr>
+</tbody></table>
+</div><p>The rule is on the safe side for plain prose. The Gettysburg Address is about 270 words and comes to <strong>317 tokens</strong>, about 1.15 tokens per word, not 1.33. Short, common words are cheap. Code, data and numbers are where counts climb.</p>
+<h2 id="small-things-that-surprised-us">Small things that surprised us<a class="anchor" href="#small-things-that-surprised-us" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Tokens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>the</code>, <code> the</code>, <code>The</code>, <code>THE</code></td>
+<td>1 each</td>
+</tr>
+<tr>
+<td><code>Hello world!</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>ChatGPT</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>antidisestablishmentarianism</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>1234567890</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>3.14159265358979</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>2026-12-19</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>A UUID (<code>550e8400-e29b-…</code>)</td>
+<td>18</td>
+</tr>
+<tr>
+<td>A full web address</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>😀</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>👨‍👩‍👧‍👦</code> (family emoji)</td>
+<td>11</td>
+</tr>
+</tbody></table>
+</div><p>Two things to notice:</p>
+<ul>
+<li><strong>A space usually rides along with the next word.</strong> <code> the</code> with its space is still one token, so spaces between words are almost free.</li>
+<li><strong>IDs, hashes and numbers are expensive.</strong> A UUID is 36 characters and 18 tokens. Logs full of IDs and timestamps fill a context window fast.</li>
+</ul>
+<p>The family emoji is 11 tokens because it&#39;s really four people emoji glued together with invisible joiner characters. Our <a href="/tools/invisible-character-detector/">invisible character detector</a> shows those hidden pieces.</p>
+<h2 id="same-data-four-formats">Same data, four formats<a class="anchor" href="#same-data-four-formats" aria-label="Link to this section">#</a></h2>
+<p>Two user records, the same information each time:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Tokens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JSON, indented with tabs</td>
+<td>121</td>
+</tr>
+<tr>
+<td>JSON, indented with 2 spaces</td>
+<td>106</td>
+</tr>
+<tr>
+<td>YAML</td>
+<td>69</td>
+</tr>
+<tr>
+<td>JSON, minified</td>
+<td>58</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>37</td>
+</tr>
+</tbody></table>
+</div><p>If you send a model lots of structured data, <strong>the format alone can nearly triple the bill</strong>. Minified JSON is a free win. CSV is cheapest for flat tables. YAML sits in the middle and is easier for people to read.</p>
+<h2 id="claude-and-gemini-count-differently">Claude and Gemini count differently<a class="anchor" href="#claude-and-gemini-count-differently" aria-label="Link to this section">#</a></h2>
+<p>Every company trains its own tokenizer, so the same text gives different counts:</p>
+<ul>
+<li><strong>Claude.</strong> Anthropic changed its tokenizer with Claude Opus 4.7. It said the same text can take up to about 35% more tokens than before, and <a href="https://openrouter.ai/blog/insights/opus-47-tokenizer-analysis/" rel="noopener">OpenRouter measured</a> 32 to 45% more. Our estimate for Claude&#39;s current models is the GPT count times about 1.3.</li>
+<li><strong>Gemini.</strong> <a href="https://ai.google.dev/gemini-api/docs/tokens" rel="noopener">Google&#39;s docs</a> say a token is about 4 characters, and 100 tokens is about 60 to 80 English words.</li>
+</ul>
+<p>Neither publishes its tokenizer, so any website showing an &quot;exact&quot; Claude count without calling Anthropic&#39;s API is guessing. For exact numbers, both offer a free counting API: Anthropic&#39;s <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">count_tokens</a> and Gemini&#39;s countTokens.</p>
+<p><strong>Why it matters:</strong> a model with a lower price per million tokens can still cost more if it needs more tokens for your text. Compare the cost of the same job. Our token counter shows that for every model side by side.</p>
+<h2 id="what-a-prompt-actually-costs">What a prompt actually costs<a class="anchor" href="#what-a-prompt-actually-costs" aria-label="Link to this section">#</a></h2>
+<p>Take a 1,000-word document, about 1,300 GPT tokens, sent once as input at December 2026 prices:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Cost to read it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-6 Luna</td>
+<td>$0.00013</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5</td>
+<td>about $0.00017</td>
+</tr>
+<tr>
+<td>GPT-6.2 Sol</td>
+<td>$0.0026</td>
+</tr>
+<tr>
+<td>Claude Sonnet 5.5</td>
+<td>about $0.0034</td>
+</tr>
+<tr>
+<td>Claude Opus 5.5</td>
+<td>about $0.0068</td>
+</tr>
+</tbody></table>
+</div><p>Tiny for one request. But a chatbot that sends that document with every message, to 2,000 users a day, sends it 60,000 times a month or more. That&#39;s where caching and smaller models matter. Our <a href="/tools/ai-api-cost-calculator/">AI API cost calculator</a> works out the monthly bill.</p>
+<h2 id="6-ways-to-use-fewer-tokens">6 ways to use fewer tokens<a class="anchor" href="#6-ways-to-use-fewer-tokens" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Send less history.</strong> Every request includes the whole conversation. Start fresh when the topic changes.</li>
+<li><strong>Send only what&#39;s needed.</strong> One function, not the whole file. The relevant rows, not the whole table.</li>
+<li><strong>Use compact formats.</strong> Minified JSON or CSV for data. Strip log lines you don&#39;t need.</li>
+<li><strong>Cache the parts that repeat.</strong> System prompts and reference documents can be cached, and cached tokens cost about 90 to 95% less.</li>
+<li><strong>Ask for shorter answers.</strong> Output tokens cost about 5 times as much as input tokens on most models.</li>
+<li><strong>Use small models for simple jobs.</strong> Sorting, tagging and short summaries rarely need the top model.</li>
+</ol>
+<h2 id="count-your-own-text">Count your own text<a class="anchor" href="#count-your-own-text" aria-label="Link to this section">#</a></h2>
+<p>Paste anything into the <a href="/tools/ai-token-counter/">AI token counter</a>: a prompt, an article, a file. You get the exact GPT count, estimates for Claude and Gemini, the cost on every model, and a view that colors each token so you can see how the model splits your text. It runs in your browser, so nothing is uploaded.</p>
+<p><em>Sources: <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" rel="noopener">OpenAI: what are tokens and how to count them</a>, <a href="https://ai.google.dev/gemini-api/docs/tokens" rel="noopener">Google: understand and count tokens</a>, <a href="https://openrouter.ai/blog/insights/opus-47-tokenizer-analysis/" rel="noopener">OpenRouter: Opus 4.7 tokenizer analysis</a>, <a href="https://simonwillison.net/2026/Apr/20/claude-token-counts/" rel="noopener">Simon Willison: Claude token counts</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">Anthropic: token counting</a>. Token counts measured with js-tiktoken (o200k_base) on December 19, 2026.</em></p>
+
+<section class="finish" id="finish" aria-labelledby="finish-h">
+<div class="finish-top"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><p class="finish-k" id="finish-k">The end</p><h2 id="finish-h">Worth keeping? Bookmark it.</h2></div></div>
+<p class="finish-p">We update this guide when the docs change, so the bookmark stays right. Press <kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd> to bookmark this page.</p>
+<div class="share-row"><a class="share-btn" href="https://x.com/intent/post?text=How%20Many%20Tokens%20Is%20My%20Prompt%3F%20Real%20Counts%2C%20Rules%20of%20Thumb%20and%20Costs&amp;url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fhow-many-tokens%2F" rel="noopener" target="_blank">Post on X</a><a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbytebuddydev.com%2Fblog%2Fhow-many-tokens%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button type="button" class="share-btn" data-copy-link>Copy link</button></div>
+<p class="finish-stat" id="finish-stat" hidden></p>
+</section>
+<div class="tool-cta"><div><span class="kicker">Try it yourself</span><strong>AI token counter</strong><p>Paste text or drop a file to count tokens: exact for GPT models, estimates for Claude and Gemini, and what it costs on each model. See every token.</p></div><a class="btn btn-primary" href="/tools/ai-token-counter/">Open the free tool →</a></div>
+</article>
+<aside class="post-side" aria-label="On this page">
+<nav class="toc" id="toc">
+<p class="toc-h">On this page <span class="toc-left" id="toc-left">4 min</span></p>
+<div class="read-tools" role="group" aria-label="Reading settings"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Bigger text">A+</button><button type="button" data-focus aria-pressed="false" title="Hide everything but the text">Focus mode</button></div>
+<ol><li><a href="#the-quick-answer" data-id="the-quick-answer">The quick answer</a></li><li><a href="#small-things-that-surprised-us" data-id="small-things-that-surprised-us">Small things that surprised us</a></li><li><a href="#same-data-four-formats" data-id="same-data-four-formats">Same data, four formats</a></li><li><a href="#claude-and-gemini-count-differently" data-id="claude-and-gemini-count-differently">Claude and Gemini count differently</a></li><li><a href="#what-a-prompt-actually-costs" data-id="what-a-prompt-actually-costs">What a prompt actually costs</a></li><li><a href="#6-ways-to-use-fewer-tokens" data-id="6-ways-to-use-fewer-tokens">6 ways to use fewer tokens</a></li><li><a href="#count-your-own-text" data-id="count-your-own-text">Count your own text</a></li><li><a href="#finish" data-id="finish">The end</a></li></ol>
+</nav>
+</aside>
+</div>
+<section class="wrap keep-reading"><div class="section-head"><div><span class="kicker">Keep reading</span><h2 id="up-next">Up next</h2></div><a href="/blog/">All guides →</a></div><div class="cards"><a class="card post-card next" href="/blog/how-to-tell-if-image-is-ai/" data-slug="how-to-tell-if-image-is-ai"><div class="post-art" aria-hidden="true"><span>🕵️</span><small>🤖 or 📷?</small></div><div class="body"><span class="tag">4 min read</span><h3>How to Tell If an Image Is AI-Generated: 6 Checks That Work in 2026</h3><p>Is that photo real? 6 checks, from the label hidden in the file to Google's SynthID test, what each can prove, and a 2-minute routine for viral images.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/chatgpt-plus-vs-claude-pro-vs-gemini/" data-slug="chatgpt-plus-vs-claude-pro-vs-gemini"><div class="post-art" aria-hidden="true"><span>💳</span><small>$0 · $20 · $200</small></div><div class="body"><span class="tag">4 min read</span><h3>ChatGPT Plus vs Claude Pro vs Google AI Pro: Which $20 Plan to Pay For</h3><p>All three cost about $20 a month. What each one actually gives you, who should pick which, and when a cheaper $5–$10 plan or the free tier is enough.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a><a class="card post-card" href="/blog/make-screenshots-look-good/" data-slug="make-screenshots-look-good"><div class="post-art" aria-hidden="true"><span>✨</span><small>🖼️ → ✨</small></div><div class="body"><span class="tag">3 min read</span><h3>How to Make Screenshots Look Professional (Free, in One Minute)</h3><p>Take a clean screenshot on any device, crop it, add a background and frame, and size it for X, Instagram or YouTube. Free, no app, no watermark.</p><span class="go">Read it →</span></div><span class="read-meter" aria-hidden="true"></span></a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">Free tools</p><nav aria-label="Tools"><a href="/tools/skill-md-generator/">SKILL.md generator</a><a href="/tools/agents-md-generator/">AGENTS.md generator</a><a href="/tools/mcp-config-generator/">MCP config generator</a><a href="/tools/claude-code-hooks-generator/">Claude Code hooks generator</a><a href="/tools/secret-leak-checker/">Secret leak checker</a><a href="/tools/cursor-rules-converter/">Rules converter</a><a href="/tools/llms-txt-generator/">llms.txt generator</a><a href="/tools/ai-api-cost-calculator/">AI cost calculator</a><a href="/tools/claude-code-statusline-generator/">Statusline generator</a><a href="/tools/ai-image-checker/">AI image checker</a><a href="/tools/qr-code-scam-checker/">QR scam checker</a><a href="/tools/invisible-character-detector/">Hidden character finder</a><a href="/tools/which-ai-subscription/">AI subscription picker</a><a href="/tools/screenshot-beautifier/">Screenshot beautifier</a><a href="/tools/ai-token-counter/">Token counter</a><a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=mxurj36r"></script>
+<script type="module" src="/assets/chat.js?v=mxurj36r"></script>
+<script type="module" src="/assets/blog.js?v=mxurj36r"></script>
+</body>
+</html>
