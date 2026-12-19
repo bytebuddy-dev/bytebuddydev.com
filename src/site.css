@@ -1466,3 +1466,4 @@ main section.tsec { padding: 6px 0 0; scroll-margin-top: 140px; }
 .qg-test.ok { color: #2ea043; }
 .qg-test.bad { color: #e5534b; }
 .qg-warn { margin: 8px 0 0; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 170, 0, 0.12); border: 1px solid rgba(255, 170, 0, 0.35); }
+.site-footer a.foot-all { font-weight: 700; color: var(--ink); }

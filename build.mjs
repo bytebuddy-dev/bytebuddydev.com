@@ -151,7 +151,7 @@ ${body}
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
-<div><p class="foot-h">Free tools</p><nav aria-label="Tools">${TOOLS.map((t) => `<a href="${t.url}">${esc(t.short)}</a>`).join('')}<a href="/tools/">All tools</a></nav></div>
+<div><p class="foot-h">New free tools</p><nav aria-label="Tools">${toolsSorted.slice(0, 6).map((t) => `<a href="${t.url}">${esc(t.short)}</a>`).join('')}<a href="/tools/" class="foot-all">All ${TOOLS.length} tools →</a></nav></div>
 <div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
 <div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="${SOCIAL.youtube}" rel="noopener">YouTube</a><a href="${SOCIAL.github}" rel="noopener">GitHub</a></nav></div>
 </div>
