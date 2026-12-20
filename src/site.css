@@ -1469,3 +1469,11 @@ main section.tsec { padding: 6px 0 0; scroll-margin-top: 140px; }
 .qg-test.bad { color: #e5534b; }
 .qg-warn { margin: 8px 0 0; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 170, 0, 0.12); border: 1px solid rgba(255, 170, 0, 0.35); }
 .site-footer a.foot-all { font-weight: 700; color: var(--ink); }
+.nf-top { list-style: none; counter-reset: nf; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nf-top li { counter-increment: nf; display: flex; align-items: baseline; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.nf-top li::before { content: counter(nf); font: 800 18px var(--heading); color: var(--ink); min-width: 1ch; }
+.nf-top li:first-child { border-color: var(--yellow); }
+.nf-top span { flex: 1; font-weight: 700; overflow-wrap: anywhere; }
+.nf-top small, .nf-movies { color: var(--muted); }
+.nf-movies { margin: 0; padding-left: 20px; line-height: 1.7; }
+.nf-head h2 span { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }

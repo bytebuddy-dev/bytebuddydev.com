@@ -2,6 +2,7 @@
 // Pure functions, no DOM: tested with Node. Parsing of the many export formats (iPhone/Android, 12/24-hour,
 // day-first/month-first, every date separator) is done by whatsapp-chat-parser (MIT).
 import { parseString } from 'whatsapp-chat-parser';
+import { zipEntries, zipText } from './unzip.js';
 
 const MEDIA = /^(?:<Media omitted>|<attached: [^>]+>|(?:image|video|audio|sticker|GIF|document|Contact card) omitted|[\w-]+\.\w{2,5} \(file attached\))$/i;
 const DELETED = /^(?:This message was deleted\.?|You deleted this message\.?|Ce message a été supprimé|Mensaje eliminado|Se eliminó este mensaje\.?)$/i;
@@ -214,36 +215,9 @@ export function duration(ms) {
 // ---------------------------------------------------------------- zip (iPhone exports are always a .zip)
 /** Find the chat text inside a WhatsApp .zip export. Returns a string, or null if there's no .txt inside. */
 export async function textFromZip(buf) {
-  const b = new Uint8Array(buf);
-  const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
-  let eocd = -1;
-  for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-  if (eocd < 0) throw new Error('not a zip');
-  const count = v.getUint16(eocd + 10, true);
-  let p = v.getUint32(eocd + 16, true);
-  const entries = [];
-  const dec = new TextDecoder();
-  for (let i = 0; i < count && p + 46 <= b.length && v.getUint32(p, true) === 0x02014b50; i++) {
-    const method = v.getUint16(p + 10, true);
-    const size = v.getUint32(p + 20, true);
-    const nameLen = v.getUint16(p + 28, true);
-    const extra = v.getUint16(p + 30, true);
-    const comment = v.getUint16(p + 32, true);
-    const local = v.getUint32(p + 42, true);
-    const name = dec.decode(b.subarray(p + 46, p + 46 + nameLen));
-    entries.push({ name, method, size, local });
-    p += 46 + nameLen + extra + comment;
-  }
-  const txt = entries.filter((e) => /\.txt$/i.test(e.name) && !/(^|\/)__MACOSX\//.test(e.name));
+  const txt = zipEntries(buf).filter((e) => /\.txt$/i.test(e.name));
   const e = txt.find((x) => /(^|\/)_chat\.txt$/i.test(x.name)) || txt.sort((a, c) => c.size - a.size)[0];
-  if (!e) return null;
-  const lp = e.local;
-  const start = lp + 30 + v.getUint16(lp + 26, true) + v.getUint16(lp + 28, true);
-  const data = b.subarray(start, start + e.size);
-  if (e.method === 0) return dec.decode(data);
-  if (e.method !== 8) throw new Error('unsupported zip compression');
-  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-  return dec.decode(await new Response(stream).arrayBuffer());
+  return e ? zipText(buf, e) : null;
 }
 
 // ---------------------------------------------------------------- sample chat for the "Try a sample" button

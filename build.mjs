@@ -319,6 +319,13 @@ const TOOLS = [
     art: ['🎁 Your 2026, wrapped', 'WhatsApp Wrapped'],
   },
   {
+    url: '/tools/netflix-wrapped/',
+    name: 'Netflix Wrapped 2026',
+    short: 'Netflix Wrapped',
+    blurb: 'Your year on Netflix: top shows, biggest binge, hours watched and your viewer type, on a card to share. Your watch history is never uploaded.',
+    art: ['🍿 The Binger', 'Netflix Wrapped'],
+  },
+  {
     url: '/tools/qr-code-generator/',
     name: 'QR code generator',
     short: 'QR code generator',
@@ -334,6 +341,7 @@ const SHIPPED = [
   ['2026-12-20', 'QR code generator: static codes that never expire', '/tools/qr-code-generator/', 'Tool'],
   ['2026-12-20', 'WhatsApp chat analyzer: who texts more, reply times, awards', '/tools/whatsapp-chat-analyzer/', 'Tool'],
   ['2026-12-20', 'WhatsApp Wrapped 2026: your chat\'s year in review', '/tools/whatsapp-wrapped/', 'Tool'],
+  ['2026-12-20', 'Netflix Wrapped 2026: top shows, biggest binge, hours watched', '/tools/netflix-wrapped/', 'Tool'],
   ['2026-12-19', 'Fixes: GH013 push blocked by a secret, and secret found in git history', '/fix/gh013-push-cannot-contain-secrets/', 'Guides'],
   ['2026-12-19', 'Fixes: 3 Claude Code errors (usage limit, Prompt is too long, command not found)', '/fix/claude-code-usage-limit/', 'Guides'],
   ['2026-12-19', 'Guide: How many tokens is my prompt? Real counts and costs', '/blog/how-many-tokens/', 'Guide'],
@@ -636,6 +644,7 @@ const TOOL_META = {
   '/tools/qr-code-generator/': ['everyone', '🔳', '2026-12-20'],
   '/tools/whatsapp-chat-analyzer/': ['everyone', '💬', '2026-12-20'],
   '/tools/whatsapp-wrapped/': ['everyone', '🎁', '2026-12-20'],
+  '/tools/netflix-wrapped/': ['everyone', '🍿', '2026-12-20'],
   '/tools/ai-token-counter/': ['everyone', '🔢', '2026-12-19'],
   '/tools/screenshot-beautifier/': ['everyone', '✨', '2026-12-19'],
   '/tools/which-ai-subscription/': ['everyone', '💳', '2026-12-19'],
@@ -2807,10 +2816,112 @@ ${WA_TOOL(WW_YEAR)}
 <li><strong>Want every stat?</strong> The full <a href="/tools/whatsapp-chat-analyzer/">WhatsApp chat analyzer</a> shows the same tool for all time by default.</li>
 </ul>
 
-<p class="meta">WhatsApp is a trademark of WhatsApp LLC. This free tool is not made by or affiliated with WhatsApp or Meta. Sources: <a href="https://faq.whatsapp.com/1180414079177245/" rel="noopener">WhatsApp Help Center: how to export your chat history</a>. More free tools: <a href="/tools/qr-code-generator/">QR code generator</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
+<p class="meta">WhatsApp is a trademark of WhatsApp LLC. This free tool is not made by or affiliated with WhatsApp or Meta. Sources: <a href="https://faq.whatsapp.com/1180414079177245/" rel="noopener">WhatsApp Help Center: how to export your chat history</a>. More year-end fun: <a href="/tools/netflix-wrapped/">Netflix Wrapped ${WW_YEAR}</a>. More free tools: <a href="/tools/qr-code-generator/">QR code generator</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
 
 <h2>FAQ</h2>
 ${WW_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
+</article>`,
+});
+
+// ---- Netflix Wrapped ----
+const NF_YEAR = 2026;
+const NF_FAQ = [
+  ['Does Netflix have a Wrapped?', 'Netflix doesn\'t make a yearly Wrapped for you the way Spotify does. It does let you download your watch history, and this page turns that file into one.'],
+  ['Is it safe? Do you see my history?', 'No. The page reads your file inside your browser and counts everything on your own device. Your history is never uploaded, saved or seen by us or anyone else. It even works with the internet switched off once the page has loaded.'],
+  ['Can I do it on my phone?', 'Yes. Open netflix.com in your phone\'s browser (not the app), sign in, and follow the same steps: Account, Profiles, pick your profile, Watch history, then Download all at the bottom. Then come back here and choose the file from your downloads.'],
+  ['Why are my hours an estimate?', 'The quick download only lists what you watched and the date, not for how long. So we estimate 40 minutes an episode and 1 hour 50 minutes a movie. For real hours, request your full data from Netflix (Account, then Download your personal information) and open ViewingActivity.csv from it here.'],
+  ['Can I see every profile in my account?', 'The quick download covers one profile at a time, so download it from each profile. The full data download covers every profile, and the page lets you switch between them.'],
+  ['Why is a show counted as a movie, or the other way round?', 'The file only has titles like "Show: Season 1: Episode name". We use that pattern, and titles that repeat, to tell series from movies. A few unusual titles can land on the wrong side.'],
+  ['Does it work in other languages and date formats?', 'Yes. Netflix writes dates the way your country does (for example 12/19/26 or 19/12/2026). The page works out which one your file uses.'],
+];
+pages.push({
+  url: '/tools/netflix-wrapped/',
+  title: `Netflix Wrapped ${NF_YEAR}: See Your Year on Netflix (Free)`,
+  description: `Make your Netflix Wrapped ${NF_YEAR}: your top shows, biggest binge, hours watched and viewer type, on a card to share. Free, and your history stays on your device.`,
+  type: 'article',
+  scripts: ['tool-netflix.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/netflix-wrapped/', 'Netflix Wrapped']]),
+    {
+      '@type': 'WebApplication',
+      name: `Netflix Wrapped ${NF_YEAR}`,
+      url: ORIGIN + '/tools/netflix-wrapped/',
+      applicationCategory: 'EntertainmentApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORIGIN + '/#org' },
+    },
+    {
+      '@type': 'HowTo',
+      name: `How to get your Netflix Wrapped ${NF_YEAR}`,
+      step: [
+        { '@type': 'HowToStep', name: 'Open your watch history', text: 'On netflix.com in a browser, open Account, then Profiles, choose your profile and open Watch history.' },
+        { '@type': 'HowToStep', name: 'Download it', text: 'Select Download all at the bottom of the page. You get a .csv file.' },
+        { '@type': 'HowToStep', name: 'Open it here', text: 'Choose the .csv file on this page to see your year and download your card.' },
+      ],
+    },
+    { '@type': 'FAQPage', mainEntity: NF_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/netflix-wrapped/', 'Netflix Wrapped']])}
+<span class="eyebrow">🍿 Free tool</span>
+<h1>Your <span class="hl">Netflix Wrapped</span> ${NF_YEAR}</h1>
+<p class="lead">See your year on Netflix: your top shows, your biggest binge, how many hours you watched and what kind of viewer you are, on a card to share. Your watch history never leaves your device.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="wa-grid nf-grid" data-wrapped="${NF_YEAR}" aria-label="Netflix Wrapped">
+    <div class="panel wa-in">
+      <label class="sb-drop wa-drop" id="nf-drop">
+        <input type="file" id="nf-file" accept=".csv,.zip,text/csv,application/zip" hidden>
+        <span class="sb-drop-icon" aria-hidden="true">🍿</span>
+        <strong>Choose your Netflix history</strong>
+        <span class="sb-drop-hint">the .csv from "Download all", or drop it here</span>
+      </label>
+      <div class="wa-actions"><button type="button" class="btn btn-ghost btn-sm" id="nf-sample">Try a sample</button><span class="hint" id="nf-note" aria-live="polite"></span></div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Read in your browser. Your history is never uploaded, saved or seen by anyone.</span></p>
+    </div>
+    <div class="panel wa-how">
+      <p class="qr-label">How to get the file (2 minutes)</p>
+      <ol><li>On <b>netflix.com</b> in a browser (on a phone too, not the app), open <b>Account</b>.</li><li>Open <b>Profiles</b> and choose your profile.</li><li>Open <b>Watch history</b> (older pages call it Viewing activity).</li><li>Scroll down and select <b>Download all</b>. Choose that .csv file here.</li></ol>
+    </div>
+  </section>
+  <section id="nf-result" class="wa-result" aria-live="polite" hidden></section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>How to get your Netflix Wrapped ${NF_YEAR}</h2>
+<ol>
+<li><strong>Open Netflix in a browser.</strong> On a computer or your phone, go to netflix.com and sign in. The Netflix app usually sends you to the browser for this.</li>
+<li><strong>Find your watch history.</strong> Open <strong>Account</strong>, then <strong>Profiles</strong>, choose your profile, then open <strong>Watch history</strong>. If you only see part of the list, that's fine: the download has everything.</li>
+<li><strong>Download it.</strong> At the bottom of the page, select <strong>Download all</strong>. You get a file named something like NetflixViewingHistory.csv.</li>
+<li><strong>Open the file above.</strong> Your Wrapped opens on ${NF_YEAR}. Tap another year or <strong>All time</strong> to compare, then download your card.</li>
+</ol>
+
+<h2>What's in your Netflix Wrapped</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Stat</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td>Viewer type</td><td>Your biggest habit: The Binger, The Loyal Fan, The Movie Buff, The Weekend Watcher, The Explorer or The Casual Viewer</td></tr>
+<tr><td>Top shows</td><td>Your 5 most-watched series, by episodes</td></tr>
+<tr><td>Biggest binge</td><td>The most episodes of one show you watched in a single day</td></tr>
+<tr><td>Hours watched</td><td>Estimated from episodes and movies, or exact with the full data download</td></tr>
+<tr><td>Longest streak</td><td>The most days in a row you watched something</td></tr>
+<tr><td>Month by month</td><td>When you watched the most, and how much was on weekends</td></tr>
+</tbody></table></div>
+
+<h2>Want exact hours?</h2>
+<p>The quick "Download all" file lists each title and the date, but not how long you watched. For exact hours, every profile and the time of day you watch, ask Netflix for your full data: in your <strong>Account</strong> settings, find <strong>Download your personal information</strong>. Netflix emails you when it's ready. Open the zip it sends here (or just the <strong>ViewingActivity.csv</strong> file inside). Trailers and previews are left out automatically.</p>
+
+<h2>Is it private?</h2>
+<p>Yes. Your watch history says a lot about you, so this page never uploads it. It's read and counted inside your browser, on your device. Nothing is sent, saved or logged. Load the page, switch on airplane mode and it still works.</p>
+
+<p class="meta">Netflix is a trademark of Netflix, Inc. This free tool is not made by or affiliated with Netflix. Source: <a href="https://help.netflix.com/en/node/101917" rel="noopener">Netflix Help Center: how to see viewing history</a>. More year-end fun: <a href="/tools/whatsapp-wrapped/">WhatsApp Wrapped ${NF_YEAR}</a>. More free tools: <a href="/tools/qr-code-generator/">QR code generator</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
+
+<h2>FAQ</h2>
+${NF_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
 </article>`,
 });
 
@@ -3259,6 +3370,7 @@ await build({ entryPoints: ['src/tools/llms.js'], bundle: true, minify: true, fo
 await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-statusline.js` });
 await build({ entryPoints: ['src/tools/qr-gen-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-qr-gen.js` });
 await build({ entryPoints: ['src/tools/chat-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-chat.js` });
+await build({ entryPoints: ['src/tools/netflix-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-netflix.js` });
 await build({ entryPoints: ['src/tools/tokens-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-tokens.js` });
 await build({ entryPoints: ['src/tools/o200k-entry.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tok-o200k.js`, legalComments: 'none' });
 await build({ entryPoints: ['src/tools/beautify-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-beautify.js` });
