@@ -7,7 +7,9 @@ const MAX_FILE = 200e6;
 const drop = $('#wa-drop');
 const note = $('#wa-note');
 const out = $('#wa-result');
-const state = { stats: null, hide: false, sample: false };
+const state = { stats: null, hide: false, sample: false, msgs: null, years: [], year: null, missing: false };
+// On /tools/whatsapp-wrapped/ the page sets data-wrapped="2026": start on that year, word the card as a "Wrapped"
+const WRAP = Number($('.wa-grid')?.dataset.wrapped) || null;
 const COLORS = ['#ffd400', '#25d366', '#4cc2ff', '#ff5c8a', '#a78bfa', '#ff9f43', '#2dd4bf', '#f472b6'];
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const n = (x) => Math.round(x).toLocaleString('en-US');
@@ -54,13 +56,28 @@ function fail(msg) {
 function show(text, label) {
   const msgs = parseChat(text);
   if (msgs.length < 2) return fail('This doesn\'t look like a WhatsApp export. Open the chat in WhatsApp, choose "Export chat", then upload the file it makes (.txt or .zip).');
-  state.stats = analyze(msgs);
+  state.msgs = msgs;
+  const count = new Map();
+  for (const m of msgs) count.set(m.date.getFullYear(), (count.get(m.date.getFullYear()) || 0) + 1);
+  state.years = [...count].filter(([, c]) => c >= 2).map(([y]) => y).sort((a, b) => b - a);
+  state.missing = Boolean(WRAP) && !state.years.includes(WRAP);
+  state.year = WRAP && !state.missing ? WRAP : null;
+  compute();
   note.textContent = state.sample ? 'Showing a made-up sample chat.' : `Analyzed ${label}`;
   render();
   out.hidden = false;
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  if (!state.sample) bugsy(`${n(state.stats.total)} messages! Your chat never left your browser.`, 'happy');
+  if (!state.sample) bugsy(`${n(state.stats.total)} messages${state.year ? ` in ${state.year}` : ''}! Your chat never left your browser.`, 'happy');
 }
+function compute() {
+  const y = state.year;
+  state.stats = analyze(y ? state.msgs.filter((m) => m.date.getFullYear() === y) : state.msgs);
+}
+const yearPicker = () => {
+  if (state.years.length < 2 && !state.missing) return '';
+  const chip = (y, label) => `<button type="button" class="chip" data-year="${y ?? ''}" aria-pressed="${state.year === y}">${label}</button>`;
+  return `<div class="wa-years" role="group" aria-label="Which year to show">${state.years.map((y) => chip(y, y)).join('')}${chip(null, 'All time')}</div>${state.missing ? `<p class="hint">No messages from ${WRAP} in this chat, so this shows all time.</p>` : ''}`;
+};
 
 // ---------------------------------------------------------------- render
 const bars = (vals, labels, cls, fmt = n) => {
@@ -79,7 +96,8 @@ function render() {
   const months = s.months.length > 36 ? s.months.slice(-36) : s.months;
   out.innerHTML = `
 <div class="panel wa-head">
-  <p class="qr-label">${state.sample ? 'Sample chat' : 'Your chat'}</p>
+  <p class="qr-label">${state.sample ? 'Sample chat' : 'Your chat'}${state.year ? `, ${state.year} wrapped` : ''}</p>
+  ${yearPicker()}
   <h2>${esc(title(s))}</h2>
   <p class="hint">${fmtDate(s.first)} to ${fmtDate(s.last)} · ${n(s.span)} day${s.span === 1 ? '' : 's'}</p>
   <div class="wa-stats">
@@ -126,6 +144,12 @@ ${ppl.length > 30 ? `<p class="hint">Showing the 30 most active of ${ppl.length}
   <div class="res-actions"><button type="button" class="btn btn-primary" id="wa-dl">Download card</button><button type="button" class="btn btn-ghost" id="wa-again">Analyze another chat</button></div>
 </div>`;
   $('#wa-hide').addEventListener('change', (e) => { state.hide = e.target.checked; render(); });
+  out.querySelectorAll('[data-year]').forEach((b) => b.addEventListener('click', () => {
+    state.year = b.dataset.year ? Number(b.dataset.year) : null;
+    state.missing = false;
+    compute();
+    render();
+  }));
   $('#wa-dl').addEventListener('click', download);
   $('#wa-again').addEventListener('click', () => { out.hidden = true; out.innerHTML = ''; note.textContent = ''; $('#wa-file').value = ''; drop.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   drawCard($('#wa-card'), s);
@@ -145,7 +169,7 @@ function drawCard(cv, s) {
   c.textBaseline = 'alphabetic';
   c.fillStyle = '#ffd400';
   c.font = font(800, 34, 'Inter, system-ui, sans-serif');
-  c.fillText('OUR CHAT, WRAPPED', 80, 130);
+  c.fillText(state.year ? `OUR ${state.year}, WRAPPED` : 'OUR CHAT, WRAPPED', 80, 130);
   c.fillStyle = '#fff';
   const t = title(s);
   fit(t, W - 160, 800, 84);
@@ -204,7 +228,9 @@ function drawCard(cv, s) {
   }
   c.fillStyle = 'rgba(255,255,255,0.6)';
   c.font = font(600, 28, 'Inter, system-ui, sans-serif');
-  c.fillText('Made with bytebuddydev.com · WhatsApp chat analyzer', 80, H - 70);
+  const foot = `Get yours: bytebuddydev.com${location.pathname.replace(/\/$/, '')}`;
+  fit(foot, W - 160, 600, 28, 'Inter, system-ui, sans-serif');
+  c.fillText(foot, 80, H - 70);
 }
 function roundRect(c, x, y, w, h, r) {
   c.beginPath();
@@ -220,7 +246,7 @@ function download() {
   cv.toBlob((b) => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(b);
-    a.download = 'chat-wrapped.png';
+    a.download = state.year ? `whatsapp-wrapped-${state.year}.png` : 'chat-wrapped.png';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }, 'image/png');

@@ -255,7 +255,7 @@ export function sampleChat() {
   const A = ['hey are you up?', 'did you see the new episode 😂', 'running 10 min late sorry', 'coffee tomorrow?', 'ok that is hilarious 😂😂', 'send me the photos pls', 'happy birthday!!! 🎉🎂', 'I just finished the book you recommended, the ending was wild', 'good morning ☀️', 'lol no way', 'I miss our road trips 🚗', 'what time is the match', 'can you call me when you are free', 'haha same', 'that pizza place is closed now 😭'];
   const B = ['yes!! wanted to talk about it', 'hahaha I knew you would say that', 'no worries', 'sure, 10am?', '😂😂😂', '<Media omitted>', 'thank you!! ❤️', 'right?? I did not see that coming at all', 'morning! ☕', 'I am serious', 'next summer for sure', '8pm I think', 'calling in 5', 'ok', 'noooo'];
   const lines = [];
-  let t = Date.UTC(2026, 0, 3, 9, 0);
+  let t = Date.UTC(2025, 11, 12, 9, 0);
   for (let i = 0; i < 420; i++) {
     const who = rnd() < 0.54 ? 'Sam' : 'Alex';
     // Alex replies fast and stays up late; Sam takes their time and starts most conversations
@@ -266,5 +266,5 @@ export function sampleChat() {
     const f = (n) => String(n).padStart(2, '0');
     lines.push(`${f(d.getUTCDate())}/${f(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}, ${f(d.getUTCHours())}:${f(d.getUTCMinutes())} - ${who}: ${text}`);
   }
-  return '03/01/2026, 09:00 - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.\n' + lines.join('\n');
+  return '12/12/2025, 09:00 - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.\n' + lines.join('\n');
 }

@@ -312,6 +312,13 @@ const TOOLS = [
     art: ['💬 Who texts more?', 'Chat analyzer'],
   },
   {
+    url: '/tools/whatsapp-wrapped/',
+    name: 'WhatsApp Wrapped 2026',
+    short: 'WhatsApp Wrapped',
+    blurb: 'Your year in one chat: who texted more in 2026, your biggest day, longest streak, top emoji and awards, on a card to share. Your chat is never uploaded.',
+    art: ['🎁 Your 2026, wrapped', 'WhatsApp Wrapped'],
+  },
+  {
     url: '/tools/qr-code-generator/',
     name: 'QR code generator',
     short: 'QR code generator',
@@ -326,6 +333,7 @@ const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {
 const SHIPPED = [
   ['2026-12-20', 'QR code generator: static codes that never expire', '/tools/qr-code-generator/', 'Tool'],
   ['2026-12-20', 'WhatsApp chat analyzer: who texts more, reply times, awards', '/tools/whatsapp-chat-analyzer/', 'Tool'],
+  ['2026-12-20', 'WhatsApp Wrapped 2026: your chat\'s year in review', '/tools/whatsapp-wrapped/', 'Tool'],
   ['2026-12-19', 'Fixes: GH013 push blocked by a secret, and secret found in git history', '/fix/gh013-push-cannot-contain-secrets/', 'Guides'],
   ['2026-12-19', 'Fixes: 3 Claude Code errors (usage limit, Prompt is too long, command not found)', '/fix/claude-code-usage-limit/', 'Guides'],
   ['2026-12-19', 'Guide: How many tokens is my prompt? Real counts and costs', '/blog/how-many-tokens/', 'Guide'],
@@ -627,6 +635,7 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 const TOOL_META = {
   '/tools/qr-code-generator/': ['everyone', '🔳', '2026-12-20'],
   '/tools/whatsapp-chat-analyzer/': ['everyone', '💬', '2026-12-20'],
+  '/tools/whatsapp-wrapped/': ['everyone', '🎁', '2026-12-20'],
   '/tools/ai-token-counter/': ['everyone', '🔢', '2026-12-19'],
   '/tools/screenshot-beautifier/': ['everyone', '✨', '2026-12-19'],
   '/tools/which-ai-subscription/': ['everyone', '💳', '2026-12-19'],
@@ -2599,6 +2608,28 @@ ${TK_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\
 });
 
 // ---- WhatsApp chat analyzer ----
+const WA_TOOL = (year) => `<div class="wrap tool simple">
+  <section class="wa-grid"${year ? ` data-wrapped="${year}"` : ''} aria-label="WhatsApp chat analyzer">
+    <div class="panel wa-in">
+      <label class="sb-drop wa-drop" id="wa-drop">
+        <input type="file" id="wa-file" accept=".txt,.zip,text/plain,application/zip" hidden>
+        <span class="sb-drop-icon" aria-hidden="true">💬</span>
+        <strong>Choose your exported chat</strong>
+        <span class="sb-drop-hint">the .txt or .zip from WhatsApp, or drop it here</span>
+      </label>
+      <div class="wa-actions"><button type="button" class="btn btn-ghost btn-sm" id="wa-sample">Try a sample chat</button><span class="hint" id="wa-note" aria-live="polite"></span></div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Analyzed in your browser. Your chat is never uploaded, saved or seen by anyone.</span></p>
+    </div>
+    <div class="panel wa-how">
+      <p class="qr-label">How to export a chat</p>
+      <div class="qr-tabs" role="tablist"><button type="button" class="on" role="tab" aria-selected="true" data-os="android">Android</button><button type="button" role="tab" aria-selected="false" data-os="iphone">iPhone</button><button type="button" role="tab" aria-selected="false" data-os="web">Computer</button></div>
+      <ol data-steps="android"><li>Open the chat in WhatsApp.</li><li>Tap <b>⋮</b> (top right), then <b>More</b>, then <b>Export chat</b>.</li><li>Choose <b>Without media</b>.</li><li>Save the file (for example to Drive or Files), then choose it here.</li></ol>
+      <ol data-steps="iphone" hidden><li>Open the chat in WhatsApp.</li><li>Tap the <b>contact or group name</b> at the top.</li><li>Scroll down and tap <b>Export chat</b>, then <b>Without media</b>.</li><li>Choose <b>Save to Files</b>, then choose the .zip here.</li></ol>
+      <ol data-steps="web" hidden><li>Open the chat in WhatsApp on your computer.</li><li>Click <b>⋮</b>, then <b>Export chat</b>.</li><li>Pick <b>All messages</b> and click <b>Export</b>.</li><li>Drop the file here.</li></ol>
+    </div>
+  </section>
+  <section id="wa-result" class="wa-result" aria-live="polite" hidden></section>
+</div>`;
 const WA_FAQ = [
   ['Is it safe to upload my WhatsApp chat here?', 'Your chat is never uploaded. The file is read and analyzed by JavaScript in your own browser, and nothing is sent to our server or anyone else. You can check: load the page, turn off your internet, then analyze your chat. It still works.'],
   ['How do I export a WhatsApp chat?', 'On Android, open the chat, tap the three dots, then More, then Export chat, and choose Without media. On iPhone, open the chat, tap the contact or group name at the top, then Export chat, and choose Without media. Save the file, then open it on this page.'],
@@ -2642,30 +2673,9 @@ pages.push({
 <div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/whatsapp-chat-analyzer/', 'WhatsApp chat analyzer']])}
 <span class="eyebrow">💬 Free tool</span>
 <h1>Who <span class="hl">texts more</span>? Analyze your WhatsApp chat</h1>
-<p class="lead">Open an exported chat to see who sends more messages, who replies faster, who starts the conversations, your busiest hours and top emoji, plus a card to share. Your chat never leaves your device.</p>
+<p class="lead">Open an exported chat to see who sends more messages, who replies faster, who starts the conversations, your busiest hours and top emoji, plus a card to share. Your chat never leaves your device. Want just this year? Get your <a href="/tools/whatsapp-wrapped/">WhatsApp Wrapped 2026</a>.</p>
 </div>
-<div class="wrap tool simple">
-  <section class="wa-grid" aria-label="WhatsApp chat analyzer">
-    <div class="panel wa-in">
-      <label class="sb-drop wa-drop" id="wa-drop">
-        <input type="file" id="wa-file" accept=".txt,.zip,text/plain,application/zip" hidden>
-        <span class="sb-drop-icon" aria-hidden="true">💬</span>
-        <strong>Choose your exported chat</strong>
-        <span class="sb-drop-hint">the .txt or .zip from WhatsApp, or drop it here</span>
-      </label>
-      <div class="wa-actions"><button type="button" class="btn btn-ghost btn-sm" id="wa-sample">Try a sample chat</button><span class="hint" id="wa-note" aria-live="polite"></span></div>
-      <p class="privacy"><span aria-hidden="true">🔒</span><span>Analyzed in your browser. Your chat is never uploaded, saved or seen by anyone.</span></p>
-    </div>
-    <div class="panel wa-how">
-      <p class="qr-label">How to export a chat</p>
-      <div class="qr-tabs" role="tablist"><button type="button" class="on" role="tab" aria-selected="true" data-os="android">Android</button><button type="button" role="tab" aria-selected="false" data-os="iphone">iPhone</button><button type="button" role="tab" aria-selected="false" data-os="web">Computer</button></div>
-      <ol data-steps="android"><li>Open the chat in WhatsApp.</li><li>Tap <b>⋮</b> (top right), then <b>More</b>, then <b>Export chat</b>.</li><li>Choose <b>Without media</b>.</li><li>Save the file (for example to Drive or Files), then choose it here.</li></ol>
-      <ol data-steps="iphone" hidden><li>Open the chat in WhatsApp.</li><li>Tap the <b>contact or group name</b> at the top.</li><li>Scroll down and tap <b>Export chat</b>, then <b>Without media</b>.</li><li>Choose <b>Save to Files</b>, then choose the .zip here.</li></ol>
-      <ol data-steps="web" hidden><li>Open the chat in WhatsApp on your computer.</li><li>Click <b>⋮</b>, then <b>Export chat</b>.</li><li>Pick <b>All messages</b> and click <b>Export</b>.</li><li>Drop the file here.</li></ol>
-    </div>
-  </section>
-  <section id="wa-result" class="wa-result" aria-live="polite" hidden></section>
-</div>
+${WA_TOOL()}
 
 <div class="wrap guide-divider"><span>Guide</span></div>
 
@@ -2707,10 +2717,100 @@ pages.push({
 <tr><td>Words per message</td><td>Average words in text messages, not counting photos and deleted messages.</td></tr>
 </tbody></table></div>
 
-<p class="meta">Sources: <a href="https://faq.whatsapp.com/1180414079177245/" rel="noopener">WhatsApp Help Center: how to export your chat history</a>. Parsing of every export format by <a href="https://github.com/Pustur/whatsapp-chat-parser" rel="noopener">whatsapp-chat-parser</a> (MIT). More free tools: <a href="/tools/invisible-character-detector/">invisible character detector</a>, <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
+<p class="meta">Sources: <a href="https://faq.whatsapp.com/1180414079177245/" rel="noopener">WhatsApp Help Center: how to export your chat history</a>. Parsing of every export format by <a href="https://github.com/Pustur/whatsapp-chat-parser" rel="noopener">whatsapp-chat-parser</a> (MIT). More free tools: <a href="/tools/whatsapp-wrapped/">WhatsApp Wrapped 2026</a>, <a href="/tools/qr-code-scam-checker/">QR code scam checker</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
 
 <h2>FAQ</h2>
 ${WA_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
+</article>`,
+});
+
+// ---- WhatsApp Wrapped (same tool as the analyzer, starts on the current year) ----
+const WW_YEAR = 2026;
+const WW_FAQ = [
+  ['Does WhatsApp have an official Wrapped?', 'No. WhatsApp doesn\'t make a yearly recap the way Spotify does. This page builds one from a chat you export yourself, right in your browser.'],
+  ['Is it safe to upload my chat?', 'Nothing is uploaded. The page reads the file on your own phone or computer and counts everything there. Your messages are never sent to us or anyone else. Try it in airplane mode after the page loads: it still works.'],
+  ['Can I make a Wrapped for a group chat?', 'Yes. Export the group chat the same way. You get the group\'s numbers, awards across all members and a table with everyone\'s stats.'],
+  ['Can I see last year too, or all time?', 'Yes. After your chat opens, tap a year to switch, or tap All time for the whole chat.'],
+  ['Why does my Wrapped start late in the year?', 'For very long chats, WhatsApp only exports the most recent messages (widely reported as about 40,000 without media). Your Wrapped then starts from the oldest message in the file. Exporting "Without media" keeps the most messages.'],
+  ['How do I hide names before posting?', 'Tick "Hide names" and every name turns into initials, on the page and on the card.'],
+  ['What size is the card?', '1080 by 1350 pixels, the portrait size Instagram posts use. It also looks good sent in a chat or posted to WhatsApp Status.'],
+];
+pages.push({
+  url: '/tools/whatsapp-wrapped/',
+  title: `WhatsApp Wrapped ${WW_YEAR}: Your Chat's Year in Review (Free)`,
+  description: `Get your WhatsApp Wrapped ${WW_YEAR}: who texted more this year, your busiest day, longest streak, top emoji and awards, on a card to share. Free and private.`,
+  type: 'article',
+  scripts: ['tool-chat.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/whatsapp-wrapped/', 'WhatsApp Wrapped']]),
+    {
+      '@type': 'WebApplication',
+      name: `WhatsApp Wrapped ${WW_YEAR}`,
+      url: ORIGIN + '/tools/whatsapp-wrapped/',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORIGIN + '/#org' },
+    },
+    {
+      '@type': 'HowTo',
+      name: `How to get your WhatsApp Wrapped ${WW_YEAR}`,
+      step: [
+        { '@type': 'HowToStep', name: 'Export the chat', text: 'In WhatsApp, open the chat with your friend, partner or group and choose Export chat, then Without media.' },
+        { '@type': 'HowToStep', name: 'Open it here', text: 'Choose the .txt or .zip file WhatsApp made. Your Wrapped opens on this year.' },
+        { '@type': 'HowToStep', name: 'Share your card', text: 'Tick Hide names if you like, then download the card and post or send it.' },
+      ],
+    },
+    { '@type': 'FAQPage', mainEntity: WW_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/whatsapp-wrapped/', 'WhatsApp Wrapped']])}
+<span class="eyebrow">🎁 Free tool</span>
+<h1>Your <span class="hl">WhatsApp Wrapped</span> ${WW_YEAR}</h1>
+<p class="lead">Your year with your best friend, partner or group chat: who texted more, who replied faster, your biggest day, your longest streak, top emoji and awards, on a card to share. Your chat never leaves your device.</p>
+</div>
+${WA_TOOL(WW_YEAR)}
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>How to get your WhatsApp Wrapped ${WW_YEAR}</h2>
+<ol>
+<li><strong>Pick a chat.</strong> Your best friend, your partner, your family group: any chat works.</li>
+<li><strong>Export it.</strong> On Android: open the chat, tap the three dots, then <strong>More</strong>, then <strong>Export chat</strong>. On iPhone: tap the chat's name at the top, then <strong>Export chat</strong>. Choose <strong>Without media</strong> and save the file.</li>
+<li><strong>Open the file above.</strong> Your Wrapped opens on ${WW_YEAR}. Tap another year or <strong>All time</strong> to compare.</li>
+<li><strong>Share the card.</strong> Tick <strong>Hide names</strong> if you want initials only, then tap <strong>Download card</strong>.</li>
+</ol>
+
+<h2>What's in your Wrapped</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Stat</th><th>What it tells you</th></tr></thead>
+<tbody>
+<tr><td>Messages this year</td><td>How much you talked in ${WW_YEAR}, and per day</td></tr>
+<tr><td>Who texts more</td><td>Each person's share of the messages</td></tr>
+<tr><td>Longest streak</td><td>The most days in a row you messaged</td></tr>
+<tr><td>Biggest day</td><td>The one day you sent the most messages (often a trip, a birthday or big news)</td></tr>
+<tr><td>Busiest hour and month</td><td>When your chat comes alive</td></tr>
+<tr><td>Top emoji and words</td><td>The emoji and words you used most, without filler like "the" or "hai"</td></tr>
+<tr><td>Awards</td><td>Chatterbox, fastest replier, night owl, emoji champion, novelist, laugh machine and more</td></tr>
+</tbody></table></div>
+
+<h2>Is it private?</h2>
+<p>Yes. Many chat analyzer sites upload your chat to their servers. This one doesn't: the page reads your file inside your browser and does all the counting on your device. Nothing is uploaded, saved or logged, and it keeps working with the internet switched off.</p>
+
+<h2>Tips for a better Wrapped</h2>
+<ul>
+<li><strong>Choose "Without media".</strong> The file stays small and the stats are the same: photos and videos are still counted.</li>
+<li><strong>Very old, very busy chat?</strong> WhatsApp exports only the most recent messages of very long chats. That's fine for a Wrapped, because the newest messages are this year's.</li>
+<li><strong>Post it on the 31st.</strong> End-of-year recaps get the most attention in the last week of December.</li>
+<li><strong>Want every stat?</strong> The full <a href="/tools/whatsapp-chat-analyzer/">WhatsApp chat analyzer</a> shows the same tool for all time by default.</li>
+</ul>
+
+<p class="meta">WhatsApp is a trademark of WhatsApp LLC. This free tool is not made by or affiliated with WhatsApp or Meta. Sources: <a href="https://faq.whatsapp.com/1180414079177245/" rel="noopener">WhatsApp Help Center: how to export your chat history</a>. More free tools: <a href="/tools/qr-code-generator/">QR code generator</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
+
+<h2>FAQ</h2>
+${WW_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
 </article>`,
 });
 

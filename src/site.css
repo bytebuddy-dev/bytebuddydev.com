@@ -1403,6 +1403,8 @@ main section.tsec { padding: 6px 0 0; scroll-margin-top: 140px; }
 .wa-error span { font-size: 30px; }
 .wa-error p { margin: 0; }
 .wa-head h2 { font-size: clamp(28px, 5vw, 44px); margin: 2px 0 4px; overflow-wrap: anywhere; }
+.wa-years { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px; }
+.wa-years .chip[aria-pressed="true"] { background: var(--yellow); color: #000; border-color: var(--yellow); }
 .wa-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 14px; }
 .wa-stats div { padding: 14px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); display: grid; }
 .wa-stats b { font: 800 clamp(24px, 4vw, 36px)/1.1 var(--heading); color: var(--ink); }
