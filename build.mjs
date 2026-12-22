@@ -326,6 +326,13 @@ const TOOLS = [
     art: ['🍿 The Binger', 'Netflix Wrapped'],
   },
   {
+    url: '/tools/youtube-wrapped/',
+    name: 'YouTube Wrapped 2026',
+    short: 'YouTube Wrapped',
+    blurb: 'Your year on YouTube from your watch history: top channels, videos on repeat, your biggest day and viewer type, on a card to share. Never uploaded.',
+    art: ['▶️ The Superfan', 'YouTube Wrapped'],
+  },
+  {
     url: '/tools/qr-code-generator/',
     name: 'QR code generator',
     short: 'QR code generator',
@@ -338,6 +345,7 @@ const toolCard = (t, big = false) =>
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-22', 'YouTube Wrapped 2026: top channels, videos on repeat, your biggest day', '/tools/youtube-wrapped/', 'Tool'],
   ['2026-12-20', 'QR code generator: static codes that never expire', '/tools/qr-code-generator/', 'Tool'],
   ['2026-12-20', 'WhatsApp chat analyzer: who texts more, reply times, awards', '/tools/whatsapp-chat-analyzer/', 'Tool'],
   ['2026-12-20', 'WhatsApp Wrapped 2026: your chat\'s year in review', '/tools/whatsapp-wrapped/', 'Tool'],
@@ -645,6 +653,7 @@ const TOOL_META = {
   '/tools/whatsapp-chat-analyzer/': ['everyone', '💬', '2026-12-20'],
   '/tools/whatsapp-wrapped/': ['everyone', '🎁', '2026-12-20'],
   '/tools/netflix-wrapped/': ['everyone', '🍿', '2026-12-20'],
+  '/tools/youtube-wrapped/': ['everyone', '▶️', '2026-12-22'],
   '/tools/ai-token-counter/': ['everyone', '🔢', '2026-12-19'],
   '/tools/screenshot-beautifier/': ['everyone', '✨', '2026-12-19'],
   '/tools/which-ai-subscription/': ['everyone', '💳', '2026-12-19'],
@@ -2816,7 +2825,7 @@ ${WA_TOOL(WW_YEAR)}
 <li><strong>Want every stat?</strong> The full <a href="/tools/whatsapp-chat-analyzer/">WhatsApp chat analyzer</a> shows the same tool for all time by default.</li>
 </ul>
 
-<p class="meta">WhatsApp is a trademark of WhatsApp LLC. This free tool is not made by or affiliated with WhatsApp or Meta. Sources: <a href="https://faq.whatsapp.com/1180414079177245/" rel="noopener">WhatsApp Help Center: how to export your chat history</a>. More year-end fun: <a href="/tools/netflix-wrapped/">Netflix Wrapped ${WW_YEAR}</a>. More free tools: <a href="/tools/qr-code-generator/">QR code generator</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
+<p class="meta">WhatsApp is a trademark of WhatsApp LLC. This free tool is not made by or affiliated with WhatsApp or Meta. Sources: <a href="https://faq.whatsapp.com/1180414079177245/" rel="noopener">WhatsApp Help Center: how to export your chat history</a>. More year-end fun: <a href="/tools/netflix-wrapped/">Netflix Wrapped ${WW_YEAR}</a>, <a href="/tools/youtube-wrapped/">YouTube Wrapped ${WW_YEAR}</a>. More free tools: <a href="/tools/qr-code-generator/">QR code generator</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
 
 <h2>FAQ</h2>
 ${WW_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
@@ -2918,10 +2927,114 @@ pages.push({
 <h2>Is it private?</h2>
 <p>Yes. Your watch history says a lot about you, so this page never uploads it. It's read and counted inside your browser, on your device. Nothing is sent, saved or logged. Load the page, switch on airplane mode and it still works.</p>
 
-<p class="meta">Netflix is a trademark of Netflix, Inc. This free tool is not made by or affiliated with Netflix. Source: <a href="https://help.netflix.com/en/node/101917" rel="noopener">Netflix Help Center: how to see viewing history</a>. More year-end fun: <a href="/tools/whatsapp-wrapped/">WhatsApp Wrapped ${NF_YEAR}</a>. More free tools: <a href="/tools/qr-code-generator/">QR code generator</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
+<p class="meta">Netflix is a trademark of Netflix, Inc. This free tool is not made by or affiliated with Netflix. Source: <a href="https://help.netflix.com/en/node/101917" rel="noopener">Netflix Help Center: how to see viewing history</a>. More year-end fun: <a href="/tools/youtube-wrapped/">YouTube Wrapped ${NF_YEAR}</a>, <a href="/tools/whatsapp-wrapped/">WhatsApp Wrapped ${NF_YEAR}</a>. More free tools: <a href="/tools/qr-code-generator/">QR code generator</a>, <a href="/tools/screenshot-beautifier/">screenshot beautifier</a>.</p>
 
 <h2>FAQ</h2>
 ${NF_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
+</article>`,
+});
+
+// ---- YouTube Wrapped ----
+const YT_YEAR = 2026;
+const YT_FAQ = [
+  ['Doesn\'t YouTube have its own Recap?', 'Yes. YouTube shows a Recap in the app for many accounts. It only appears if you watched enough with your history on, and it shows the cards YouTube picks. This page works from your full watch history: exact counts, every channel, the videos you rewatched, any year you have, and a card you can share.'],
+  ['Why is my YouTube Recap not showing?', 'YouTube says Recap needs enough watch history, and it doesn\'t count time when your watch history was paused or set to delete itself. If your Recap is missing because you didn\'t watch enough or it isn\'t offered for your account, this page still works with whatever history you have. Videos watched while history was paused aren\'t saved anywhere, so no tool can count them.'],
+  ['Is it safe? Do you see my history?', 'No. The page reads your file inside your browser and counts everything on your own device. Your history is never uploaded, saved or seen by us or anyone else. It even works with the internet switched off once the page has loaded.'],
+  ['Why doesn\'t it show hours watched?', 'Your watch history lists each video and when you opened it, not how long you watched. So instead of guessing hours, the page counts videos, channels and days, which are exact.'],
+  ['Are ads and YouTube Music counted?', 'No. Ads you watched are in the file too, marked as coming from Google Ads, and the page leaves them out. Songs played on YouTube Music are left out as well, so the numbers are only the videos you chose to watch.'],
+  ['HTML or JSON: which file do I pick?', 'Either works. Google Takeout gives you watch-history.html unless you change the format to JSON. You can open the whole zip here and the page finds the right file.'],
+  ['Does it work in other languages?', 'Yes for most. The page reads the dates the way Google writes them for your language. If your file doesn\'t open, choose JSON as the history format in Takeout: it uses one date format for everyone.'],
+];
+pages.push({
+  url: '/tools/youtube-wrapped/',
+  title: `YouTube Wrapped ${YT_YEAR}: See Your Year on YouTube (Free)`,
+  description: `Make your YouTube Wrapped ${YT_YEAR} from your watch history: top channels, videos on repeat, biggest day and viewer type, on a card to share. Free and private.`,
+  type: 'article',
+  scripts: ['tool-youtube.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/youtube-wrapped/', 'YouTube Wrapped']]),
+    {
+      '@type': 'WebApplication',
+      name: `YouTube Wrapped ${YT_YEAR}`,
+      url: ORIGIN + '/tools/youtube-wrapped/',
+      applicationCategory: 'EntertainmentApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORIGIN + '/#org' },
+    },
+    {
+      '@type': 'HowTo',
+      name: `How to get your YouTube Wrapped ${YT_YEAR}`,
+      step: [
+        { '@type': 'HowToStep', name: 'Open Google Takeout', text: 'Go to takeout.google.com, select Deselect all, then tick YouTube and YouTube Music.' },
+        { '@type': 'HowToStep', name: 'Pick only your history', text: 'Select All YouTube data included, select Deselect all, tick history and select OK.' },
+        { '@type': 'HowToStep', name: 'Create the export', text: 'Select Next step, then Create export. Google emails you a link to a .zip file, usually within minutes.' },
+        { '@type': 'HowToStep', name: 'Open it here', text: 'Choose the .zip (or the watch-history file inside it) on this page to see your year and download your card.' },
+      ],
+    },
+    { '@type': 'FAQPage', mainEntity: YT_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/youtube-wrapped/', 'YouTube Wrapped']])}
+<span class="eyebrow">▶️ Free tool</span>
+<h1>Your <span class="hl">YouTube Wrapped</span> ${YT_YEAR}</h1>
+<p class="lead">See your year on YouTube: your top channels, the videos you watched on repeat, your biggest day, your YouTube hour and what kind of viewer you are, on a card to share. Your watch history never leaves your device.</p>
+</div>
+<div class="wrap tool simple">
+  <section class="wa-grid yt-grid" data-wrapped="${YT_YEAR}" aria-label="YouTube Wrapped">
+    <div class="panel wa-in">
+      <label class="sb-drop wa-drop" id="yt-drop">
+        <input type="file" id="yt-file" accept=".zip,.json,.html,.htm,application/zip,application/json,text/html" hidden>
+        <span class="sb-drop-icon" aria-hidden="true">▶️</span>
+        <strong>Choose your YouTube history</strong>
+        <span class="sb-drop-hint">the Takeout .zip or watch-history file, or drop it here</span>
+      </label>
+      <div class="wa-actions"><button type="button" class="btn btn-ghost btn-sm" id="yt-sample">Try a sample</button><span class="hint" id="yt-note" aria-live="polite"></span></div>
+      <p class="privacy"><span aria-hidden="true">🔒</span><span>Read in your browser. Your history is never uploaded, saved or seen by anyone.</span></p>
+    </div>
+    <div class="panel wa-how">
+      <p class="qr-label">How to get the file (5 minutes)</p>
+      <ol><li>Open <b>takeout.google.com</b> and select <b>Deselect all</b>.</li><li>Tick <b>YouTube and YouTube Music</b>. Select <b>All YouTube data included</b>, then <b>Deselect all</b>, tick <b>history</b> and select <b>OK</b>.</li><li>Select <b>Next step</b>, then <b>Create export</b>.</li><li>Google emails you a link. Download the .zip and choose it here.</li></ol>
+    </div>
+  </section>
+  <section id="yt-result" class="wa-result" aria-live="polite" hidden></section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>How to get your YouTube Wrapped ${YT_YEAR}</h2>
+<ol>
+<li><strong>Open Google Takeout.</strong> Go to takeout.google.com and sign in with the Google account you use for YouTube. It works in a phone browser too.</li>
+<li><strong>Select only YouTube.</strong> Select <strong>Deselect all</strong> at the top, then scroll down and tick <strong>YouTube and YouTube Music</strong>.</li>
+<li><strong>Pick only your history.</strong> Under YouTube, select <strong>All YouTube data included</strong>, select <strong>Deselect all</strong>, tick <strong>history</strong> and select <strong>OK</strong>. This keeps the download small: without it, Takeout also packs up every video you've uploaded.</li>
+<li><strong>Create the export.</strong> Select <strong>Next step</strong>, keep "Export once" and .zip, then select <strong>Create export</strong>. Google emails you when it's ready, usually within minutes.</li>
+<li><strong>Open it here.</strong> Download the .zip and choose it above. Your Wrapped opens on ${YT_YEAR}. Tap another year or <strong>All time</strong> to compare, then download your card.</li>
+</ol>
+
+<h2>What's in your YouTube Wrapped</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Stat</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td>Viewer type</td><td>Your biggest habit: The Superfan, The Night Owl, The Rewatcher, The Marathoner, The Daily Regular, The Explorer, The Weekend Watcher or The Casual Viewer</td></tr>
+<tr><td>Top channels</td><td>Your 5 most-watched channels, by videos</td></tr>
+<tr><td>On repeat</td><td>The videos you watched more than once</td></tr>
+<tr><td>Biggest day</td><td>The most videos you watched in a single day</td></tr>
+<tr><td>Longest streak</td><td>The most days in a row you watched something</td></tr>
+<tr><td>Time of day</td><td>Your YouTube hour, and how much you watched after midnight</td></tr>
+</tbody></table></div>
+
+<h2>YouTube Recap vs this YouTube Wrapped</h2>
+<p>YouTube's own Recap lives in the app and shows the cards YouTube chooses, if your account has enough watch history. This page uses the full history Google lets you download, so you see exact numbers: how many videos, how many channels, which videos you rewatched and when you watch. It also works if your Recap doesn't show up, and for earlier years too.</p>
+
+<h2>Is it private?</h2>
+<p>Yes. Your watch history says a lot about you, so this page never uploads it. It's read and counted inside your browser, on your device. Nothing is sent, saved or logged. Load the page, switch on airplane mode and it still works.</p>
+
+<p class="meta">YouTube is a trademark of Google LLC. This free tool is not made by or affiliated with YouTube or Google. Sources: <a href="https://support.google.com/accounts/answer/3024190" rel="noopener">Google Account Help: how to download your Google data</a>, <a href="https://support.google.com/youtube/answer/16723638" rel="noopener">YouTube Help: find and share your YouTube Recap</a>. More year-end fun: <a href="/tools/netflix-wrapped/">Netflix Wrapped ${YT_YEAR}</a>, <a href="/tools/whatsapp-wrapped/">WhatsApp Wrapped ${YT_YEAR}</a>.</p>
+
+<h2>FAQ</h2>
+${YT_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
 </article>`,
 });
 
@@ -3371,6 +3484,7 @@ await build({ entryPoints: ['src/tools/statusline.js'], bundle: true, minify: tr
 await build({ entryPoints: ['src/tools/qr-gen-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-qr-gen.js` });
 await build({ entryPoints: ['src/tools/chat-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-chat.js` });
 await build({ entryPoints: ['src/tools/netflix-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-netflix.js` });
+await build({ entryPoints: ['src/tools/youtube-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-youtube.js` });
 await build({ entryPoints: ['src/tools/tokens-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-tokens.js` });
 await build({ entryPoints: ['src/tools/o200k-entry.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tok-o200k.js`, legalComments: 'none' });
 await build({ entryPoints: ['src/tools/beautify-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-beautify.js` });

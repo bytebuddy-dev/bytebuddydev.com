@@ -22,6 +22,7 @@
 - [WhatsApp chat analyzer](https://bytebuddydev.com/tools/whatsapp-chat-analyzer/): Open an exported chat to see who texts more, who replies faster, your busiest hours, top emoji and fun awards, with a card to share. Your chat is never uploaded.
 - [WhatsApp Wrapped 2026](https://bytebuddydev.com/tools/whatsapp-wrapped/): Your year in one chat: who texted more in 2026, your biggest day, longest streak, top emoji and awards, on a card to share. Your chat is never uploaded.
 - [Netflix Wrapped 2026](https://bytebuddydev.com/tools/netflix-wrapped/): Your year on Netflix: top shows, biggest binge, hours watched and your viewer type, on a card to share. Your watch history is never uploaded.
+- [YouTube Wrapped 2026](https://bytebuddydev.com/tools/youtube-wrapped/): Your year on YouTube from your watch history: top channels, videos on repeat, your biggest day and viewer type, on a card to share. Never uploaded.
 - [QR code generator](https://bytebuddydev.com/tools/qr-code-generator/): Free QR codes for links, Wi-Fi, WhatsApp, contacts, email, phone and text. Static codes that never expire, no sign-up, no tracking, tested before you download.
 
 ## Guides
