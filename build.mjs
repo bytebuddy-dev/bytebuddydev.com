@@ -24,6 +24,7 @@ import { CHECKED as QR_CHECKED } from './src/tools/link-check.js';
 import { CHECKED as HC_CHECKED } from './src/tools/hidden-chars.js';
 import { CHECKED as AP_CHECKED, PLANS as AP_PLANS, PROVIDERS as AP_PROVIDERS, USES as AP_USES, BUDGETS as AP_BUDGETS, HOW_MUCH as AP_HOW, ECOS as AP_ECOS, DEFAULT_ANSWERS as AP_DEFAULT, rank as apRank, money as apMoney } from './src/tools/ai-plans.js';
 import { Tiktoken } from 'js-tiktoken/lite';
+import { yearHtml as calYearHtml, yearFacts as calFacts, weekTable as calWeeks, holidays as calHolidays, holidayRows as calHolRows, COUNTRIES as CAL_COUNTRIES, easter as calEaster, addDays as calAddDays } from './src/tools/calendar.js';
 import O200K from 'js-tiktoken/ranks/o200k_base';
 import CL100K from 'js-tiktoken/ranks/cl100k_base';
 import { MODELS as COST_MODELS, PROVIDERS as COST_PROVIDERS, TIERS as COST_TIERS, PRESETS as COST_PRESETS, DEFAULTS as COST_DEFAULTS, CHECKED as COST_CHECKED, CHECKED_MONTH as COST_CHECKED_MONTH } from './src/tools/ai-cost.js';
@@ -333,6 +334,13 @@ const TOOLS = [
     art: ['▶️ The Superfan', 'YouTube Wrapped'],
   },
   {
+    url: '/tools/2027-calendar/',
+    name: '2027 calendar with week numbers',
+    short: '2027 calendar',
+    blurb: 'The whole of 2027 on one page with ISO week numbers and public holidays for your country. Print it or add it to Google Calendar or Outlook.',
+    art: ['📅 Week 1: Jan 4', '2027 calendar'],
+  },
+  {
     url: '/tools/qr-code-generator/',
     name: 'QR code generator',
     short: 'QR code generator',
@@ -345,6 +353,7 @@ const toolCard = (t, big = false) =>
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-22', '2027 calendar with week numbers and holidays, printable', '/tools/2027-calendar/', 'Tool'],
   ['2026-12-22', 'YouTube Wrapped 2026: top channels, videos on repeat, your biggest day', '/tools/youtube-wrapped/', 'Tool'],
   ['2026-12-20', 'QR code generator: static codes that never expire', '/tools/qr-code-generator/', 'Tool'],
   ['2026-12-20', 'WhatsApp chat analyzer: who texts more, reply times, awards', '/tools/whatsapp-chat-analyzer/', 'Tool'],
@@ -654,6 +663,7 @@ const TOOL_META = {
   '/tools/whatsapp-wrapped/': ['everyone', '🎁', '2026-12-20'],
   '/tools/netflix-wrapped/': ['everyone', '🍿', '2026-12-20'],
   '/tools/youtube-wrapped/': ['everyone', '▶️', '2026-12-22'],
+  '/tools/2027-calendar/': ['everyone', '📅', '2026-12-22'],
   '/tools/ai-token-counter/': ['everyone', '🔢', '2026-12-19'],
   '/tools/screenshot-beautifier/': ['everyone', '✨', '2026-12-19'],
   '/tools/which-ai-subscription/': ['everyone', '💳', '2026-12-19'],
@@ -3038,6 +3048,106 @@ ${YT_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\
 </article>`,
 });
 
+// ---- 2027 calendar ----
+const CAL_YEAR = 2027;
+const CAL_F = calFacts(CAL_YEAR);
+const CAL_E = calEaster(CAL_YEAR);
+const calDay = (k, o = { weekday: 'long', month: 'long', day: 'numeric' }) => new Date(k + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
+const CAL_FAQ = [
+  [`How many weeks are in ${CAL_YEAR}?`, `${CAL_YEAR} has ${CAL_F.weeks} ISO weeks. Week 1 starts on ${calDay(CAL_F.week1)}. January 1 to 3, ${CAL_YEAR} still belong to week 53 of ${CAL_YEAR - 1}, because ISO weeks start on Monday and week 1 is the week with the year's first Thursday.`],
+  [`Is ${CAL_YEAR} a leap year?`, `No. ${CAL_YEAR} has ${CAL_F.days} days and February has 28 days. The next leap year is 2028, with February 29 on a Tuesday.`],
+  [`What day does ${CAL_YEAR} start on?`, `${CAL_YEAR} starts on a ${CAL_F.starts} (January 1) and ends on a ${CAL_F.ends} (December 31).`],
+  [`When is Easter ${CAL_YEAR}?`, `Easter Sunday is ${calDay(CAL_E)}, ${CAL_YEAR}. Good Friday is ${calDay(calAddDays(CAL_E, -2))} and Easter Monday is ${calDay(calAddDays(CAL_E, 1))}.`],
+  ['What week number is it today?', 'The line at the top of the calendar shows today\'s ISO week number, worked out on your device. Today is also outlined on the calendar.'],
+  ['Why do some calendars show different week numbers?', 'Most of Europe and many businesses use ISO 8601 weeks: they start on Monday, and week 1 is the week with the first Thursday of the year. Some US calendars instead start week 1 on January 1 and begin weeks on Sunday, so their numbers can be one higher. This calendar uses ISO weeks, even when you start weeks on Sunday.'],
+  ['How do I add week numbers to Google Calendar?', 'In Google Calendar on the web, open Settings, then General, then View options, and turn on Show week numbers. Or download the week numbers .ics file here and import it (Settings, then Import & export) to get a "Week 1", "Week 2"... event on every Monday.'],
+  ['Are the Islamic holiday dates final?', 'No. Eid ul Fitr, Eid ul Adha, Ashura and Eid Milad un Nabi follow the moon. The dates here come from the Umm al-Qura calendar and are expected dates: the government confirms each one after the moon is sighted, so it can move by a day.'],
+];
+const calHolSection = (c) => `<h3>${CAL_COUNTRIES[c].name}</h3>
+<div class="table-wrap"><table class="cal-hols"><thead><tr><th>Date</th><th>Day</th><th>Holiday</th></tr></thead><tbody>${calHolRows(calHolidays(CAL_YEAR, c))}</tbody></table></div>
+<p class="meta">${esc(CAL_COUNTRIES[c].note)} Source: <a href="${CAL_COUNTRIES[c].src}" rel="noopener">official list</a>.</p>`;
+pages.push({
+  url: '/tools/2027-calendar/',
+  title: `${CAL_YEAR} Calendar with Week Numbers & Holidays (Printable)`,
+  description: `Free ${CAL_YEAR} calendar with ISO week numbers and public holidays for the US, UK, Canada, Australia and Pakistan. Print it or add it to Google Calendar.`,
+  type: 'article',
+  scripts: ['tool-calendar.js'],
+  schema: [
+    ORG,
+    crumbSchema([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/2027-calendar/', `${CAL_YEAR} calendar`]]),
+    {
+      '@type': 'WebApplication',
+      name: `${CAL_YEAR} calendar with week numbers`,
+      url: ORIGIN + '/tools/2027-calendar/',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORIGIN + '/#org' },
+    },
+    { '@type': 'FAQPage', mainEntity: CAL_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/tools/', 'Tools'], ['/tools/2027-calendar/', `${CAL_YEAR} calendar`]])}
+<span class="eyebrow">📅 Free tool</span>
+<h1><span class="hl">${CAL_YEAR} Calendar</span> with Week Numbers and Holidays</h1>
+<p class="lead">The whole of ${CAL_YEAR} on one page, with ISO week numbers and public holidays for your country. Print it, or add the holidays and week numbers to Google Calendar, Outlook or Apple Calendar.</p>
+<ul class="cal-facts"><li>Starts <b>${CAL_F.starts}, Jan 1</b></li><li><b>${CAL_F.days} days</b>, not a leap year</li><li><b>${CAL_F.weeks} weeks</b>, week 1 starts <b>${calDay(CAL_F.week1, { weekday: 'short', month: 'short', day: 'numeric' })}</b></li><li>Easter: <b>${calDay(CAL_E, { month: 'short', day: 'numeric' })}</b></li></ul>
+</div>
+<div class="wrap tool cal-app" data-year="${CAL_YEAR}">
+  <p class="cal-today" id="cal-today" aria-live="polite"></p>
+  <div class="panel cal-bar">
+    <label>Holidays <select id="cal-country"><option value="">None</option>${Object.entries(CAL_COUNTRIES).map(([k, c]) => `<option value="${k}">${esc(c.name)}</option>`).join('')}</select></label>
+    <div class="wa-years" role="group" aria-label="Week starts on"><span>Week starts</span><button type="button" class="chip" data-ws="1" aria-pressed="true">Monday</button><button type="button" class="chip" data-ws="0" aria-pressed="false">Sunday</button></div>
+    <label><input type="checkbox" id="cal-weeks" checked> Week numbers</label>
+    <div class="cal-btns"><button type="button" class="btn btn-primary btn-sm" id="cal-print">Print</button><button type="button" class="btn btn-ghost btn-sm" id="cal-ics" hidden>Add holidays to my calendar</button><button type="button" class="btn btn-ghost btn-sm" id="cal-wkics">Add week numbers to my calendar</button></div>
+  </div>
+  <section class="cal-print" aria-label="${CAL_YEAR} calendar">
+    <h2 class="cal-print-title">${CAL_YEAR} calendar</h2>
+    <div class="cal-grid" id="cal-grid">${calYearHtml(CAL_YEAR)}</div>
+    <div class="panel cal-hol" id="cal-hol"><p class="hint">Pick a country above to mark its public holidays on the calendar.</p></div>
+  </section>
+</div>
+
+<div class="wrap guide-divider"><span>Guide</span></div>
+
+<article class="wrap article">
+<h2>${CAL_YEAR} at a glance</h2>
+<div class="table-wrap"><table><tbody>
+<tr><td>First day</td><td>${calDay(`${CAL_YEAR}-01-01`)}, ${CAL_YEAR}</td></tr>
+<tr><td>Last day</td><td>${calDay(`${CAL_YEAR}-12-31`)}, ${CAL_YEAR}</td></tr>
+<tr><td>Days</td><td>${CAL_F.days} (not a leap year: the next one is 2028)</td></tr>
+<tr><td>ISO weeks</td><td>${CAL_F.weeks}. Week 1 runs ${calDay(CAL_F.week1, { month: 'short', day: 'numeric' })} to ${calDay(calAddDays(CAL_F.week1, 6), { month: 'short', day: 'numeric' })}</td></tr>
+<tr><td>Easter Sunday</td><td>${calDay(CAL_E)}</td></tr>
+</tbody></table></div>
+
+<h2>${CAL_YEAR} week numbers</h2>
+<p>ISO 8601 week numbers: every week starts on Monday, and week 1 is the week with the year's first Thursday. Use the button above to add them to your calendar app.</p>
+<div class="table-wrap"><table><thead><tr><th>Week</th><th>Starts (Monday)</th><th>Ends (Sunday)</th></tr></thead><tbody>
+${calWeeks(CAL_YEAR).map((w) => `<tr><td>${w.week}</td><td>${calDay(w.start, { month: 'short', day: 'numeric', year: 'numeric' })}</td><td>${calDay(w.end, { month: 'short', day: 'numeric', year: 'numeric' })}</td></tr>`).join('\n')}
+</tbody></table></div>
+
+<h2>${CAL_YEAR} public holidays</h2>
+<p>Holidays that fall on a weekend often move to a weekday: those extra days are listed too, as "observed" or "substitute day". In ${CAL_YEAR}, Christmas Day is a Saturday and Boxing Day a Sunday, so the UK, Canada and Australia get Monday December 27 and Tuesday December 28 off. In the US, Christmas is observed on Friday December 24.</p>
+${Object.keys(CAL_COUNTRIES).map(calHolSection).join('\n')}
+
+<h2>How to add week numbers or holidays to your calendar</h2>
+<ul>
+<li><strong>Google Calendar:</strong> to show week numbers, open Settings, then General, then View options, and turn on Show week numbers. To add the holidays or week numbers as events, download the .ics file above, then in Settings open Import &amp; export and import it.</li>
+<li><strong>Outlook:</strong> open the downloaded .ics file, or in Outlook on the web choose Add calendar, then Upload from file.</li>
+<li><strong>Apple Calendar:</strong> open the .ics file on your Mac or iPhone and choose which calendar to add the events to.</li>
+</ul>
+<p>The events are all-day and marked "free", so they won't block your time.</p>
+
+<h2>How to print the ${CAL_YEAR} calendar</h2>
+<p>Pick your holidays and week start, then press <strong>Print</strong>. The page prints just the calendar and your holiday list on one landscape sheet. Choose "Save as PDF" in the print window to keep a PDF.</p>
+
+<p class="meta">More free tools: <a href="/tools/qr-code-generator/">QR code generator</a>, <a href="/tools/youtube-wrapped/">YouTube Wrapped ${CAL_YEAR - 1}</a>, <a href="/tools/ai-token-counter/">AI token counter</a>.</p>
+
+<h2>FAQ</h2>
+${CAL_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}
+</article>`,
+});
+
 // ---- QR code generator ----
 const QG_FAQ = [
   ['Is this QR code generator really free?', 'Yes. No sign-up, no trial, no watermark and no limit on how many codes you make or how many times they are scanned.'],
@@ -3485,6 +3595,7 @@ await build({ entryPoints: ['src/tools/qr-gen-ui.js'], bundle: true, minify: tru
 await build({ entryPoints: ['src/tools/chat-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-chat.js` });
 await build({ entryPoints: ['src/tools/netflix-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-netflix.js` });
 await build({ entryPoints: ['src/tools/youtube-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-youtube.js` });
+await build({ entryPoints: ['src/tools/calendar-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-calendar.js` });
 await build({ entryPoints: ['src/tools/tokens-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-tokens.js` });
 await build({ entryPoints: ['src/tools/o200k-entry.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tok-o200k.js`, legalComments: 'none' });
 await build({ entryPoints: ['src/tools/beautify-ui.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-beautify.js` });
