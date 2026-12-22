@@ -5,6 +5,7 @@
 // - text size + focus mode, j / k to jump between sections, f for focus
 // - a finish line: Bugsy cheers, the guide is marked read, the blog index shows ✓ Read / Continue · 40%
 
+import './blog-widgets.js';
 const KEY = 'bb-read-v1';
 const PREFS = 'bb-read-prefs';
 const load = (k, d) => {

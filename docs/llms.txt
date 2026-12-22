@@ -28,6 +28,8 @@
 
 ## Guides
 
+- [10 AI Predictions for 2027 (With Odds). Vote on Each One](https://bytebuddydev.com/blog/ai-predictions-2027/): Agents that work for days, AI-written code, AI glasses, robots and the EU AI Act: 10 AI predictions for 2027 with our odds and the data behind them. Vote!
+- [Best Programming Languages to Learn in 2027 (Take the 3-Question Quiz)](https://bytebuddydev.com/blog/best-programming-languages-2027/): Python, TypeScript, Rust, Go or SQL? The best programming languages to learn in 2027, from the newest TIOBE, Stack Overflow and GitHub data, plus a quiz.
 - [ChatGPT Plus vs Claude Pro vs Google AI Pro: Which $20 Plan to Pay For](https://bytebuddydev.com/blog/chatgpt-plus-vs-claude-pro-vs-gemini/): All three cost about $20 a month. What each one actually gives you, who should pick which, and when a cheaper $5–$10 plan or the free tier is enough.
 - [How Many Tokens Is My Prompt? Real Counts, Rules of Thumb and Costs](https://bytebuddydev.com/blog/how-many-tokens/): How many tokens is 1,000 words, a page of JSON or an emoji? Real counts from GPT's tokenizer, how Claude and Gemini differ, and 6 ways to use fewer tokens.
 - [How to Tell If an Image Is AI-Generated: 6 Checks That Work in 2026](https://bytebuddydev.com/blog/how-to-tell-if-image-is-ai/): Is that photo real? 6 checks, from the label hidden in the file to Google's SynthID test, what each can prove, and a 2-minute routine for viral images.

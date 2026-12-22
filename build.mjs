@@ -353,6 +353,8 @@ const toolCard = (t, big = false) =>
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-23', 'Guide: 10 AI predictions for 2027, with odds. Vote on each one', '/blog/ai-predictions-2027/', 'Guide'],
+  ['2026-12-23', 'Guide: Best programming languages to learn in 2027, plus a quiz', '/blog/best-programming-languages-2027/', 'Guide'],
   ['2026-12-22', '2027 calendar with week numbers and holidays, printable', '/tools/2027-calendar/', 'Tool'],
   ['2026-12-22', 'YouTube Wrapped 2026: top channels, videos on repeat, your biggest day', '/tools/youtube-wrapped/', 'Tool'],
   ['2026-12-20', 'QR code generator: static codes that never expire', '/tools/qr-code-generator/', 'Tool'],
