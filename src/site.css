@@ -1633,3 +1633,5 @@ select.mini:not([multiple]):not([size]) { padding-right: 30px !important; backgr
 .ad-login[hidden] { display: none; }
 .ad-bar span[style="height:0%"] { display: none; }
 .ad-tip[hidden] { display: none; }
+.bb-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 100; background: var(--ink); color: var(--bg); font: 600 14.5px var(--body); padding: 11px 18px; border-radius: 99px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); max-width: calc(100vw - 32px); }
+.ad-self { margin: -6px 0 0; }

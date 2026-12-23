@@ -21,6 +21,7 @@ export const adminHtml = (origin, stamp = Date.now()) => `<!doctype html>
 <p class="ad-note" id="ad-note" role="status"></p>
 <div id="ad-out" hidden>
   <div class="ad-top"><div class="ad-range" id="ad-range" role="group" aria-label="Time range"><button type="button" data-days="1">Today</button><button type="button" data-days="7">7 days</button><button type="button" data-days="30">30 days</button><button type="button" data-days="90">90 days</button></div><span class="ad-updated" id="ad-updated"></span><button type="button" class="link-btn" id="ad-refresh">Refresh</button><button type="button" class="link-btn" id="ad-logout">Sign out</button></div>
+  <p class="ad-hint ad-self">Your own visits count too. To stop that, open <a href="https://bytebuddydev.com/?bb-exclude=on" target="_blank" rel="noopener">bytebuddydev.com/?bb-exclude=on</a> once in each browser you use (phone too). <a href="https://bytebuddydev.com/?bb-exclude=off" target="_blank" rel="noopener">Undo</a>.</p>
   <div class="ad-kpis" id="ad-kpis"></div>
   <section class="ad-card"><h2>Visits per day</h2><div class="ad-chart" id="ad-chart"></div><details class="ad-details"><summary>Show as a table</summary><div class="ad-table" id="ad-daytable"></div></details></section>
   <div class="ad-grid">

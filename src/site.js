@@ -175,9 +175,26 @@ if (!saveData && document.getElementById('bugsy-canvas')) {
 // Visit counter: sends the page path, the site you came from (just its name, like google.com), whether this is
 // the first page of your visit, and later whether you used the tool or read most of the post.
 // No cookies, nothing saved on your device, and the server doesn't store your IP address (see /privacy/).
+// (The only exception is the owner's opt-out switch above, which saves one flag on their own browser.)
+// The site owner opens /?bb-exclude=on once per browser so their own visits aren't counted (?bb-exclude=off undoes it).
+{
+  const sw = new URLSearchParams(location.search).get('bb-exclude');
+  if (sw === 'on' || sw === 'off') {
+    try { sw === 'on' ? localStorage.setItem('bb-no-count', '1') : localStorage.removeItem('bb-no-count'); } catch {}
+    history.replaceState(null, '', location.pathname + location.hash);
+    const t = document.createElement('div');
+    t.className = 'bb-toast';
+    t.setAttribute('role', 'status');
+    t.textContent = sw === 'on' ? "✓ This browser won't be counted in the stats." : '✓ This browser is counted in the stats again.';
+    document.body.append(t);
+    setTimeout(() => t.remove(), 5000);
+  }
+}
 {
   const url = document.documentElement.dataset.statsUrl;
-  if (url && navigator.sendBeacon) {
+  let skip = false;
+  try { skip = !!localStorage.getItem('bb-no-count'); } catch {}
+  if (url && navigator.sendBeacon && !skip) {
     let from = '';
     try { from = document.referrer ? new URL(document.referrer).hostname : ''; } catch {}
     const internal = from === location.hostname;

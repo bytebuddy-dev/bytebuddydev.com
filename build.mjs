@@ -3510,7 +3510,7 @@ ${STATS_URL ? `<h2>Visit counter</h2>
 <li>the name of the site you came from, for example <code>google.com</code> (not the full address), or the <code>utm_source</code> in the link</li>
 <li>whether it's the first page of your visit, and later whether you used the tool or read most of the post</li>
 </ul>
-<p>Cloudflare adds your country and we note your device type (phone, tablet or computer). We store those with the time. We do <strong>not</strong> store your IP address, your browser details, cookies or any ID, so a visit can't be linked to you or to your other visits. Counts are kept for about 13 months, then deleted. Nothing is saved on your device for this.</p>` : ''}
+<p>Cloudflare adds your country and we note your device type (phone, tablet or computer). We store those with the time. We do <strong>not</strong> store your IP address, your browser details, cookies or any ID, so a visit can't be linked to you or to your other visits. Counts are kept for about 13 months, then deleted. Nothing is saved on your device for this. (We switch counting off on our own browsers with a small flag saved in that browser.)</p>` : ''}
 <h2>Third-party services</h2>
 <ul>
 <li><strong>Hosting:</strong> the site is served by GitHub Pages. GitHub may log technical data such as IP addresses to keep the service secure (see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>).</li>
