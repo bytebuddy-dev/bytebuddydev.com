@@ -1635,3 +1635,9 @@ select.mini:not([multiple]):not([size]) { padding-right: 30px !important; backgr
 .ad-tip[hidden] { display: none; }
 .bb-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 100; background: var(--ink); color: var(--bg); font: 600 14.5px var(--body); padding: 11px 18px; border-radius: 99px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); max-width: calc(100vw - 32px); }
 .ad-self { margin: -6px 0 0; }
+.ship-more { margin-top: 18px; }
+.ship-more summary { cursor: pointer; font-weight: 700; color: var(--link); padding-left: 22px; list-style: none; }
+.ship-more summary::-webkit-details-marker { display: none; }
+.ship-more summary::after { content: ' ↓'; }
+.ship-more[open] summary::after { content: ' ↑'; }
+.ship-more .ship-log { margin-top: 18px; }

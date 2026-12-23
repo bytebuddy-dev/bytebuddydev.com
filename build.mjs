@@ -353,6 +353,7 @@ const TOOLS = [
 const toolCard = (t, big = false) =>
   `<a class="card${big ? ' big' : ''}" href="${t.url}"><div class="art art-tool" aria-hidden="true"><span>${esc(t.art[0])}</span><small>${esc(t.art[1])}</small></div><div class="body"><span class="tag${big ? ' new' : ''}">${big ? 'New · free tool' : 'Free tool'}</span><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p><span class="go">Open the tool →</span></div></a>`;
 const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const shipLi = ([d, t, u, k]) => `      <li><time datetime="${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time><span>${u ? `<a href="${u}">${esc(t)}</a>` : u === null ? `<button type="button" class="link-btn" data-open-chat>${esc(t)}</button>` : esc(t)} <em>${k}</em></span></li>`;
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
   ['2026-12-23', 'Guide: 10 AI predictions for 2027, with odds. Vote on each one', '/blog/ai-predictions-2027/', 'Guide'],
@@ -494,8 +495,11 @@ pages.push({
     <span class="kicker">Always shipping</span><h2 id="shipped-h">Something new every week</h2>
     <ol class="ship-log">
       <li class="next"><time>Up next</time><span><strong>More guides</strong> · two a week, each checked against the official docs</span></li>
-${SHIPPED.map(([d, t, u, k]) => `      <li><time datetime="${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time><span>${u ? `<a href="${u}">${esc(t)}</a>` : u === null ? `<button type="button" class="link-btn" data-open-chat>${esc(t)}</button>` : esc(t)} <em>${k}</em></span></li>`).join('\n')}
+${SHIPPED.slice(0, 6).map(shipLi).join('\n')}
     </ol>
+    <details class="ship-more"><summary>Show ${SHIPPED.length - 6} earlier updates</summary><ol class="ship-log">
+${SHIPPED.slice(6).map(shipLi).join('\n')}
+    </ol></details>
   </div>
   <div class="bookmark-card">
     <img src="/img/icon-192.png" alt="" width="72" height="72" loading="lazy">
