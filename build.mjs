@@ -461,10 +461,9 @@ pages.push({
 </div></section>
 
 <section id="tools"><div class="wrap">
-  <div class="section-head"><div><span class="kicker">Free tools</span><h2>Set up your AI coding agent in minutes</h2></div><p>Generators and checkers built on the official specs.</p></div>
+  <div class="section-head"><div><span class="kicker">New free tools</span><h2>Just added to the toolbox</h2></div><p>Every tool runs in your browser: no sign-up, nothing uploaded.</p></div>
   <div class="bento">
-${[...TOOLS].reverse().map((t, i) => toolCard(t, i === 0)).join('\n')}
-    <div class="card soon"><div class="body"><span class="tag new">Coming soon</span><h3>Next on the workbench</h3><ul><li>📝 New guides, twice a week</li><li>🧮 A new dev tool every week or two</li></ul><p>Bookmark this page (<kbd class="kbd-mod">Ctrl</kbd> + <kbd>D</kbd>) so you catch them.</p></div></div>
+<!--HOME-TOOLS-->
   </div>
 </div></section>
 
@@ -3405,6 +3404,8 @@ articlePages(POSTS, SEC.blog);
 articlePages(FIXES, SEC.fix);
 const FEATURED = POSTS.find((p) => p.featured === 'true') || POSTS[0];
 // home page: the latest guides (the home page is built before the posts are read, so it leaves a marker)
+pages[0].body = pages[0].body.replace('<!--HOME-TOOLS-->', `${toolsSorted.slice(0, 4).map((t, i) => toolCard(t, i === 0)).join('\n')}
+    <a class="card all-tools" href="/tools/"><div class="body"><span class="tag">${TOOLS.length} free tools</span><h3>See every tool</h3><ul>${TOOL_CATS.map((c) => `<li>${c.icon} ${esc(c.name)} <small>${toolsSorted.filter((t) => t.cat === c.id).length}</small></li>`).join('')}</ul><span class="go">Browse all tools →</span></div></a>`);
 pages[0].body = pages[0].body.replace('<!--LATEST-GUIDES-->', POSTS.length ? `<section id="guides"><div class="wrap">
   <div class="section-head"><div><span class="kicker">From the blog</span><h2>Short guides that actually work</h2></div><a class="head-link" href="/blog/">All guides →</a></div>
   <div class="cards">${[FEATURED, ...POSTS.filter((p) => p !== FEATURED)].slice(0, 3).map((p) => postCard(p)).join('')}</div>
