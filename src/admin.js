@@ -1,4 +1,4 @@
-// Private stats page (/admin/). Reads totals from the Worker's /stats with the admin key.
+// Private stats page (served by the Worker at a secret address, see worker/src/admin-page.js). Reads totals from the Worker's /stats with the admin key.
 // The key is kept in this browser's localStorage only after you sign in here.
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -98,7 +98,7 @@ function render(data) {
   $('#ad-countries').innerHTML = share(data.countries, (r) => `${flag(r.country)} ${esc(country(r.country))}`);
   $('#ad-devices').innerHTML = share(data.devices, (r) => ({ mobile: '📱 Phone', tablet: '📟 Tablet', desktop: '💻 Computer' })[r.device] || esc(r.device));
   $('#ad-pages').innerHTML = data.pages.length
-    ? `<table><thead><tr><th>Page</th><th>Views</th><th>Uses</th><th>Reads</th><th>Chats</th></tr></thead><tbody>${data.pages.map((p) => `<tr><td><a href="${esc(p.path)}">${esc(p.path)}</a></td><td>${fmt(p.views)}</td><td>${p.uses ? fmt(p.uses) : '–'}</td><td>${p.reads ? fmt(p.reads) : '–'}</td><td>${p.chats ? fmt(p.chats) : '–'}</td></tr>`).join('')}</tbody></table>`
+    ? `<table><thead><tr><th>Page</th><th>Views</th><th>Uses</th><th>Reads</th><th>Chats</th></tr></thead><tbody>${data.pages.map((p) => `<tr><td><a href="https://bytebuddydev.com${esc(p.path)}" target="_blank" rel="noopener">${esc(p.path)}</a></td><td>${fmt(p.views)}</td><td>${p.uses ? fmt(p.uses) : '–'}</td><td>${p.reads ? fmt(p.reads) : '–'}</td><td>${p.chats ? fmt(p.chats) : '–'}</td></tr>`).join('')}</tbody></table>`
     : '<p class="ad-empty">No visits counted yet. They start from the moment the counter went live.</p>';
   $('#ad-updated').textContent = `Updated ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
 }

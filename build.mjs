@@ -3598,35 +3598,8 @@ fs.writeFileSync(
   }).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">'),
 );
 
-// Private stats page: not in the sitemap, search or llms.txt, and noindex. Needs the admin key (a Worker secret).
-if (STATS_URL) {
-  fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
-  fs.writeFileSync(
-    path.join(OUT, 'admin', 'index.html'),
-    layout({
-      url: '/admin/',
-      title: 'Stats · Byte Buddy',
-      description: 'Private visit stats.',
-      scripts: ['admin.js'],
-      body: `<div class="wrap page-hero ad-hero"><span class="eyebrow">🔒 Private</span><h1>Site <span class="hl">stats</span></h1><p class="lead">Visits, where people come from and which tools they use. No IPs or cookies are stored.</p></div>
-<div class="wrap ad-wrap">
-<form class="panel ad-login" id="ad-login" hidden><label for="ad-key">Admin key</label><div class="ad-row"><input id="ad-key" type="password" autocomplete="current-password" required><button class="btn btn-primary" type="submit">Show stats</button></div></form>
-<p class="ad-note" id="ad-note" role="status"></p>
-<div id="ad-out" hidden>
-  <div class="ad-top"><div class="ad-range" id="ad-range" role="group" aria-label="Time range"><button type="button" data-days="1">Today</button><button type="button" data-days="7">7 days</button><button type="button" data-days="30">30 days</button><button type="button" data-days="90">90 days</button></div><span class="ad-updated" id="ad-updated"></span><button type="button" class="link-btn" id="ad-refresh">Refresh</button><button type="button" class="link-btn" id="ad-logout">Sign out</button></div>
-  <div class="ad-kpis" id="ad-kpis"></div>
-  <section class="ad-card"><h2>Visits per day</h2><div class="ad-chart" id="ad-chart"></div><details class="ad-details"><summary>Show as a table</summary><div class="ad-table" id="ad-daytable"></div></details></section>
-  <div class="ad-grid">
-    <section class="ad-card"><h2>Where visitors come from</h2><div id="ad-refs"></div></section>
-    <section class="ad-card"><h2>Countries</h2><div id="ad-countries"></div></section>
-    <section class="ad-card"><h2>Devices</h2><div id="ad-devices"></div></section>
-  </div>
-  <section class="ad-card"><h2>Pages</h2><p class="ad-hint">Uses = someone clicked, typed or dropped a file in the tool. Reads = scrolled through 70% of a post.</p><div class="ad-table" id="ad-pages"></div></section>
-</div>
-</div>`,
-    }).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, nofollow">'),
-  );
-}
+// The private stats page is served by the Worker at a secret address (worker/src/admin-page.js), not from this public repo.
+// It loads assets/admin.js and site.css from here.
 
 // assets
 await build({ entryPoints: ['src/admin.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/admin.js` });

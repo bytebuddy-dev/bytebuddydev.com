@@ -10,6 +10,7 @@
 // ≤ 10 messages of ≤ 600 characters, short answers (max_completion_tokens).
 
 import { SYSTEM_PROMPT } from './prompt.js';
+import { adminHtml, ADMIN_HEADERS } from './admin-page.js';
 import { handleHit, handleStats, record, refererPath, COUNT_ORIGINS } from './stats.js';
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
@@ -72,7 +73,14 @@ export default {
     const allowed = ALLOWED_ORIGINS.includes(origin);
     const url = new URL(request.url);
     if (url.pathname === '/hit') return handleHit(request, env, ctx);
+    // private stats page: only at the secret address (Worker secret ADMIN_PATH, at least 16 characters)
+    if (env.ADMIN_PATH && env.ADMIN_PATH.length >= 16 && url.pathname === '/' + env.ADMIN_PATH.replace(/^\/+/, '')) {
+      return request.method === 'GET' ? new Response(adminHtml(url.origin), { headers: ADMIN_HEADERS }) : new Response(null, { status: 405 });
+    }
     if (url.pathname === '/stats') {
+      // the stats page calls this from the Worker's own address (same origin: browsers may send no Origin on GET)
+      const same = !origin ? request.headers.get('Sec-Fetch-Site') === 'same-origin' : origin === url.origin;
+      if (same) return request.method === 'GET' ? handleStats(request, env, url.origin) : new Response(null, { status: 405 });
       if (!allowed) return new Response('Forbidden', { status: 403 });
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors(origin), 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization' } });
       if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });

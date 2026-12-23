@@ -111,6 +111,17 @@ console.log('✔ missing key → { fallback: true }');
   groqStatus = 200;
   await worker.fetch(new Request('https://x/chat', { method: 'POST', headers: { Origin: 'https://bytebuddydev.com', Referer: 'https://bytebuddydev.com/tools/youtube-wrapped/', 'CF-Connecting-IP': '9.9.9.9' }, body: JSON.stringify(msg('hi')) }), senv);
   assert.equal(rows.at(-1)[1], 'chat'); assert.equal(rows.at(-1)[2], '/tools/youtube-wrapped/');
+  // the stats page is served only at the secret address
+  const penv = { ...senv, ADMIN_PATH: 'p'.repeat(20) };
+  const get = (p, h = {}) => worker.fetch(new Request('https://w.example' + p, { headers: h }), penv);
+  assert.equal((await get('/' + 'p'.repeat(20))).status, 200);
+  assert.match(await (await get('/' + 'p'.repeat(20))).text(), /data-stats-url="https:\/\/w\.example\/hit"/);
+  assert.equal((await get('/admin')).status, 404);
+  assert.equal((await get('/' + 'p'.repeat(19))).status, 404);
+  assert.equal((await worker.fetch(new Request('https://w.example/x', {}), { ...senv, ADMIN_PATH: 'short' })).status, 404);
+  assert.equal((await get('/stats?days=7', { 'Sec-Fetch-Site': 'same-origin', Authorization: 'Bearer ' + senv.ADMIN_KEY })).status, 200);
+  assert.equal((await get('/stats?days=7', { 'Sec-Fetch-Site': 'same-origin', Authorization: 'Bearer nope' })).status, 401);
+  assert.equal((await get('/stats?days=7', { 'Sec-Fetch-Site': 'cross-site', Authorization: 'Bearer ' + senv.ADMIN_KEY })).status, 403);
   console.log('✔ visit counter: no IP stored, bots/other sites ignored, stats need the key');
 }
 console.log('All worker tests passed.');
