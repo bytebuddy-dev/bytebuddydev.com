@@ -3639,6 +3639,11 @@ for (const f of ['bugsy.png', 'logo.png', 'icon-192.png', 'favicon-48.png', 'gta
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, 'img', f));
 }
 fs.copyFileSync('static/img/favicon-48.png', path.join(OUT, 'favicon.ico'));
+// Pinterest pins (made by private/pins/make-pins.mjs)
+if (fs.existsSync('static/img/pins')) {
+  fs.mkdirSync(path.join(OUT, 'img', 'pins'), { recursive: true });
+  for (const f of fs.readdirSync('static/img/pins')) fs.copyFileSync(path.join('static/img/pins', f), path.join(OUT, 'img', 'pins', f));
+}
 
 fs.writeFileSync(path.join(OUT, 'assets', 'search.json'), JSON.stringify(search));
 
@@ -3674,11 +3679,17 @@ fs.writeFileSync(
 // RSS for the blog
 if (POSTS.length) {
   const x = (v) => esc(v).replace(/'/g, '&#39;');
-  const items = POSTS.map((p) => `<item><title>${x(p.title)}</title><link>${ORIGIN}${p.url}</link><guid>${ORIGIN}${p.url}</guid><pubDate>${new Date(p.date + 'T12:00:00Z').toUTCString()}</pubDate><description>${x(p.description)}</description></item>`);
+  // tall pin image per post (Pinterest auto-publish needs one); falls back to the site image
+  const rssImage = (p) => {
+    const pin = `static/img/pins/blog-${p.url.split('/').filter(Boolean).pop()}.jpg`;
+    const [u, n] = fs.existsSync(pin) ? [`${ORIGIN}/img/pins/${path.basename(pin)}`, fs.statSync(pin).size] : [`${ORIGIN}/img/og.jpg`, fs.statSync('static/img/og.jpg').size];
+    return `<enclosure url="${u}" length="${n}" type="image/jpeg"/><media:content url="${u}" medium="image" type="image/jpeg"/>`;
+  };
+  const items = POSTS.map((p) => `<item><title>${x(p.title)}</title><link>${ORIGIN}${p.url}</link><guid>${ORIGIN}${p.url}</guid><pubDate>${new Date(p.date + 'T12:00:00Z').toUTCString()}</pubDate><description>${x(p.description)}</description>${rssImage(p)}</item>`);
   fs.writeFileSync(
     path.join(OUT, 'blog', 'rss.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/"><channel>
 <title>Byte Buddy Blog</title><link>${ORIGIN}/blog/</link><description>Practical guides to Claude Code, MCP and AI coding agents.</description><language>en</language>
 <atom:link href="${ORIGIN}/blog/rss.xml" rel="self" type="application/rss+xml"/>
 ${items.join('\n')}
