@@ -79,4 +79,38 @@ console.log('✔ missing key → { fallback: true }');
   }
   console.log('✔ Cloudflare rate limits (per visitor and site-wide) stop the Groq call');
 }
+// visit counter: /hit stores no IP or user agent, ignores bots and other sites; /stats needs the admin key
+{
+  const rows = [];
+  const DB = { prepare: (sql) => ({ bind: (...a) => ({ run: async () => { if (sql.startsWith('INSERT')) rows.push(a); return {}; }, all: async () => ({ results: sql.includes('COUNT(*) AS views') ? [{ views: 3 }] : [] }) }) }) };
+  const senv = { ...env, DB, ADMIN_KEY: 'k'.repeat(40) };
+  const hit = (body, { origin = 'https://bytebuddydev.com', ua = 'Mozilla/5.0 (iPhone) Mobile', ip = '8.8.8.8' } = {}) =>
+    worker.fetch(new Request('https://x/hit', { method: 'POST', headers: { Origin: origin, 'User-Agent': ua, 'CF-Connecting-IP': ip, 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }), senv);
+  let res = await hit({ k: 'view', p: '/tools/2027-calendar/', r: 'www.Google.com', l: 1 });
+  assert.equal(res.status, 204);
+  assert.equal(rows.length, 1);
+  const [ts, kind, path, ref, country, device, land] = rows[0];
+  assert.ok(ts > 0); assert.equal(kind, 'view'); assert.equal(path, '/tools/2027-calendar/'); assert.equal(ref, 'google.com');
+  assert.equal(country, 'XX'); assert.equal(device, 'mobile'); assert.equal(land, 1);
+  assert.ok(!rows[0].includes('8.8.8.8'), 'IP must not be stored');
+  await hit({ k: 'view', p: '/' }, { ua: 'Googlebot/2.1' });
+  await hit({ k: 'view', p: '/' }, { origin: 'https://evil.example' });
+  await hit({ k: 'view', p: '/' }, { origin: 'http://localhost:4321' });
+  await hit({ k: 'view', p: '/<script>' });
+  assert.equal(rows.length, 1, 'bots, other sites, localhost and bad paths are not stored');
+  assert.equal((await hit({ k: 'hack', p: '/' })).status, 400);
+  const st = (key, origin = 'https://bytebuddydev.com') => worker.fetch(new Request('https://x/stats?days=7&tz=300', { headers: { Origin: origin, Authorization: 'Bearer ' + key } }), senv);
+  assert.equal((await st('wrong')).status, 401);
+  assert.equal((await st('')).status, 401);
+  assert.equal((await st(senv.ADMIN_KEY, 'https://evil.example')).status, 403);
+  res = await st(senv.ADMIN_KEY);
+  assert.equal(res.status, 200);
+  const sj = await res.json();
+  assert.equal(sj.days, 7); assert.equal(sj.live, 3); assert.ok(Array.isArray(sj.pages));
+  // a chat message from the live site counts as a 'chat' on the page it came from
+  groqStatus = 200;
+  await worker.fetch(new Request('https://x/chat', { method: 'POST', headers: { Origin: 'https://bytebuddydev.com', Referer: 'https://bytebuddydev.com/tools/youtube-wrapped/', 'CF-Connecting-IP': '9.9.9.9' }, body: JSON.stringify(msg('hi')) }), senv);
+  assert.equal(rows.at(-1)[1], 'chat'); assert.equal(rows.at(-1)[2], '/tools/youtube-wrapped/');
+  console.log('✔ visit counter: no IP stored, bots/other sites ignored, stats need the key');
+}
 console.log('All worker tests passed.');

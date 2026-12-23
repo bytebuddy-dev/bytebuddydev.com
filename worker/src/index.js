@@ -1,6 +1,7 @@
 // Bugsy AI: a Cloudflare Worker between the website chat and the Groq API.
 // The Groq key lives here as a secret (never in the website's code).
 //
+// POST /hit, GET /stats: the site's visit counter (see stats.js).
 // POST /chat  { messages: [{ role: 'user' | 'assistant', content }] }
 //   → { reply, action: 'none' | 'skill' | 'contact', skill_md }
 //   → { fallback: true } when Groq is unavailable or the quota is used up (the site then uses scripted Bugsy)
@@ -9,6 +10,7 @@
 // ≤ 10 messages of ≤ 600 characters, short answers (max_completion_tokens).
 
 import { SYSTEM_PROMPT } from './prompt.js';
+import { handleHit, handleStats, record, refererPath, COUNT_ORIGINS } from './stats.js';
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const DEFAULT_MODEL = 'openai/gpt-oss-20b';
@@ -65,10 +67,17 @@ const cors = (origin) => ({
 const json = (body, status, origin) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...cors(origin) } });
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';
     const allowed = ALLOWED_ORIGINS.includes(origin);
     const url = new URL(request.url);
+    if (url.pathname === '/hit') return handleHit(request, env, ctx);
+    if (url.pathname === '/stats') {
+      if (!allowed) return new Response('Forbidden', { status: 403 });
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors(origin), 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization' } });
+      if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
+      return handleStats(request, env, origin);
+    }
     if (url.pathname !== '/chat') return new Response('Not found', { status: 404 });
     if (request.method === 'OPTIONS') return allowed ? new Response(null, { status: 204, headers: cors(origin) }) : new Response(null, { status: 403 });
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
@@ -89,6 +98,10 @@ export default {
       .slice(-MAX_MESSAGES)
       .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
     if (!clean.length || clean[clean.length - 1].role !== 'user') return json({ error: 'no user message' }, 400, origin);
+    if (COUNT_ORIGINS.includes(origin)) {
+      const job = record(env, 'chat', refererPath(request) || '/', '', false, request);
+      if (job) ctx?.waitUntil ? ctx.waitUntil(job) : await job;
+    }
     if (!env.GROQ_API_KEY) return json({ fallback: true }, 200, origin);
 
     try {

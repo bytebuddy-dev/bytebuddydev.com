@@ -171,3 +171,42 @@ if (!saveData && document.getElementById('bugsy-canvas')) {
   addEventListener('hashchange', openHash);
   openHash();
 }
+
+// Visit counter: sends the page path, the site you came from (just its name, like google.com), whether this is
+// the first page of your visit, and later whether you used the tool or read most of the post.
+// No cookies, nothing saved on your device, and the server doesn't store your IP address (see /privacy/).
+{
+  const url = document.documentElement.dataset.statsUrl;
+  if (url && navigator.sendBeacon) {
+    let from = '';
+    try { from = document.referrer ? new URL(document.referrer).hostname : ''; } catch {}
+    const internal = from === location.hostname;
+    const utm = new URLSearchParams(location.search).get('utm_source') || '';
+    const base = { p: location.pathname, r: (utm || (internal ? '' : from)).slice(0, 80), l: internal ? 0 : 1 };
+    const send = (k) => navigator.sendBeacon(url, new Blob([JSON.stringify({ ...base, k })], { type: 'text/plain' }));
+    send('view');
+    const main = document.getElementById('main');
+    const path = location.pathname;
+    if (main && /^\/tools\/[^/]+\/$/.test(path)) {
+      // "used the tool": the first click on a button, a file picked or dropped, or typing in the tool
+      let used = false;
+      const use = (e) => {
+        if (used || (e.type !== 'drop' && !e.target.closest?.('button, input, textarea, select, [role=tab], label, .drop, [class*="drop"]'))) return;
+        if (e.target.closest('.faq, details, nav, .crumbs')) return;
+        used = true;
+        send('use');
+      };
+      for (const t of ['click', 'change', 'input', 'drop']) main.addEventListener(t, use, { capture: true, passive: true });
+    }
+    if (/^\/(blog|fix)\/[^/]+\/$/.test(path)) {
+      // "read": scrolled through 70% of the page
+      const check = () => {
+        const seen = (scrollY + innerHeight) / document.documentElement.scrollHeight;
+        if (seen < 0.7) return;
+        removeEventListener('scroll', check);
+        send('read');
+      };
+      addEventListener('scroll', check, { passive: true });
+    }
+  }
+}

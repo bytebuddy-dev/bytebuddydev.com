@@ -33,6 +33,8 @@ const SERVER_COUNT = MCP_SERVERS.length;
 const ORIGIN = 'https://bytebuddydev.com';
 // AI Bugsy: the deployed Worker's /chat URL (public; the Groq key is a Worker secret). BUGSY_AI_URL=http://localhost:8787/chat to test locally.
 const AI_URL = process.env.BUGSY_AI_URL ?? 'https://bugsy-ai.bugsy-ai.workers.dev/chat'; // BUGSY_AI_URL= (empty) for scripted Bugsy only
+// Visit counter + private stats (same Worker, see worker/src/stats.js). STATS_URL= (empty) turns counting off.
+const STATS_URL = process.env.STATS_URL ?? 'https://bugsy-ai.bugsy-ai.workers.dev';
 const OUT = 'docs';
 const TODAY = new Date().toISOString().slice(0, 10);
 const SOCIAL = {
@@ -98,7 +100,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
-  `connect-src 'self'${AI_URL ? ' ' + new URL(AI_URL).origin : ''}`,
+  `connect-src 'self'${[...new Set([AI_URL, STATS_URL].filter(Boolean).map((u) => new URL(u).origin))].map((o) => ' ' + o).join('')}`,
   'frame-src https://www.youtube-nocookie.com',
   "worker-src 'self' blob:",
   "object-src 'none'",
@@ -108,7 +110,7 @@ const CSP = [
 
 /** Full HTML page. `scripts` = extra page scripts in /assets (e.g. a tool). */
 const layout = ({ url, title, description, image = '/img/og.jpg', body, schema = [], type = 'website', scripts = [] }) => `<!doctype html>
-<html lang="en"${AI_URL ? ` data-ai-url="${esc(AI_URL)}"` : ''}>
+<html lang="en"${AI_URL ? ` data-ai-url="${esc(AI_URL)}"` : ''}${STATS_URL ? ` data-stats-url="${esc(STATS_URL)}/hit"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -3500,7 +3502,15 @@ pages.push({
 <div class="wrap page-hero">${crumbs([['/', 'Home'], ['/privacy/', 'Privacy']])}<h1>Privacy policy</h1><p class="meta">Last updated: ${TODAY}</p></div>
 <article class="wrap article">
 <h2>What we collect</h2>
-<p>This website does not use cookies, analytics or accounts, and we don't collect personal information. Bugsy's greeting remembers that you've seen it using your browser's session storage, and your light/dark choice is saved in your browser's local storage. On the blog, your browser also remembers which guides you've read, how far you got and your text size, so it can show ✓ Read and offer to continue where you left off. None of it ever leaves your device.</p>
+<p>This website does not use cookies or accounts, and we don't collect personal information. Bugsy's greeting remembers that you've seen it using your browser's session storage, and your light/dark choice is saved in your browser's local storage. On the blog, your browser also remembers which guides you've read, how far you got and your text size, so it can show ✓ Read and offer to continue where you left off. None of it ever leaves your device.</p>
+${STATS_URL ? `<h2>Visit counter</h2>
+<p>To see which pages and tools are useful, each page you open sends a small note to our server (a Cloudflare Worker) with:</p>
+<ul>
+<li>the page's address, for example <code>/tools/2027-calendar/</code></li>
+<li>the name of the site you came from, for example <code>google.com</code> (not the full address), or the <code>utm_source</code> in the link</li>
+<li>whether it's the first page of your visit, and later whether you used the tool or read most of the post</li>
+</ul>
+<p>Cloudflare adds your country and we note your device type (phone, tablet or computer). We store those with the time. We do <strong>not</strong> store your IP address, your browser details, cookies or any ID, so a visit can't be linked to you or to your other visits. Counts are kept for about 13 months, then deleted. Nothing is saved on your device for this.</p>` : ''}
 <h2>Third-party services</h2>
 <ul>
 <li><strong>Hosting:</strong> the site is served by GitHub Pages. GitHub may log technical data such as IP addresses to keep the service secure (see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>).</li>
@@ -3588,7 +3598,38 @@ fs.writeFileSync(
   }).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">'),
 );
 
+// Private stats page: not in the sitemap, search or llms.txt, and noindex. Needs the admin key (a Worker secret).
+if (STATS_URL) {
+  fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
+  fs.writeFileSync(
+    path.join(OUT, 'admin', 'index.html'),
+    layout({
+      url: '/admin/',
+      title: 'Stats · Byte Buddy',
+      description: 'Private visit stats.',
+      scripts: ['admin.js'],
+      body: `<div class="wrap page-hero ad-hero"><span class="eyebrow">🔒 Private</span><h1>Site <span class="hl">stats</span></h1><p class="lead">Visits, where people come from and which tools they use. No IPs or cookies are stored.</p></div>
+<div class="wrap ad-wrap">
+<form class="panel ad-login" id="ad-login" hidden><label for="ad-key">Admin key</label><div class="ad-row"><input id="ad-key" type="password" autocomplete="current-password" required><button class="btn btn-primary" type="submit">Show stats</button></div></form>
+<p class="ad-note" id="ad-note" role="status"></p>
+<div id="ad-out" hidden>
+  <div class="ad-top"><div class="ad-range" id="ad-range" role="group" aria-label="Time range"><button type="button" data-days="1">Today</button><button type="button" data-days="7">7 days</button><button type="button" data-days="30">30 days</button><button type="button" data-days="90">90 days</button></div><span class="ad-updated" id="ad-updated"></span><button type="button" class="link-btn" id="ad-refresh">Refresh</button><button type="button" class="link-btn" id="ad-logout">Sign out</button></div>
+  <div class="ad-kpis" id="ad-kpis"></div>
+  <section class="ad-card"><h2>Visits per day</h2><div class="ad-chart" id="ad-chart"></div><details class="ad-details"><summary>Show as a table</summary><div class="ad-table" id="ad-daytable"></div></details></section>
+  <div class="ad-grid">
+    <section class="ad-card"><h2>Where visitors come from</h2><div id="ad-refs"></div></section>
+    <section class="ad-card"><h2>Countries</h2><div id="ad-countries"></div></section>
+    <section class="ad-card"><h2>Devices</h2><div id="ad-devices"></div></section>
+  </div>
+  <section class="ad-card"><h2>Pages</h2><p class="ad-hint">Uses = someone clicked, typed or dropped a file in the tool. Reads = scrolled through 70% of a post.</p><div class="ad-table" id="ad-pages"></div></section>
+</div>
+</div>`,
+    }).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, nofollow">'),
+  );
+}
+
 // assets
+await build({ entryPoints: ['src/admin.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/admin.js` });
 await build({ entryPoints: ['src/scene.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/scene.js`, legalComments: 'none' });
 await build({ entryPoints: ['src/tools/skill-md.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-skill-md.js` });
 await build({ entryPoints: ['src/tools/mcp-config.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-mcp-config.js` });

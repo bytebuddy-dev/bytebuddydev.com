@@ -16,3 +16,14 @@ simple = { limit = 8, period = 60 }
 name = "ALL"
 namespace_id = "1002"
 simple = { limit = 60, period = 60 }
+
+# Visit counter (no IPs stored). Table: src/schema.sql
+[[ratelimits]]
+name = "HITS"
+namespace_id = "1003"
+simple = { limit = 60, period = 60 }
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bytebuddy-stats"
+database_id = "9bb48e39-d641-4bd9-a5e1-35ec5a7e302f"
