@@ -1632,3 +1632,4 @@ select.mini:not([multiple]):not([size]) { padding-right: 30px !important; backgr
 @media (max-width: 520px) { .ad-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ad-row { flex-direction: column; } }
 .ad-login[hidden] { display: none; }
 .ad-bar span[style="height:0%"] { display: none; }
+.ad-tip[hidden] { display: none; }
