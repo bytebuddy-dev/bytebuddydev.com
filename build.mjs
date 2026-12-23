@@ -120,6 +120,7 @@ const layout = ({ url, title, description, image = '/img/og.jpg', body, schema =
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${ORIGIN}${url}">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="p:domain_verify" content="25bb2091bf2facfd64b23a6576c7ccfa">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
