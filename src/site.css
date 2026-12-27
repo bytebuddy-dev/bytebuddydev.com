@@ -1641,3 +1641,10 @@ select.mini:not([multiple]):not([size]) { padding-right: 30px !important; backgr
 .ship-more summary::after { content: ' ↓'; }
 .ship-more[open] summary::after { content: ' ↑'; }
 .ship-more .ship-log { margin-top: 18px; }
+
+/* ---------- /gta/: embedded game and long code ---------- */
+.game-frame { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 78vh; border: 1px solid var(--line); border-radius: 18px; background: #120a24; box-shadow: var(--shadow); margin-bottom: 26px; }
+@media (max-width: 640px) { .game-frame { aspect-ratio: auto; height: 74vh; } }
+.article .code-scroll { max-height: 440px; overflow: auto; border-radius: 14px; margin: 1.2em 0; }
+.article .code-scroll pre { margin: 0; }
+.playing :is(#bugsy-canvas, #bugsy-bubble, #chat-launch) { visibility: hidden !important; pointer-events: none !important; }

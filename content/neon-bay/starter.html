@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>My GTA-style game</title>
+<style>body { margin: 0; overflow: hidden; } canvas { display: block; }</style>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d'), keys = {};
+const car = { x: 0, y: 0, angle: 0, speed: 0 };
+onkeydown = (e) => { keys[e.key] = true; if (e.key.startsWith('Arrow')) e.preventDefault(); };
+onkeyup = (e) => { keys[e.key] = false; };
+
+function frame() {
+  c.width = innerWidth; c.height = innerHeight;
+  // drive: arrow keys
+  if (keys.ArrowUp) car.speed += 0.15;
+  if (keys.ArrowDown) car.speed -= 0.15;
+  car.speed *= 0.98;
+  const turn = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0);
+  car.angle += turn * 0.012 * car.speed;
+  car.x += Math.cos(car.angle) * car.speed;
+  car.y += Math.sin(car.angle) * car.speed;
+
+  // the camera follows the car
+  g.fillStyle = '#2c2543'; g.fillRect(0, 0, c.width, c.height);
+  g.translate(c.width / 2 - car.x, c.height / 2 - car.y);
+  // city blocks: one every 300 pixels
+  const bx = Math.round(car.x / 300), by = Math.round(car.y / 300);
+  g.fillStyle = '#a855f7';
+  for (let i = bx - 5; i <= bx + 5; i++) for (let j = by - 4; j <= by + 4; j++) g.fillRect(i * 300 + 50, j * 300 + 50, 200, 200);
+  // the car
+  g.translate(car.x, car.y); g.rotate(car.angle);
+  g.fillStyle = '#ff4d9d'; g.fillRect(-20, -10, 40, 20);
+  g.fillStyle = '#ffd400'; g.fillRect(14, -9, 6, 18);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>

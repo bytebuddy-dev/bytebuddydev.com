@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>GTA 6-Style Portfolio Built with Claude Code (Free Code + Prompts)</title>
-<meta name="description" content="A GTA 6-style developer portfolio with working cheat codes, built with Claude Code in plain HTML, CSS and JS. Play it, then get the code and the prompts.">
+<title>GTA 6-Style HTML Code: Free Browser Game + Claude Prompts</title>
+<meta name="description" content="Play a GTA-style game made with Claude in one HTML file, then copy the full code and the 5 prompts. Plus a GTA 6-style portfolio. Free, no libraries.">
 <link rel="canonical" href="https://bytebuddydev.com/gta/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="p:domain_verify" content="25bb2091bf2facfd64b23a6576c7ccfa">
@@ -16,10 +16,10 @@
 <script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:site_name" content="Byte Buddy">
 <meta property="og:type" content="article">
-<meta property="og:title" content="GTA 6-Style Portfolio Built with Claude Code (Free Code + Prompts)">
-<meta property="og:description" content="A GTA 6-style developer portfolio with working cheat codes, built with Claude Code in plain HTML, CSS and JS. Play it, then get the code and the prompts.">
+<meta property="og:title" content="GTA 6-Style HTML Code: Free Browser Game + Claude Prompts">
+<meta property="og:description" content="Play a GTA-style game made with Claude in one HTML file, then copy the full code and the 5 prompts. Plus a GTA 6-style portfolio. Free, no libraries.">
 <meta property="og:url" content="https://bytebuddydev.com/gta/">
-<meta property="og:image" content="https://bytebuddydev.com/img/gta-thumb.jpg">
+<meta property="og:image" content="https://bytebuddydev.com/img/neon-bay.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/img/icon-192.png">
@@ -27,31 +27,731 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=my0k9m35">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"GTA Portfolio","item":"https://bytebuddydev.com/gta/"}]},{"@type":"VideoObject","name":"I Built a GTA 6 Style Portfolio with Claude Code","description":"Building a GTA 6-style developer portfolio with Claude Code: parallax sunset, wanted-level skills, mission cards, a minimap and working cheat codes, plus the 8 bugs Claude made and how screenshots caught them.","thumbnailUrl":["https://bytebuddydev.com/img/gta-thumb.jpg","https://i.ytimg.com/vi/hEl5TOqYgd0/hqdefault.jpg"],"uploadDate":"2026-11-21T12:16:25-08:00","duration":"PT7M42S","contentUrl":"https://www.youtube.com/watch?v=hEl5TOqYgd0","embedUrl":"https://www.youtube.com/embed/hEl5TOqYgd0","publisher":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
+<link rel="stylesheet" href="/assets/site.css?v=my6arcwy">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Built with AI","item":"https://bytebuddydev.com/gta/"}]},{"@type":"VideoObject","name":"I Built a GTA 6 Style Portfolio with Claude Code","description":"Building a GTA 6-style developer portfolio with Claude Code: parallax sunset, wanted-level skills, mission cards, a minimap and working cheat codes, plus the 8 bugs Claude made and how screenshots caught them.","thumbnailUrl":["https://bytebuddydev.com/img/gta-thumb.jpg","https://i.ytimg.com/vi/hEl5TOqYgd0/hqdefault.jpg"],"uploadDate":"2026-11-21T12:16:25-08:00","duration":"PT7M42S","contentUrl":"https://www.youtube.com/watch?v=hEl5TOqYgd0","embedUrl":"https://www.youtube.com/embed/hEl5TOqYgd0","publisher":{"@id":"https://bytebuddydev.com/#org"}},{"@type":"SoftwareSourceCode","name":"Neon Bay: a GTA-style browser game in one HTML file","description":"A small open-world driving game made with Claude: missions, traffic, police and cheat codes in plain HTML, CSS and JavaScript.","programmingLanguage":["HTML","JavaScript"],"license":"https://opensource.org/license/mit","url":"https://bytebuddydev.com/gta/","image":"https://bytebuddydev.com/img/neon-bay.jpg","author":{"@id":"https://bytebuddydev.com/#org"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
-<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm" aria-current="page">GTA Portfolio</a><a href="/about/" class="hide-xs">About</a></nav>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/gta/" class="hide-sm" aria-current="page">Built with AI</a><a href="/about/" class="hide-xs">About</a></nav>
 <button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
 <button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
 </div></header>
 <main id="main">
 
-<div class="wrap page-hero"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / GTA Portfolio</nav>
-<span class="eyebrow">🎮 Built with Claude Code</span>
-<h1>A <span class="hl">GTA 6-style</span> portfolio with working cheat codes</h1>
-<p class="lead">Plain HTML, CSS and JavaScript. No framework, no build step. Watch the build, play the live site, then make your own with the prompts below.</p>
+<div class="wrap page-hero"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Built with AI</nav>
+<span class="eyebrow">🤖 Built with Claude</span>
+<h1>GTA 6-style <span class="hl">HTML code</span>: a game Claude made in one file</h1>
+<p class="lead">Play it here, copy the code, then use our 5 prompts to make your own with AI. No libraries, no build step, free to change.</p>
+</div>
+<div class="wrap">
+<iframe class="game-frame" src="/play/neon-bay/" title="Neon Bay, a GTA-style browser game" loading="lazy" sandbox="allow-scripts" allow="autoplay"></iframe>
 </div>
 <article class="wrap article">
+<div class="links">
+  <a class="btn btn-primary" href="#game-code">Copy the code</a>
+  <a class="btn btn-ghost" href="/play/neon-bay/index.html" download="neon-bay.html">Download the file</a>
+  <a class="btn btn-ghost" href="/play/neon-bay/">Play full screen</a>
+</div>
+<p class="note"><strong>This isn't GTA 6.</strong> Neon Bay is our own small game in that style, with its own city, art and characters. It isn't affiliated with Rockstar Games or Take-Two, and no HTML file can contain the real game. If a site offers you the "real GTA 6" to download or play in a browser, close it.</p>
+
+<h2 id="how-to-play">How to play</h2>
+<table><thead><tr><th>Do this</th><th>Keyboard</th><th>Phone</th></tr></thead><tbody>
+<tr><td>Walk or drive</td><td><code>W A S D</code> or arrow keys</td><td>Left stick</td></tr>
+<tr><td>Get in or out of a car</td><td><code>E</code></td><td>Car button</td></tr>
+<tr><td>Drift</td><td><code>Space</code></td><td>Drift button</td></tr>
+<tr><td>Cheats</td><td>Type <code>TURBO</code>, <code>NOCOPS</code>, <code>DISCO</code> or <code>CASH</code></td><td>Tap one in the menu</td></tr>
+</tbody></table>
+<p>Drive to the yellow ring to start a job, then race to the green one. If you get stars, stay out of sight of the police until they fade.</p>
+
+<h2 id="game-code">The full HTML code</h2>
+<ol>
+<li>Press <strong>Copy</strong> on the code below.</li>
+<li>Paste it into a new text file and save it as <code>index.html</code>.</li>
+<li>Double-click the file. It opens in your browser and works offline.</li>
+</ol>
+<p>It's 582 lines, MIT licensed, so you can change it and publish your own version. Start with the settings at the top: <code>CAR.top</code> is the top speed and <code>JOBS</code> is the list of missions.</p>
+<div class="code-scroll" tabindex="0" role="region" aria-label="Full game code"><pre><code>&lt;!doctype html&gt;
+&lt;!--
+  NEON BAY: a small GTA-style open-world browser game in one HTML file.
+  No libraries, no image files, no build step. Save this file as index.html and open it in a browser.
+  Made by Byte Buddy with Claude. Prompts and guide: https://bytebuddydev.com/gta/
+  MIT licensed. A fan-style project: not affiliated with Rockstar Games or Take-Two Interactive.
+--&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;Neon Bay: a GTA-style game in one HTML file&lt;/title&gt;
+&lt;style&gt;
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #120a24; color: #fff; font: 600 15px system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hud { position: absolute; pointer-events: none; text-shadow: 0 2px 6px #000a; }
+  #cash { top: 14px; right: 16px; font-size: 26px; font-weight: 800; color: #7dffb0; text-align: right; }
+  #stars { top: 46px; right: 16px; font-size: 22px; letter-spacing: 3px; color: #fff3; }
+  #stars b { color: #ffd400; }
+  #stars.fade b { animation: blink .5s infinite alternate; }
+  @keyframes blink { to { opacity: .25; } }
+  #job { top: 14px; left: 16px; max-width: min(330px, 56vw); background: #0b0716c9; border-left: 4px solid #ff4d9d; border-radius: 0 10px 10px 0; padding: 9px 13px; line-height: 1.35; }
+  #job small { display: block; color: #ffb3d4; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  #job i { font-style: normal; color: #ffd400; }
+  #toast { top: 27%; left: 0; right: 0; text-align: center; font-size: clamp(24px, 6vw, 48px); font-weight: 900; color: #ffd400; opacity: 0; transition: opacity .3s; padding: 0 16px; }
+  #toast small { display: block; font-size: 17px; color: #fff; margin-top: 4px; }
+  #hint { bottom: 18px; left: 0; right: 0; text-align: center; }
+  #hint span { background: #0b0716c9; padding: 8px 14px; border-radius: 99px; }
+  #hint span:empty { display: none; }
+  #menu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 16px; background: radial-gradient(#1a0f3488, #0b0716e6); overflow: auto; }
+  #menu[hidden] { display: none; }
+  #menu h1 { margin: 0; font-size: clamp(40px, 11vw, 92px); line-height: .95; font-weight: 900; font-style: italic; background: linear-gradient(#ffd400, #ff4d9d 60%, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #menu p { margin: 0; color: #ded3f5; max-width: 560px; line-height: 1.5; }
+  kbd { background: #2b1d4d; border: 1px solid #58428f; border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; font: 700 13px system-ui; }
+  button { font: 800 17px system-ui; border: 0; border-radius: 12px; padding: 13px 28px; background: #ffd400; color: #000; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .cheats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .cheats button { font-size: 13px; padding: 9px 13px; background: #2b1d4d; color: #fff; border: 1px solid #58428f; }
+  .pad { position: absolute; display: none; }
+  .touch .pad { display: flex; }
+  #stick { left: 20px; bottom: 24px; width: 124px; height: 124px; border-radius: 50%; background: #ffffff1c; border: 2px solid #fff4; align-items: center; justify-content: center; }
+  #knob { width: 52px; height: 52px; border-radius: 50%; background: #ffffffa6; }
+  #btns { right: 16px; bottom: 24px; gap: 10px; align-items: flex-end; }
+  #btns button { width: 72px; height: 72px; border-radius: 50%; padding: 0; font-size: 13px; background: #ff4d9dcc; color: #fff; }
+  #pause { position: absolute; right: 16px; top: 80px; padding: 7px 12px; font-size: 13px; background: #0b0716c9; color: #fff; }
+  .for-touch, .touch .for-keys { display: none; }
+  .touch .for-touch { display: block; }
+  .touch #hint { bottom: 164px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;canvas id=&quot;c&quot; aria-label=&quot;Neon Bay game&quot;&gt;&lt;/canvas&gt;
+&lt;div id=&quot;job&quot; class=&quot;hud&quot; hidden&gt;&lt;/div&gt;
+&lt;div id=&quot;cash&quot; class=&quot;hud&quot; hidden&gt;$0&lt;/div&gt;
+&lt;div id=&quot;stars&quot; class=&quot;hud&quot; hidden&gt;&lt;/div&gt;
+&lt;div id=&quot;toast&quot; class=&quot;hud&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;hint&quot; class=&quot;hud&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;button id=&quot;pause&quot; type=&quot;button&quot; hidden&gt;Menu&lt;/button&gt;
+&lt;div id=&quot;stick&quot; class=&quot;pad&quot;&gt;&lt;div id=&quot;knob&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;btns&quot; class=&quot;pad&quot;&gt;&lt;button id=&quot;bDrift&quot; type=&quot;button&quot;&gt;Drift&lt;/button&gt;&lt;button id=&quot;bCar&quot; type=&quot;button&quot;&gt;Car&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;menu&quot;&gt;
+  &lt;h1&gt;NEON BAY&lt;/h1&gt;
+  &lt;p id=&quot;intro&quot;&gt;You're Bugsy, a courier with a deadline. Grab any car, deliver the jobs, and lose the cops.&lt;/p&gt;
+  &lt;button id=&quot;play&quot; type=&quot;button&quot;&gt;Play&lt;/button&gt;
+  &lt;p class=&quot;for-touch&quot;&gt;Left stick to move · &lt;b&gt;Car&lt;/b&gt; to get in or out · &lt;b&gt;Drift&lt;/b&gt; for corners&lt;/p&gt;
+  &lt;p class=&quot;for-keys&quot;&gt;&lt;kbd&gt;W&lt;/kbd&gt; &lt;kbd&gt;A&lt;/kbd&gt; &lt;kbd&gt;S&lt;/kbd&gt; &lt;kbd&gt;D&lt;/kbd&gt; or arrows to move · &lt;kbd&gt;E&lt;/kbd&gt; get in or out · &lt;kbd&gt;Space&lt;/kbd&gt; drift · &lt;kbd&gt;Esc&lt;/kbd&gt; menu&lt;/p&gt;
+  &lt;p&gt;Cheats: type them while playing, or tap one.&lt;/p&gt;
+  &lt;div class=&quot;cheats&quot;&gt;&lt;button type=&quot;button&quot;&gt;TURBO&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;NOCOPS&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;DISCO&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;CASH&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+'use strict';
+// ---------- settings: change these first ----------
+const CELL = 420;          // distance between two roads
+const ROAD = 130;          // road width
+const N = 9;               // the city is N x N blocks
+const SAND = 210;          // beach around the island
+const CAR = { accel: 430, top: 470, brake: 700, turn: 2.9, grip: 7, drift: 1.5 };
+const TRAFFIC = 26, PEOPLE = 60;
+const CITY = N * CELL;
+const COLORS = ['#ff4d9d', '#22d3ee', '#ffd400', '#a855f7', '#f97316', '#e2e8f0', '#4ade80'];
+
+// Every job: pick up at one place, drop at another. x and y are grid positions (.5 = halfway along a road).
+const JOBS = [
+  { name: 'First commit', from: [4.5, 4], to: [6, 3.5], time: 60, pay: 200, a: 'Pick up the laptop', b: 'Deliver the laptop before stand-up' },
+  { name: 'Coffee.exe', from: [7.5, 5], to: [3, 6.5], time: 60, pay: 350, a: 'Collect 12 coffees', b: 'Get them to the dev team while they are hot' },
+  { name: 'Hotfix run', from: [2.5, 7], to: [8, 1.5], time: 70, pay: 500, a: 'Grab the USB stick with the fix', b: 'Production is waiting' },
+  { name: 'Prod is down', from: [7, 0.5], to: [1, 4.5], time: 75, pay: 900, stars: 2, a: 'Take the backup drive', b: 'The cops think you stole it. Drive!' },
+  { name: 'Push to main', from: [0.5, 2], to: [8.5, 8], time: 95, pay: 2000, stars: 3, a: 'Pick up the golden keyboard', b: 'Everyone is after you. Cross the city' },
+];
+
+// ---------- small helpers ----------
+const $ = (id) =&gt; document.getElementById(id);
+const clamp = (v, a, b) =&gt; Math.max(a, Math.min(b, v));
+const dist = (a, b) =&gt; Math.hypot(a.x - b.x, a.y - b.y);
+const angleTo = (from, to) =&gt; { let d = (to - from) % (Math.PI * 2); if (d &gt; Math.PI) d -= Math.PI * 2; if (d &lt; -Math.PI) d += Math.PI * 2; return d; };
+let seed = 7;
+const seeded = () =&gt; { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; // same city every time
+const rnd = (a, b) =&gt; a + Math.random() * (b - a);
+const pick = (list) =&gt; list[Math.floor(Math.random() * list.length)];
+
+// ---------- the city ----------
+const buildings = [], palms = [], blocks = [];
+for (let by = 0; by &lt; N; by++) for (let bx = 0; bx &lt; N; bx++) {
+  const x = bx * CELL + ROAD / 2, y = by * CELL + ROAD / 2, w = CELL - ROAD;
+  const kind = seeded() &lt; 0.16 ? 'park' : 'city';
+  blocks.push({ x, y, w, kind });
+  if (kind === 'park') {
+    for (let i = 0; i &lt; 7; i++) palms.push({ x: x + 40 + seeded() * (w - 80), y: y + 40 + seeded() * (w - 80), s: 0.8 + seeded() * 0.5 });
+    continue;
+  }
+  const pad = 30, inner = w - pad * 2, gap = 18, r = seeded();
+  const parts = r &lt; 0.3 ? [[0, 0, 1, 1]] : r &lt; 0.55 ? [[0, 0, .5, 1], [.5, 0, .5, 1]] : r &lt; 0.75 ? [[0, 0, 1, .5], [0, .5, 1, .5]] : [[0, 0, .5, .5], [.5, 0, .5, .5], [0, .5, .5, .5], [.5, .5, .5, .5]];
+  for (const [px, py, pw, ph] of parts) {
+    const b = { x: x + pad + px * inner, y: y + pad + py * inner, w: pw * inner, h: ph * inner };
+    if (pw &lt; 1) { b.w -= gap / 2; if (px) b.x += gap / 2; }
+    if (ph &lt; 1) { b.h -= gap / 2; if (py) b.y += gap / 2; }
+    b.tall = 0.12 + seeded() * 0.42;
+    b.neon = COLORS[Math.floor(seeded() * 5)];
+    b.base = ['#2a1d4e', '#33215a', '#241a45', '#3b2459'][Math.floor(seeded() * 4)];
+    b.lit = Math.floor(seeded() * 1000);
+    buildings.push(b);
+  }
+}
+for (let i = 0; i &lt; 90; i++) { // palms on the beach
+  const side = i % 4, t = seeded() * CITY, o = ROAD / 2 + 40 + seeded() * 100;
+  palms.push({ x: side === 0 ? -o : side === 1 ? CITY + o : t, y: side === 2 ? -o : side === 3 ? CITY + o : t, s: 0.8 + seeded() * 0.5 });
+}
+
+// ---------- game state ----------
+const cars = [], people = [], skids = [], sparks = [];
+const player = { x: 0, y: 0, a: 0, car: null, step: 0 };
+let running = false, started = false, time = 0, cash = 0, stars = 0, crimeWait = 0, hiddenFor = 0, caughtFor = 0;
+let jobIndex = 0, job = null, turbo = false, disco = false, noCops = false, shake = 0;
+const camera = { x: 0, y: 0, zoom: 1 };
+
+function newCar(x, y, a, type = 'traffic') {
+  const car = { x, y, a, vx: 0, vy: 0, type, color: pick(COLORS), goal: null, from: null, stuck: 0, r: 19 };
+  cars.push(car);
+  return car;
+}
+const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+const inCity = (gx, gy) =&gt; gx &gt;= 0 &amp;&amp; gy &gt;= 0 &amp;&amp; gx &lt;= N &amp;&amp; gy &lt;= N;
+// The point a car should aim for when it drives from one crossing in direction d: right-hand lane.
+function laneGoal(gx, gy, d) {
+  const [dx, dy] = DIRS[d];
+  return { gx: gx + dx, gy: gy + dy, d, x: (gx + dx) * CELL - dy * 30 - dx * 30, y: (gy + dy) * CELL + dx * 30 - dy * 30 };
+}
+function putOnRoad(car, farFrom) {
+  for (let i = 0; i &lt; 80; i++) {
+    const gx = Math.floor(rnd(0, N + 1)), gy = Math.floor(rnd(0, N + 1)), d = Math.floor(rnd(0, 4)), [dx, dy] = DIRS[d];
+    if (!inCity(gx + dx, gy + dy)) continue;
+    const t = rnd(0.25, 0.75), x = (gx + dx * t) * CELL - dy * 30, y = (gy + dy * t) * CELL + dx * 30;
+    if (farFrom &amp;&amp; (Math.hypot(x - farFrom.x, y - farFrom.y) &lt; 650 || Math.hypot(x - farFrom.x, y - farFrom.y) &gt; 1700)) continue;
+    if (cars.some((c) =&gt; c !== car &amp;&amp; Math.hypot(c.x - x, c.y - y) &lt; 70)) continue;
+    Object.assign(car, { x, y, a: Math.atan2(dy, dx), vx: 0, vy: 0, goal: laneGoal(gx, gy, d), stuck: 0 });
+    return true;
+  }
+  return false;
+}
+function newPerson(p = {}) {
+  const b = pick(blocks);
+  return Object.assign(p, { b, t: rnd(0, 4), dir: Math.random() &lt; 0.5 ? 1 : -1, speed: rnd(22, 42), color: pick(COLORS), jump: 0, jx: 0, jy: 0 });
+}
+function personSpot(p) { // people walk around their block on the pavement
+  const o = 14, s = p.b.w - o * 2, t = ((p.t % 4) + 4) % 4, k = (t % 1) * s, x = p.b.x + o, y = p.b.y + o;
+  return t &lt; 1 ? { x: x + k, y } : t &lt; 2 ? { x: x + s, y: y + k } : t &lt; 3 ? { x: x + s - k, y: y + s } : { x, y: y + s - k };
+}
+function reset() {
+  cars.length = people.length = skids.length = sparks.length = 0;
+  Object.assign(player, { x: 4 * CELL + 74, y: 4.35 * CELL, a: 0, car: null });
+  newCar(4 * CELL + 32, 4.35 * CELL, -Math.PI / 2, 'parked').color = '#ff4d9d';
+  for (let i = 0; i &lt; TRAFFIC; i++) putOnRoad(newCar(0, 0, 0));
+  for (let i = 0; i &lt; PEOPLE; i++) people.push(newPerson());
+  cash = stars = jobIndex = 0; nextJob();
+  camera.x = player.x; camera.y = player.y;
+}
+
+// ---------- jobs ----------
+const spot = ([gx, gy]) =&gt; ({ x: gx * CELL, y: gy * CELL });
+function nextJob() {
+  let j = JOBS[jobIndex];
+  if (!j) { // after the story: endless random deliveries
+    const place = () =&gt; (Math.random() &lt; 0.5 ? [Math.floor(rnd(0, N)) + 0.5, Math.floor(rnd(0, N + 1))] : [Math.floor(rnd(0, N + 1)), Math.floor(rnd(0, N)) + 0.5]);
+    const from = place(); let to = place();
+    while (Math.hypot(to[0] - from[0], to[1] - from[1]) &lt; 3) to = place();
+    j = { name: 'Side quest #' + (jobIndex - JOBS.length + 1), from, to, time: 35 + Math.round(Math.hypot(to[0] - from[0], to[1] - from[1]) * 7), pay: 400 + jobIndex * 50, stars: Math.random() &lt; 0.4 ? 2 : 0, a: 'Pick up the package', b: 'Deliver it before time runs out' };
+  }
+  job = { ...j, stage: 0, left: j.time, goal: spot(j.from) };
+}
+function updateJob(dt) {
+  if (job.stage) {
+    job.left -= dt;
+    if (job.left &lt;= 0) { toast('Mission failed', 'Too slow. Pick it up again'); sound(140, 0.5, 'sawtooth'); return nextJob(); }
+  }
+  if (dist(player, job.goal) &gt; 58) return;
+  if (!job.stage) {
+    job.stage = 1; job.goal = spot(job.to); sound(660, 0.12); toast('Got it!', job.b);
+    if (job.stars &amp;&amp; !noCops) stars = Math.max(stars, job.stars);
+  } else {
+    cash += job.pay; jobIndex++; stars = 0; clearPolice(); sound(523, 0.15); sound(784, 0.35, 'square', 0.15);
+    toast('Mission passed', '+$' + job.pay + (jobIndex === JOBS.length ? ' · You finished the story! Side quests unlocked' : ''));
+    nextJob();
+  }
+}
+
+// ---------- police ----------
+function crime(n, why) {
+  if (noCops || crimeWait &gt; 0) return;
+  crimeWait = 2.5; stars = clamp(stars + n, 0, 5); hiddenFor = 0; toast('★'.repeat(stars), why);
+}
+function clearPolice() { for (let i = cars.length - 1; i &gt;= 0; i--) if (cars[i].type === 'police' &amp;&amp; cars[i] !== player.car) cars.splice(i, 1); }
+function updatePolice(dt) {
+  crimeWait -= dt;
+  const cops = cars.filter((c) =&gt; c.type === 'police' &amp;&amp; c !== player.car);
+  if (!stars) { caughtFor = 0; if (cops.length) clearPolice(); return; }
+  if (cops.length &lt; Math.min(stars + 1, 5)) { const c = newCar(0, 0, 0, 'police'); if (!putOnRoad(c, player)) cars.splice(cars.indexOf(c), 1); }
+  const near = Math.min(9999, ...cops.map((c) =&gt; dist(c, player)));
+  hiddenFor = near &gt; 430 ? hiddenFor + dt : 0;
+  if (hiddenFor &gt; 6) { stars--; hiddenFor = 0; if (!stars) toast('You lost them', 'Drive safe'); }
+  const slow = !player.car || Math.hypot(player.car.vx, player.car.vy) &lt; 45;
+  caughtFor = near &lt; 62 &amp;&amp; slow ? caughtFor + dt : Math.max(0, caughtFor - dt * 2);
+  if (caughtFor &gt; 1.8) busted();
+}
+function busted() {
+  const fine = Math.min(cash, 150);
+  cash -= fine; stars = 0; caughtFor = 0; clearPolice();
+  if (player.car) { player.car.vx = player.car.vy = 0; player.car.type = 'parked'; player.car = null; }
+  Object.assign(player, { x: 4 * CELL + 74, y: 4.35 * CELL });
+  if (!cars.some((c) =&gt; c.type === 'parked' &amp;&amp; dist(c, player) &lt; 150)) newCar(4 * CELL + 32, 4.35 * CELL, -Math.PI / 2, 'parked');
+  toast('Busted', fine ? 'Fine: $' + fine : 'They let you off with a warning'); sound(110, 0.7, 'sawtooth'); nextJob();
+}
+
+// ---------- driving ----------
+function drive(c, gas, steer, drift, dt, top) {
+  const cos = Math.cos(c.a), sin = Math.sin(c.a);
+  let f = c.vx * cos + c.vy * sin, s = -c.vx * sin + c.vy * cos; // forward and sideways speed
+  if (gas) f += gas * (gas * f &lt; 0 ? CAR.brake : CAR.accel) * dt; else f *= Math.exp(-0.9 * dt);
+  if (drift) f *= Math.exp(-0.7 * dt);
+  f = clamp(f, -170, Math.max(top, f - 400 * dt));
+  s *= Math.exp(-(drift ? CAR.drift : CAR.grip) * dt);
+  c.a += steer * CAR.turn * (drift ? 1.25 : 1) * clamp(f / 170, -1, 1) * dt;
+  c.vx = f * cos - s * sin; c.vy = f * sin + s * cos;
+  c.x += c.vx * dt; c.y += c.vy * dt;
+  c.slide = Math.abs(s);
+}
+function aiDrive(c, dt) {
+  let target = c.goal, speed = c.type === 'police' ? 330 + stars * 18 : 125;
+  const police = c.type === 'police', d = dist(c, player);
+  if (police &amp;&amp; d &lt; 330 &amp;&amp; !wallBetween(c, player)) target = player; // sees you: drive straight at you
+  else if (!c.goal || Math.hypot(c.goal.x - c.x, c.goal.y - c.y) &lt; (police ? 70 : 34)) { // reached a crossing: choose the next road
+    const at = c.goal || { gx: clamp(Math.round(c.x / CELL), 0, N), gy: clamp(Math.round(c.y / CELL), 0, N), d: -1 };
+    let options = [0, 1, 2, 3].filter((k) =&gt; inCity(at.gx + DIRS[k][0], at.gy + DIRS[k][1]) &amp;&amp; k !== (at.d + 2) % 4);
+    if (police) options.sort((a, b) =&gt; Math.hypot((at.gx + DIRS[a][0]) * CELL - player.x, (at.gy + DIRS[a][1]) * CELL - player.y) - Math.hypot((at.gx + DIRS[b][0]) * CELL - player.x, (at.gy + DIRS[b][1]) * CELL - player.y));
+    target = c.goal = laneGoal(at.gx, at.gy, police ? options[0] : pick(options));
+  }
+  const want = Math.atan2(target.y - c.y, target.x - c.x), off = angleTo(c.a, want), v = Math.hypot(c.vx, c.vy);
+  if (Math.abs(off) &gt; 0.5) speed = Math.min(speed, police ? 190 : 70);
+  if (!police) for (const o of [...cars, player]) { // brake for whatever is in front
+    if (o === c || (o === player &amp;&amp; player.car)) continue;
+    const dx = o.x - c.x, dy = o.y - c.y, ahead = dx * Math.cos(c.a) + dy * Math.sin(c.a), side = Math.abs(-dx * Math.sin(c.a) + dy * Math.cos(c.a));
+    if (ahead &gt; 0 &amp;&amp; ahead &lt; 85 &amp;&amp; side &lt; 24) speed = 0;
+  }
+  c.stuck = v &lt; 12 ? c.stuck + dt : 0;
+  if (c.stuck &gt; (police ? 1.2 : 5)) { c.reverse = 0.8; c.stuck = 0; if (!police &amp;&amp; d &gt; 900) putOnRoad(c, player); }
+  if (c.reverse &gt; 0) { c.reverse -= dt; return drive(c, -1, -Math.sign(off), false, dt, 200); }
+  drive(c, v &lt; speed ? 1 : v &gt; speed + 15 ? -1 : 0, clamp(off * 2.6, -1, 1), false, dt, speed + 10);
+  if (!speed) { c.vx *= 0.86; c.vy *= 0.86; }
+}
+const wallBetween = (a, b) =&gt; { for (let i = 1; i &lt; 12; i++) { const x = a.x + (b.x - a.x) * i / 12, y = a.y + (b.y - a.y) * i / 12; if (buildings.some((k) =&gt; x &gt; k.x &amp;&amp; x &lt; k.x + k.w &amp;&amp; y &gt; k.y &amp;&amp; y &lt; k.y + k.h)) return true; } return false; };
+
+function hitWalls(o, r) { // push a circle out of buildings and keep it on the island. Returns the hit speed
+  let hit = 0;
+  const push = (nx, ny, depth) =&gt; {
+    o.x += nx * depth; o.y += ny * depth;
+    const v = (o.vx || 0) * nx + (o.vy || 0) * ny;
+    if (v &lt; 0) { o.vx -= 1.35 * v * nx; o.vy -= 1.35 * v * ny; hit = Math.max(hit, -v); }
+  };
+  for (const b of buildings) {
+    if (o.x &lt; b.x - r || o.x &gt; b.x + b.w + r || o.y &lt; b.y - r || o.y &gt; b.y + b.h + r) continue;
+    const px = clamp(o.x, b.x, b.x + b.w), py = clamp(o.y, b.y, b.y + b.h), dx = o.x - px, dy = o.y - py, d = Math.hypot(dx, dy);
+    if (d &gt;= r) continue;
+    if (d &gt; 0) push(dx / d, dy / d, r - d);
+    else { const l = o.x - b.x, t = o.y - b.y, m = Math.min(l, b.w - l, t, b.h - t); m === l ? push(-1, 0, l + r) : m === b.w - l ? push(1, 0, b.w - l + r) : m === t ? push(0, -1, t + r) : push(0, 1, b.h - t + r); }
+  }
+  const lo = -SAND - ROAD / 2 + r, hi = CITY + SAND + ROAD / 2 - r;
+  if (o.x &lt; lo) push(1, 0, lo - o.x); if (o.x &gt; hi) push(-1, 0, o.x - hi);
+  if (o.y &lt; lo) push(0, 1, lo - o.y); if (o.y &gt; hi) push(0, -1, o.y - hi);
+  return hit;
+}
+function burst(x, y, n, color = '#ffd400') { for (let i = 0; i &lt; n; i++) sparks.push({ x, y, vx: rnd(-190, 190), vy: rnd(-190, 190), life: rnd(0.2, 0.6), color }); }
+function hitCars() {
+  for (let i = 0; i &lt; cars.length; i++) for (let j = i + 1; j &lt; cars.length; j++) {
+    const a = cars[i], b = cars[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+    if (d &gt; 38) continue;
+    const nx = dx / d, ny = dy / d, gap = (38 - d) / 2, v = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+    a.x -= nx * gap; a.y -= ny * gap; b.x += nx * gap; b.y += ny * gap;
+    if (v &lt;= 0) continue;
+    const push = player.car === a ? a.vx * nx + a.vy * ny : player.car === b ? -(b.vx * nx + b.vy * ny) : 0; // how hard YOU drove into them
+    a.vx -= v * 0.65 * nx; a.vy -= v * 0.65 * ny; b.vx += v * 0.65 * nx; b.vy += v * 0.65 * ny;
+    if (a !== player.car &amp;&amp; b !== player.car) continue;
+    if (v &gt; 90) { burst((a.x + b.x) / 2, (a.y + b.y) / 2, 10); shake = Math.min(9, v / 45); noise(0.12); }
+    const mine = player.car, other = a === mine ? b : a;
+    if (push &gt; 170 &amp;&amp; other.type !== 'parked') crime(1, other.type === 'police' ? 'You rammed a police car' : 'Reckless driving');
+  }
+}
+
+// ---------- controls ----------
+const keys = {}; let typed = '', stick = null, touchDrift = false;
+const CHEATS = {
+  TURBO: () =&gt; { turbo = !turbo; return turbo ? 'Every car is faster' : 'Back to normal speed'; },
+  NOCOPS: () =&gt; { noCops = !noCops; stars = 0; clearPolice(); return noCops ? 'The police went home' : 'The police are back'; },
+  DISCO: () =&gt; { disco = !disco; return disco ? 'Party time' : 'Party over'; },
+  CASH: () =&gt; { cash += 5000; return '+$5,000'; },
+};
+const cheat = (name) =&gt; { toast('Cheat activated', CHEATS[name]()); sound(880, 0.25, 'square'); };
+addEventListener('keydown', (e) =&gt; {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (running &amp;&amp; /^(Arrow|Space)/.test(e.code)) e.preventDefault(); // don't scroll the page
+  if (e.code === 'Escape' &amp;&amp; started) return setMenu(running);
+  if (!running || e.repeat) return;
+  keys[e.code] = true;
+  if (e.code === 'KeyE') useCar();
+  if (e.key.length === 1) { // cheat codes: keep the last keys and compare the end
+    typed = (typed + e.key.toUpperCase()).slice(-12);
+    for (const name in CHEATS) if (typed.endsWith(name)) { typed = ''; cheat(name); }
+  }
+});
+addEventListener('keyup', (e) =&gt; { keys[e.code] = false; });
+addEventListener('blur', () =&gt; { for (const k in keys) keys[k] = false; });
+function useCar() {
+  if (player.car) { // get out on the side that has room
+    const c = player.car;
+    if (Math.hypot(c.vx, c.vy) &gt; 130) return toast('Slow down first');
+    player.car = null; c.type = 'parked'; c.vx = c.vy = 0;
+    player.x = c.x + Math.sin(c.a) * 30; player.y = c.y - Math.cos(c.a) * 30;
+    return;
+  }
+  const c = nearestCar(); if (!c) return;
+  if (c.type !== 'parked') crime(c.type === 'police' ? 2 : 1, c.type === 'police' ? 'That was a police car!' : 'You borrowed a car');
+  c.type = 'mine'; player.car = c; sound(220, 0.1, 'square');
+}
+const nearestCar = () =&gt; cars.filter((c) =&gt; dist(c, player) &lt; 62).sort((a, b) =&gt; dist(a, player) - dist(b, player))[0];
+const padEl = $('stick');
+function moveStick(e) {
+  const r = padEl.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / 46, y = (e.clientY - r.top - r.height / 2) / 46; const l = Math.hypot(x, y);
+  if (l &gt; 1) { x /= l; y /= l; }
+  stick = { x, y }; $('knob').style.transform = `translate(${x * 40}px,${y * 40}px)`;
+}
+padEl.addEventListener('pointerdown', (e) =&gt; { padEl.setPointerCapture(e.pointerId); moveStick(e); });
+padEl.addEventListener('pointermove', (e) =&gt; { if (stick) moveStick(e); });
+for (const t of ['pointerup', 'pointercancel']) padEl.addEventListener(t, () =&gt; { stick = null; $('knob').style.transform = ''; });
+$('bCar').addEventListener('pointerdown', () =&gt; running &amp;&amp; useCar());
+$('bDrift').addEventListener('pointerdown', () =&gt; { touchDrift = true; });
+for (const t of ['pointerup', 'pointercancel', 'pointerleave']) $('bDrift').addEventListener(t, () =&gt; { touchDrift = false; });
+addEventListener('pointerdown', (e) =&gt; { if (e.pointerType === 'touch') document.body.classList.add('touch'); });
+if (matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
+
+// ---------- sound (made in code, no files) ----------
+let audio = null, engine = null;
+function startAudio() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+    if (!engine) { const o = audio.createOscillator(), g = audio.createGain(), f = audio.createBiquadFilter(); o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 320; g.gain.value = 0; o.connect(f).connect(g).connect(audio.destination); o.start(); engine = { o, g }; }
+  } catch { audio = null; }
+}
+function sound(freq, len, type = 'triangle', delay = 0) {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + delay;
+  o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len);
+}
+function noise(len) {
+  if (!audio) return;
+  const b = audio.createBuffer(1, audio.sampleRate * len, audio.sampleRate), d = b.getChannelData(0), s = audio.createBufferSource(), g = audio.createGain();
+  for (let i = 0; i &lt; d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  g.gain.value = 0.16; s.buffer = b; s.connect(g).connect(audio.destination); s.start();
+}
+
+// ---------- one step of the game ----------
+function update(dt) {
+  time += dt; shake *= Math.exp(-7 * dt);
+  let ix = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), iy = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0);
+  if (player.car) {
+    const c = player.car; let gas = -iy, steer = ix, drift = keys.Space || touchDrift;
+    if (stick) { // on phones, point the stick where you want to go
+      const off = angleTo(c.a, Math.atan2(stick.y, stick.x)), pull = Math.hypot(stick.x, stick.y);
+      gas = pull &gt; 0.25 ? (Math.abs(off) &gt; 2.4 ? -1 : 1) : 0; steer = pull &gt; 0.25 ? (gas &lt; 0 ? -clamp(angleTo(c.a + Math.PI, Math.atan2(stick.y, stick.x)) * 2, -1, 1) : clamp(off * 2, -1, 1)) : 0;
+    }
+    drive(c, gas, steer, drift, dt, CAR.top * (turbo ? 1.6 : 1));
+    if (c.slide &gt; 70) for (const s of [-9, 9]) skids.push({ x: c.x - Math.cos(c.a) * 15 - Math.sin(c.a) * s, y: c.y - Math.sin(c.a) * 15 + Math.cos(c.a) * s });
+    if (skids.length &gt; 700) skids.splice(0, skids.length - 700);
+  } else {
+    if (stick) { ix = stick.x; iy = stick.y; }
+    const l = Math.hypot(ix, iy);
+    if (l &gt; 0.15) { const v = 165 / Math.max(1, l); player.x += ix * v * dt; player.y += iy * v * dt; player.a = Math.atan2(iy, ix); player.step += dt * 13; }
+    hitWalls(player, 11);
+  }
+  for (const c of cars) if (c !== player.car) { if (c.type === 'parked') { c.vx *= 0.9; c.vy *= 0.9; c.x += c.vx * dt; c.y += c.vy * dt; } else aiDrive(c, dt); }
+  hitCars();
+  for (const c of cars) { const v = hitWalls(c, c.r); if (c === player.car &amp;&amp; v &gt; 110) { shake = Math.min(9, v / 45); burst(c.x, c.y, 8); noise(0.12); } }
+  if (player.car) { player.x = player.car.x; player.y = player.car.y; player.a = player.car.a; }
+  for (const p of people) { // people jump out of the way: nobody gets hurt
+    p.t += p.dir * p.speed / 260 * dt; const s = personSpot(p); p.x = s.x + p.jx; p.y = s.y + p.jy;
+    if (p.jump &gt; 0) { p.jump -= dt; if (p.jump &lt;= 0) p.jx = p.jy = 0; else { const k = Math.exp(-2 * dt); p.jx *= k; p.jy *= k; } }
+    else { const c = player.car; if (c &amp;&amp; Math.hypot(c.vx, c.vy) &gt; 60 &amp;&amp; dist(c, p) &lt; 48) { const a = Math.atan2(p.y - c.y, p.x - c.x); p.jump = 1.6; p.jx = Math.cos(a) * 34; p.jy = Math.sin(a) * 34; p.shout = pick(['Hey!', 'Watch it!', 'My code!', 'Whoa!']); } }
+  }
+  for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; }
+  for (let i = sparks.length - 1; i &gt;= 0; i--) if (sparks[i].life &lt;= 0) sparks.splice(i, 1);
+  updateJob(dt); updatePolice(dt);
+  const v = player.car ? Math.hypot(player.car.vx, player.car.vy) : 0;
+  if (engine) { engine.g.gain.value = player.car ? 0.028 : 0; engine.o.frequency.value = 45 + v * 0.22; }
+}
+
+// ---------- drawing ----------
+const canvas = $('c'), g = canvas.getContext('2d'); let W = 0, H = 0;
+function resize() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener('resize', resize); resize();
+const glow = (x, y, r, color) =&gt; { const l = g.createRadialGradient(x, y, 0, x, y, r); l.addColorStop(0, color); l.addColorStop(1, 'transparent'); g.fillStyle = l; g.fillRect(x - r, y - r, r * 2, r * 2); };
+const box = (x, y, w, h, r) =&gt; { g.beginPath(); g.roundRect(x, y, w, h, r); };
+
+function drawCar(c) {
+  g.save(); g.translate(c.x, c.y); g.rotate(c.a);
+  g.fillStyle = '#0006'; box(-23, -10, 50, 26, 8); g.fill();
+  g.fillStyle = '#0b0716'; for (const x of [-15, 11]) for (const y of [-13, 9]) g.fillRect(x, y, 9, 4);
+  const cop = c.type === 'police' || c.cop; if (cop) c.cop = true;
+  g.fillStyle = cop ? '#f1f5f9' : c.color; box(-24, -12, 48, 24, 7); g.fill();
+  if (cop) { g.fillStyle = '#1e293b'; g.fillRect(-24, -12, 13, 24); g.fillRect(13, -12, 9, 24); }
+  g.fillStyle = '#ffffff30'; g.fillRect(-18, -10, 36, 3);
+  g.fillStyle = '#141026'; box(-13, -9.5, 24, 19, 5); g.fill();
+  g.fillStyle = cop ? '#f1f5f9' : c.color; box(-8, -8, 13, 16, 3); g.fill();
+  g.fillStyle = '#fff6c8'; g.fillRect(21, -10, 3, 5); g.fillRect(21, 5, 3, 5);
+  g.fillStyle = '#ff2d55'; g.fillRect(-24, -10, 2, 5); g.fillRect(-24, 5, 2, 5);
+  if (cop) { const on = Math.floor(time * 7) % 2; g.fillStyle = on ? '#ff2d55' : '#58131f'; g.fillRect(-4, -7, 5, 7); g.fillStyle = on ? '#132a58' : '#3b82f6'; g.fillRect(-4, 0, 5, 7); }
+  g.restore();
+}
+function drawBugsy(x, y, a, step) { // the hero: a yellow bug with pink antennae
+  g.save(); g.translate(x, y); g.rotate(a);
+  g.fillStyle = '#0005'; g.beginPath(); g.ellipse(2, 4, 13, 11, 0, 0, 7); g.fill();
+  g.strokeStyle = '#120a24'; g.lineWidth = 3.5; g.lineCap = 'round';
+  for (const s of [-1, 1]) for (const k of [-6, 0, 6]) { g.beginPath(); g.moveTo(k, s * 6); g.lineTo(k + Math.sin(step + k * s) * 5, s * 14); g.stroke(); }
+  g.fillStyle = '#ffd400'; g.beginPath(); g.ellipse(-2, 0, 13, 10, 0, 0, 7); g.fill();
+  g.fillStyle = '#e0a800'; g.fillRect(-12, -1, 14, 2);
+  g.strokeStyle = '#ff4d9d'; g.lineWidth = 2.5; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(9, s * 3); g.lineTo(17, s * 7); g.stroke(); }
+  g.fillStyle = '#fff'; for (const s of [-1, 1]) { g.beginPath(); g.arc(8, s * 4.5, 3.8, 0, 7); g.fill(); }
+  g.fillStyle = '#120a24'; for (const s of [-1, 1]) { g.beginPath(); g.arc(9.4, s * 4.5, 1.8, 0, 7); g.fill(); }
+  g.restore();
+}
+// Fake 3D: a roof is the same rectangle, pushed away from the camera. The taller, the further.
+function drawBuilding(b) {
+  const lift = (x, y) =&gt; [x + (x - camera.x) * b.tall, y + (y - camera.y) * b.tall];
+  const p = [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y + b.h], [b.x, b.y + b.h]], q = p.map(([x, y]) =&gt; lift(x, y));
+  const show = [camera.y &lt; b.y, camera.x &gt; b.x + b.w, camera.y &gt; b.y + b.h, camera.x &lt; b.x];
+  for (let i = 0; i &lt; 4; i++) {
+    if (!show[i]) continue;
+    const k = (i + 1) % 4, long = i % 2 ? b.h : b.w;
+    g.fillStyle = i % 2 ? '#1a1236' : '#21163f'; g.beginPath(); g.moveTo(...p[i]); g.lineTo(...p[k]); g.lineTo(...q[k]); g.lineTo(...q[i]); g.fill();
+    const cols = Math.max(2, Math.round(long / 26)), rows = Math.round(2 + b.tall * 12); // lit windows
+    const at = (u, v) =&gt; { const x1 = p[i][0] + (p[k][0] - p[i][0]) * u, y1 = p[i][1] + (p[k][1] - p[i][1]) * u, x2 = q[i][0] + (q[k][0] - q[i][0]) * u, y2 = q[i][1] + (q[k][1] - q[i][1]) * u; return [x1 + (x2 - x1) * v, y1 + (y2 - y1) * v]; };
+    g.beginPath();
+    for (let r = 0; r &lt; rows; r++) for (let c = 0; c &lt; cols; c++) {
+      if ((b.lit + r * 7 + c * 13 + i * 5 + r * c * 3) % 5 &gt; 1) continue;
+      const u = (c + 0.25) / cols, U = (c + 0.75) / cols, v = (r + 0.3) / rows, V = (r + 0.75) / rows;
+      g.moveTo(...at(u, v)); g.lineTo(...at(U, v)); g.lineTo(...at(U, V)); g.lineTo(...at(u, V)); g.closePath();
+    }
+    g.fillStyle = b.lit % 3 ? '#ffd98acc' : '#8be9ffbb'; g.fill();
+  }
+  const path = (inset) =&gt; { const cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2; g.beginPath(); q.forEach(([x, y], i) =&gt; { const X = x + (cx - x) * inset, Y = y + (cy - y) * inset; i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); };
+  path(0); g.fillStyle = b.base; g.fill();
+  const neon = disco ? `hsl(${(time * 160 + b.lit) % 360} 95% 62%)` : b.neon;
+  g.lineWidth = 7; g.strokeStyle = neon; g.globalAlpha = 0.25; g.stroke(); g.globalAlpha = 1; g.lineWidth = 2.5; g.stroke();
+  path(0.45); g.fillStyle = '#ffffff10'; g.fill();
+}
+function drawPalm(p) {
+  const k = 0.13 * p.s, x = p.x + (p.x - camera.x) * k, y = p.y + (p.y - camera.y) * k;
+  g.strokeStyle = '#6b4a3a'; g.lineWidth = 6; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(x, y); g.stroke();
+  for (let i = 0; i &lt; 8; i++) {
+    const a = i * Math.PI / 4 + Math.sin(time * 1.2 + p.x) * 0.06, L = 34 * p.s; g.fillStyle = i % 2 ? '#1f8a5b' : '#2bb673';
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a - 0.35) * L * 0.6, y + Math.sin(a - 0.35) * L * 0.6, x + Math.cos(a) * L, y + Math.sin(a) * L); g.quadraticCurveTo(x + Math.cos(a + 0.25) * L * 0.5, y + Math.sin(a + 0.25) * L * 0.5, x, y); g.fill();
+  }
+}
+function draw() {
+  const v = player.car ? Math.hypot(player.car.vx, player.car.vy) : 0;
+  g.fillStyle = '#17336b'; g.fillRect(0, 0, W, H);
+  g.save();
+  g.translate(W / 2 + rnd(-shake, shake), H / 2 + rnd(-shake, shake)); g.scale(camera.zoom, camera.zoom); g.translate(-camera.x, -camera.y);
+  const hw = W / 2 / camera.zoom, hh = H / 2 / camera.zoom, see = (x, y, m = 60) =&gt; Math.abs(x - camera.x) &lt; hw + m &amp;&amp; Math.abs(y - camera.y) &lt; hh + m;
+  // water lines, beach, roads
+  const edge = ROAD / 2 + SAND;
+  g.strokeStyle = '#4fd1ff44'; g.lineWidth = 3; for (let i = 0; i &lt; 3; i++) { const o = edge + 14 + i * 24 + Math.sin(time * 1.5 + i) * 6; box(-o, -o, CITY + o * 2, CITY + o * 2, 60); g.stroke(); }
+  g.fillStyle = '#d9a66b'; box(-edge, -edge, CITY + edge * 2, CITY + edge * 2, 40); g.fill();
+  g.fillStyle = '#2c2543'; g.fillRect(-ROAD / 2, -ROAD / 2, CITY + ROAD, CITY + ROAD);
+  g.strokeStyle = '#ffd40099'; g.lineWidth = 3; g.setLineDash([22, 20]);
+  g.beginPath(); for (let i = 0; i &lt;= N; i++) for (let j = 0; j &lt; N; j++) { const a = j * CELL + ROAD / 2 + 8, b = (j + 1) * CELL - ROAD / 2 - 8, m = i * CELL; if (Math.abs(m - camera.x) &lt; hw + 10) { g.moveTo(m, a); g.lineTo(m, b); } if (Math.abs(m - camera.y) &lt; hh + 10) { g.moveTo(a, m); g.lineTo(b, m); } } g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#ffffff50'; // zebra crossings
+  for (let i = 0; i &lt;= N; i++) for (let j = 0; j &lt;= N; j++) { const x = i * CELL, y = j * CELL; if (!see(x, y, 100)) continue; for (let k = -50; k &lt; 55; k += 20) { if (j &lt; N) g.fillRect(x + k, y + 68, 10, 20); if (j) g.fillRect(x + k, y - 88, 10, 20); if (i &lt; N) g.fillRect(x + 68, y + k, 20, 10); if (i) g.fillRect(x - 88, y + k, 20, 10); } }
+  for (const b of blocks) if (see(b.x + b.w / 2, b.y + b.w / 2, 220)) {
+    g.fillStyle = '#5b4d7e'; box(b.x, b.y, b.w, b.w, 16); g.fill(); g.fillStyle = b.kind === 'park' ? '#1f6b53' : '#43376a'; box(b.x + 26, b.y + 26, b.w - 52, b.w - 52, 10); g.fill();
+    if (b.kind === 'park') { g.fillStyle = '#3aa7d8'; g.beginPath(); g.ellipse(b.x + b.w / 2, b.y + b.w / 2, 52, 36, 0.4, 0, 7); g.fill(); }
+  }
+  g.fillStyle = '#0c081890'; for (const s of skids) if (see(s.x, s.y)) g.fillRect(s.x - 2, s.y - 2, 5, 5);
+  // light on the ground
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i &lt;= N; i++) for (let j = 0; j &lt;= N; j++) if (see(i * CELL, j * CELL, 190)) glow(i * CELL, j * CELL, 175, disco ? `hsla(${(time * 200 + i * 60 + j * 40) % 360},90%,55%,.5)` : '#ff7ab833');
+  for (const c of cars) if (c.type !== 'parked' &amp;&amp; see(c.x, c.y, 160)) {
+    g.save(); g.translate(c.x, c.y); g.rotate(c.a); const l = g.createLinearGradient(22, 0, 165, 0); l.addColorStop(0, '#fff2b055'); l.addColorStop(1, 'transparent'); g.fillStyle = l;
+    g.beginPath(); g.moveTo(22, -8); g.lineTo(165, -46); g.lineTo(165, 46); g.lineTo(22, 8); g.fill(); g.restore();
+    if (c.type === 'police') glow(c.x, c.y, 120, Math.floor(time * 7) % 2 ? '#ff2d5588' : '#3b82f688');
+  }
+  const pulse = 44 + Math.sin(time * 5) * 6, col = job &amp;&amp; job.stage ? '#4ade80' : '#ffd400';
+  if (job) glow(job.goal.x, job.goal.y, 105, col + '99');
+  g.globalCompositeOperation = 'source-over';
+  if (job) { g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); g.arc(job.goal.x, job.goal.y, pulse, 0, 7); g.stroke(); }
+  for (const p of people) if (see(p.x, p.y)) {
+    g.fillStyle = '#0005'; g.beginPath(); g.arc(p.x + 2, p.y + 3, 8, 0, 7); g.fill(); g.fillStyle = p.color; g.beginPath(); g.arc(p.x, p.y, 8, 0, 7); g.fill(); g.fillStyle = '#ffd9b8'; g.beginPath(); g.arc(p.x, p.y, 4.6, 0, 7); g.fill();
+  }
+  for (const c of cars) if (see(c.x, c.y)) drawCar(c);
+  if (!player.car) drawBugsy(player.x, player.y, player.a, player.step);
+  for (const s of sparks) { g.globalAlpha = clamp(s.life * 2.5, 0, 1); g.fillStyle = s.color; g.fillRect(s.x - 2, s.y - 2, 5, 5); } g.globalAlpha = 1;
+  // tall things last, furthest from the camera first
+  const tall = [...palms.filter((p) =&gt; see(p.x, p.y, 80)), ...buildings.filter((b) =&gt; see(b.x + b.w / 2, b.y + b.h / 2, 260))];
+  const mid = (o) =&gt; (o.w ? Math.hypot(o.x + o.w / 2 - camera.x, o.y + o.h / 2 - camera.y) : Math.hypot(o.x - camera.x, o.y - camera.y));
+  tall.sort((a, b) =&gt; mid(b) - mid(a)); for (const o of tall) o.w ? drawBuilding(o) : drawPalm(o);
+  g.font = '800 15px system-ui'; g.textAlign = 'center'; g.fillStyle = '#fff'; for (const p of people) if (p.jump &gt; 0.6 &amp;&amp; see(p.x, p.y)) g.fillText(p.shout, p.x, p.y - 18);
+  g.restore();
+  // evening colour and speed vignette
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#ff4d9d1c'); sky.addColorStop(1, '#5b21b626'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  if (started &amp;&amp; job) { drawArrow(col); drawMap(col); if (player.car) { g.textAlign = 'right'; g.font = '900 30px system-ui'; g.fillStyle = '#fff'; if (!document.body.classList.contains('touch')) g.fillText(Math.round(v * 0.3) + ' mph', W - 18, H - 22); } }
+}
+function drawArrow(col) { // points to the goal when it is off screen
+  const dx = job.goal.x - camera.x, dy = job.goal.y - camera.y; if (Math.abs(dx * camera.zoom) &lt; W / 2 - 30 &amp;&amp; Math.abs(dy * camera.zoom) &lt; H / 2 - 30) return;
+  const a = Math.atan2(dy, dx), r = Math.min(W, H) * 0.32; g.save(); g.translate(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r); g.rotate(a);
+  g.fillStyle = col; g.strokeStyle = '#0b0716'; g.lineWidth = 4; g.beginPath(); g.moveTo(20, 0); g.lineTo(-12, -14); g.lineTo(-5, 0); g.lineTo(-12, 14); g.closePath(); g.stroke(); g.fill(); g.restore();
+}
+function drawMap(col) {
+  const touch = document.body.classList.contains('touch'), R = touch ? 46 : clamp(H * 0.13, 48, 76), x = touch ? W - R - 16 : R + 16, y = touch ? 122 + R : H - R - 16, k = R / 1150;
+  g.save(); g.beginPath(); g.arc(x, y, R, 0, 7); g.fillStyle = '#17336b'; g.fill(); g.clip(); g.translate(x, y); g.scale(k, k); g.translate(-player.x, -player.y);
+  g.fillStyle = '#d9a66b'; const e = ROAD / 2 + SAND; g.fillRect(-e, -e, CITY + e * 2, CITY + e * 2); g.fillStyle = '#a99fc9'; g.fillRect(-ROAD / 2, -ROAD / 2, CITY + ROAD, CITY + ROAD);
+  for (const b of blocks) { g.fillStyle = b.kind === 'park' ? '#2bb673' : '#33275a'; g.fillRect(b.x, b.y, b.w, b.w); }
+  for (const c of cars) if (c.type === 'police') { g.fillStyle = Math.floor(time * 7) % 2 ? '#ff2d55' : '#3b82f6'; g.beginPath(); g.arc(c.x, c.y, 75, 0, 7); g.fill(); }
+  g.restore();
+  const dx = (job.goal.x - player.x) * k, dy = (job.goal.y - player.y) * k, d = Math.hypot(dx, dy), s = d &gt; R - 6 ? (R - 6) / d : 1;
+  g.fillStyle = col; g.strokeStyle = '#0b0716'; g.lineWidth = 2; g.beginPath(); g.arc(x + dx * s, y + dy * s, 6, 0, 7); g.fill(); g.stroke();
+  g.save(); g.translate(x, y); g.rotate(player.a); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(9, 0); g.lineTo(-6, -6); g.lineTo(-6, 6); g.closePath(); g.fill(); g.stroke(); g.restore();
+  g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke();
+}
+
+// ---------- text on screen ----------
+let toastTimer = 0;
+function toast(text, sub = '') { const t = $('toast'); t.textContent = text; if (sub) { const s = document.createElement('small'); s.textContent = sub; t.append(s); } t.style.opacity = 1; clearTimeout(toastTimer); toastTimer = setTimeout(() =&gt; { t.style.opacity = 0; }, 2300); }
+function setText(el, html) { if (el.last !== html) { el.last = html; el.innerHTML = html; } }
+function updateHud() {
+  setText($('cash'), '$' + cash.toLocaleString('en-US'));
+  setText($('stars'), '&lt;b&gt;' + '★'.repeat(stars) + '&lt;/b&gt;' + '★'.repeat(5 - stars)); $('stars').classList.toggle('fade', hiddenFor &gt; 0);
+  setText($('job'), `&lt;small&gt;${job.name}&lt;/small&gt;${job.stage ? job.b : job.a}${job.stage ? ` · &lt;i&gt;${Math.ceil(job.left)}s&lt;/i&gt;` : ''}`);
+  const near = !player.car &amp;&amp; nearestCar(), touch = document.body.classList.contains('touch');
+  setText($('hint').firstElementChild, near ? (touch ? 'Tap Car to get in' : 'Press E to get in') : caughtFor &gt; 0.3 ? 'Move! They are about to catch you' : !player.car &amp;&amp; !cash ? 'Walk to the pink car' : '');
+}
+function setMenu(open) {
+  running = !open; $('menu').hidden = !open; $('pause').hidden = open;
+  if (open) { $('play').textContent = 'Keep playing'; $('intro').textContent = 'Paused. Your city is waiting.'; if (engine) engine.g.gain.value = 0; $('play').focus(); }
+  else { started = true; for (const id of ['cash', 'stars', 'job']) $(id).hidden = false; startAudio(); document.activeElement.blur(); }
+}
+$('play').addEventListener('click', () =&gt; setMenu(false));
+$('pause').addEventListener('click', () =&gt; setMenu(true));
+for (const b of document.querySelectorAll('.cheats button')) b.addEventListener('click', () =&gt; { setMenu(false); cheat(b.textContent); });
+document.addEventListener('visibilitychange', () =&gt; { if (document.hidden &amp;&amp; running) setMenu(true); });
+
+// ---------- main loop ----------
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  if (running) { update(dt / 2); update(dt / 2); updateHud(); } else time += dt;
+  const c = player.car, v = c ? Math.hypot(c.vx, c.vy) : 0, small = Math.min(W, H) &lt; 520 ? 0.78 : 1, follow = 1 - Math.exp(-6 * dt);
+  camera.x += (player.x + (c ? c.vx * 0.32 : 0) - camera.x) * follow; camera.y += (player.y + (c ? c.vy * 0.32 : 0) - camera.y) * follow;
+  camera.zoom += ((c ? 1.02 - v / 1500 : 1.3) * small - camera.zoom) * (1 - Math.exp(-2 * dt));
+  draw(); requestAnimationFrame(frame);
+}
+reset(); requestAnimationFrame(frame);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2 id="start-smaller-a-car-you-can-drive-in-37-lines">Start smaller: a car you can drive in 37 lines</h2>
+<p>New to code? This is the core idea with nothing else: a car, a city and a camera that follows. Get this running first, then ask an AI to add one thing at a time.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;My GTA-style game&lt;/title&gt;
+&lt;style&gt;body { margin: 0; overflow: hidden; } canvas { display: block; }&lt;/style&gt;
+&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;
+&lt;script&gt;
+const c = document.getElementById('c'), g = c.getContext('2d'), keys = {};
+const car = { x: 0, y: 0, angle: 0, speed: 0 };
+onkeydown = (e) =&gt; { keys[e.key] = true; if (e.key.startsWith('Arrow')) e.preventDefault(); };
+onkeyup = (e) =&gt; { keys[e.key] = false; };
+
+function frame() {
+  c.width = innerWidth; c.height = innerHeight;
+  // drive: arrow keys
+  if (keys.ArrowUp) car.speed += 0.15;
+  if (keys.ArrowDown) car.speed -= 0.15;
+  car.speed *= 0.98;
+  const turn = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0);
+  car.angle += turn * 0.012 * car.speed;
+  car.x += Math.cos(car.angle) * car.speed;
+  car.y += Math.sin(car.angle) * car.speed;
+
+  // the camera follows the car
+  g.fillStyle = '#2c2543'; g.fillRect(0, 0, c.width, c.height);
+  g.translate(c.width / 2 - car.x, c.height / 2 - car.y);
+  // city blocks: one every 300 pixels
+  const bx = Math.round(car.x / 300), by = Math.round(car.y / 300);
+  g.fillStyle = '#a855f7';
+  for (let i = bx - 5; i &lt;= bx + 5; i++) for (let j = by - 4; j &lt;= by + 4; j++) g.fillRect(i * 300 + 50, j * 300 + 50, 200, 200);
+  // the car
+  g.translate(car.x, car.y); g.rotate(car.angle);
+  g.fillStyle = '#ff4d9d'; g.fillRect(-20, -10, 40, 20);
+  g.fillStyle = '#ffd400'; g.fillRect(14, -9, 6, 18);
+  requestAnimationFrame(frame);
+}
+frame();
+&lt;/script&gt;</code></pre>
+
+<h2 id="the-5-prompts-to-make-your-own-with-claude">The 5 prompts to make your own with Claude</h2>
+<p>Paste these one at a time into Claude Code, or another AI coding tool, in an empty folder. Play the game after each one before you go on. They were written after our build to reproduce it, so expect your game to look a little different.</p>
+<h3>1. A car you can drive</h3>
+<pre><code>Build a top-down driving game in ONE index.html file. Plain HTML, CSS and JavaScript on a canvas. No libraries, no image files.
+- An island city: a 9 x 9 grid of blocks with roads, pavements, parks and a beach around it
+- One car, driven with WASD or the arrow keys, Space to drift
+- Split the car's speed into forward and sideways parts, so it grips normally and slides when drifting
+- The camera follows the car, looks a little ahead, and zooms out at speed
+- Cars can't drive through buildings
+Put every number I might want to change (road width, top speed, grip) in a settings block at the top.</code></pre>
+<h3>2. The neon look</h3>
+<pre><code>Make the city look like a synthwave night: purple roads, neon roof edges, lit windows, palm trees and pink street light.
+Fake the 3D: draw each roof as the building's own rectangle pushed away from the camera, then fill in the walls between the two. Taller buildings push further. Draw the ones furthest from the camera first.
+Add headlights, skid marks and a round minimap in the corner.</code></pre>
+<h3>3. A living city</h3>
+<pre><code>Add 26 traffic cars that drive on the right, choose a random turn at each crossing and brake for whatever is in front of them.
+Add people walking around the blocks. If I drive at them they jump out of the way and shout. Nobody can get hurt, and there are no weapons.
+Let me walk around as a small yellow bug and press E to get in or out of any car.</code></pre>
+<h3>4. Missions, police and cheats</h3>
+<pre><code>Add delivery jobs: drive to a yellow ring to pick up, then to a green ring before the timer runs out. Put 5 story jobs in one JOBS list at the top, then endless random ones. Show an arrow pointing to the goal when it is off screen.
+Add a wanted level from 0 to 5 stars. I get stars for taking someone's car or ramming traffic. Police cars chase me by road, and drive straight at me when they can see me. Staying out of sight for 6 seconds removes a star. If a police car is next to me and I'm almost stopped for 2 seconds, I'm busted.
+Add cheat codes I can type: TURBO, NOCOPS, DISCO and CASH.</code></pre>
+<h3>5. Phones, and proof that it works</h3>
+<pre><code>Add a touch joystick with Drift and Car buttons for phones.
+Then test it, don't just read the code:
+- Run 3 minutes of game time in a loop and check that no car ends up inside a building
+- Complete every job, fail one on time, and get busted once
+- Take real screenshots on a desktop and a phone size, look at them, and fix what looks wrong
+Tell me what you found.</code></pre>
+<p>Make it yours by changing the theme in prompt 2: a snowy town, a space colony, your own street.</p>
+
+<h2 id="what-claude-got-wrong">What Claude got wrong</h2>
+<p>The code ran first time with no errors. Playing it and looking at screenshots still turned up four mistakes:</p>
+<table><thead><tr><th>What was wrong</th><th>Fix</th></tr></thead><tbody>
+<tr><td>When a police car hit <em>you</em>, the game said you rammed the police and gave you another star.</td><td>Measure how fast you were driving towards them, not the speed of the crash.</td></tr>
+<tr><td>The first car pointed away from the first mission.</td><td>Turn it around. No test would have failed on this.</td></tr>
+<tr><td>The hero started with his face hidden behind a wall.</td><td>Move the starting point away from the building.</td></tr>
+<tr><td>Phones showed keyboard controls.</td><td>Show different help text on touch screens.</td></tr>
+</tbody></table>
+<p>So the last prompt matters: make the AI test and look, not only write.</p>
+
+<h2 id="useful-tools-for-your-own-build">Useful tools for your own build</h2>
+<ul>
+<li><a href="/tools/agents-md-generator/">CLAUDE.md generator</a>: tell Claude your rules once, such as "one file, no libraries".</li>
+<li><a href="/tools/ai-token-counter/">AI token counter</a>: check how much of the AI's memory your game file uses.</li>
+<li><a href="/tools/which-ai-subscription/">Which AI subscription?</a>: compare Claude, ChatGPT and Gemini plans before you pay.</li>
+<li><a href="/blog/claude-code-hooks-examples/">Claude Code hooks examples</a>: run your checks after every edit.</li>
+</ul>
+
+<h2 id="portfolio">The GTA 6-style portfolio</h2>
+<p>Want a website instead of a game? We also built a developer portfolio in the same style, with working cheat codes. Watch the build, play the live site, then get the code and prompts.</p>
 <div class="yt" data-id="hEl5TOqYgd0" data-title="I Built a GTA 6 Style Portfolio with Claude Code"><img src="/img/gta-thumb.jpg" alt="I Built a GTA 6 Style Portfolio with Claude Code" width="1280" height="720" loading="lazy"><button type="button" aria-label="Play: I Built a GTA 6 Style Portfolio with Claude Code"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#ff0033"/><path d="M27 34.3 44.6 24 27 13.7z" fill="#fff"/></svg></button></div>
 <div class="links">
   <a class="btn btn-primary" href="https://bytebuddy-dev.github.io/gta6-style-portfolio/" rel="noopener">🕹️ Play the live site</a>
   <a class="btn btn-ghost" href="https://github.com/bytebuddy-dev/gta6-style-portfolio" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg> Get the code (MIT)</a>
 </div>
-<h2 id="try-the-cheats">Try the cheats</h2>
+<h2 id="portfolio-cheat-codes">Portfolio cheat codes</h2>
 <p>Click anywhere on the live site (not in the form) and type:</p>
 <table><thead><tr><th>Cheat</th><th>What happens</th></tr></thead><tbody>
 <tr><td><code>HESOYAM</code></td><td>Every skill jumps to five stars</td></tr>
@@ -60,7 +760,7 @@
 </tbody></table>
 <p>On a phone, tap the cheat cards instead.</p>
 
-<h2 id="what-s-inside">What's inside</h2>
+<h2 id="what-s-inside-the-portfolio">What's inside the portfolio</h2>
 <ul>
 <li><strong>Synthwave sunset with parallax palms:</strong> one CSS variable (<code>--scroll</code>) set on scroll; each layer moves at its own speed.</li>
 <li><strong>Wanted-level skills:</strong> stars light up one by one with an <code>IntersectionObserver</code>.</li>
@@ -70,7 +770,7 @@
 <li><strong>"Mission passed" contact form:</strong> a demo, nothing is sent anywhere.</li>
 </ul>
 
-<h2 id="the-8-things-claude-got-wrong">The 8 things Claude got wrong</h2>
+<h2 id="8-portfolio-bugs-claude-made">8 portfolio bugs Claude made</h2>
 <p>Most of the site worked first time. These didn't, and every one was caught by looking at real screenshots, not by trusting the code.</p>
 <table><thead><tr><th>#</th><th>What was wrong</th><th>Fix</th></tr></thead><tbody>
 <tr><td>1</td><td>The palm trees were missing. One wide SVG layer used <code>preserveAspectRatio=&quot;slice&quot;</code>, which scaled it up and pushed both palms off the edges of the screen.</td><td>One small SVG per palm, pinned to the left and right edges.</td></tr>
@@ -83,7 +783,7 @@
 <tr><td>8</td><td>Screenshots themselves lied at first: headless Edge won't make a window narrower than about 500 px, so the &quot;phone&quot; shot was a cropped wider page, and jumping to <code>#skills</code> didn't scroll.</td><td>Playwright with real phone emulation (390 × 844) and scripted scrolling.</td></tr>
 </tbody></table>
 
-<h2 id="prompts">The prompts</h2>
+<h2 id="prompts">The portfolio prompts</h2>
 <p>Paste these into Claude Code one at a time, in an empty folder. Swap in your own name, skills and projects. They were written after the build to reproduce it, so expect small differences.</p>
 <h3>1. The plan</h3>
 <pre><code>Build me a one-page developer portfolio styled like an open-world crime game
@@ -131,13 +831,15 @@ Phones have no keyboard, so add tappable &quot;cheat cards&quot; that trigger th
 Look at every screenshot and fix anything that is cut off, hidden, overflowing or
 missing. List what you found and what you changed.</code></pre>
 <p class="note">The last prompt matters most: in our build, checking real screenshots caught missing palm trees, a cheat code that broke with Caps Lock and text running off the screen on phones.</p>
+
+<div class="faq-head"><span class="kicker">Quick answers</span><h2 id="faq">FAQ</h2><p>5 questions people ask. Click one to open it.</p></div><div class="faq-list"><details class="faq-item"><summary><h3 id="is-this-the-real-gta-6-html-code">Is this the real GTA 6 HTML code?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>No. GTA 6 is a huge game that can't run from an HTML file. This is an original small game in a similar style that you can read, change and share.</p></div></details><details class="faq-item"><summary><h3 id="can-claude-make-a-gta-style-game">Can Claude make a GTA-style game?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes, a small one. Claude wrote this one in a single file, with driving, traffic, missions and police. It can't make anything close to the size or quality of a real GTA game.</p></div></details><details class="faq-item"><summary><h3 id="how-do-i-run-the-html-code">How do I run the HTML code?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Save it as index.html and double-click it. You don't need to install anything, and it works offline. To put it online, upload that one file to any static host, such as GitHub Pages.</p></div></details><details class="faq-item"><summary><h3 id="can-i-use-this-code-in-my-own-project">Can I use this code in my own project?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes, it's MIT licensed: use it, change it and publish it, but keep the license note in the file. Give your game its own name, and don't use Rockstar's logos, characters or music.</p></div></details><details class="faq-item"><summary><h3 id="does-it-work-on-a-phone">Does it work on a phone?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. Touch controls appear on phones and tablets. Full screen works best.</p></div></details></div>
 </article>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
 <div><p class="foot-h">New free tools</p><nav aria-label="Tools"><a href="/tools/2027-calendar/">2027 calendar</a><a href="/tools/youtube-wrapped/">YouTube Wrapped</a><a href="/tools/qr-code-generator/">QR code generator</a><a href="/tools/netflix-wrapped/">Netflix Wrapped</a><a href="/tools/whatsapp-wrapped/">WhatsApp Wrapped</a><a href="/tools/whatsapp-chat-analyzer/">WhatsApp chat analyzer</a><a href="/tools/" class="foot-all">All 21 tools →</a></nav></div>
-<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">Build a GTA-style game with Claude</a></nav></div>
 <div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
 </div>
 <div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
@@ -152,8 +854,8 @@ missing. List what you found and what you changed.</code></pre>
   <div class="chat-chips"></div>
   <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
 </section>
-<script type="module" src="/assets/site.js?v=my0k9m35"></script>
-<script type="module" src="/assets/chat.js?v=my0k9m35"></script>
+<script type="module" src="/assets/site.js?v=my6arcwy"></script>
+<script type="module" src="/assets/chat.js?v=my6arcwy"></script>
 
 </body>
 </html>

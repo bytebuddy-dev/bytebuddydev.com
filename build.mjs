@@ -86,7 +86,7 @@ const NAV = [
   ['/skills/', 'Skills', 'hide-xs'],
   ['/repos/', 'Repos', 'hide-sm'],
   ['/blog/', 'Blog', ''],
-  ['/gta/', 'GTA Portfolio', 'hide-sm'],
+  ['/gta/', 'Built with AI', 'hide-sm'],
   ['/about/', 'About', 'hide-xs'],
 ];
 
@@ -101,7 +101,7 @@ const CSP = [
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
   `connect-src 'self'${[...new Set([AI_URL, STATS_URL].filter(Boolean).map((u) => new URL(u).origin))].map((o) => ' ' + o).join('')}`,
-  'frame-src https://www.youtube-nocookie.com',
+  "frame-src 'self' https://www.youtube-nocookie.com", // 'self': the Neon Bay game on /gta/
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
@@ -156,7 +156,7 @@ ${body}
 <div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
 <div><p class="foot-h">New free tools</p><nav aria-label="Tools">${toolsSorted.slice(0, 6).map((t) => `<a href="${t.url}">${esc(t.short)}</a>`).join('')}<a href="/tools/" class="foot-all">All ${TOOLS.length} tools →</a></nav></div>
-<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">GTA 6-style portfolio</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/gta/">Build a GTA-style game with Claude</a></nav></div>
 <div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="${SOCIAL.youtube}" rel="noopener">YouTube</a><a href="${SOCIAL.github}" rel="noopener">GitHub</a></nav></div>
 </div>
 <div class="foot-base"><span>© ${new Date().getFullYear()} Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
@@ -477,8 +477,8 @@ pages.push({
   <div class="section-head"><div><span class="kicker">Guides &amp; lists</span><h2>Fresh from the videos</h2></div><p>Every repo, prompt and line of code, in one place.</p></div>
   <div class="cards">
     <a class="card" href="/gta/">
-      <img src="/img/gta-site.jpg" alt="The GTA 6-style portfolio: synthwave sunset hero with Bugsy" width="1280" height="720" loading="lazy">
-      <div class="body"><span class="tag new">Video + code + prompts</span><h3>A GTA 6-style portfolio built with Claude Code</h3><p>Working cheat codes, a minimap menu and a MISSION PASSED contact form. Free code and the prompts to build your own.</p><span class="go">Open →</span></div>
+      <img src="/img/neon-bay.jpg" alt="Neon Bay: a pink car drifting away from police in a neon city" width="1280" height="720" loading="lazy">
+      <div class="body"><span class="tag new">Code + prompts</span><h3>A GTA-style game Claude made in one HTML file</h3><p>Play it in your browser, copy the full code, then build your own with our 5 prompts.</p><span class="go">Open →</span></div>
     </a>
     <a class="card" href="/skills/">
       <div class="art art-skills" aria-hidden="true"><span>10</span><small>Claude Skills</small></div>
@@ -598,15 +598,42 @@ const bugRows = read('content/gta-build-log.md')
   .split('\n')
   .filter((l) => /^\| \d+ \|/.test(l))
   .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+const GAME_CODE = read('content/neon-bay/index.html').replace(/\r\n/g, '\n').trim();
+const GAME_STARTER = read('content/neon-bay/starter.html').replace(/\r\n/g, '\n').trim();
+const GAME_LINES = GAME_CODE.split('\n').length;
+const GAME_PROMPTS = [
+  ['1. A car you can drive', `Build a top-down driving game in ONE index.html file. Plain HTML, CSS and JavaScript on a canvas. No libraries, no image files.
+- An island city: a 9 x 9 grid of blocks with roads, pavements, parks and a beach around it
+- One car, driven with WASD or the arrow keys, Space to drift
+- Split the car's speed into forward and sideways parts, so it grips normally and slides when drifting
+- The camera follows the car, looks a little ahead, and zooms out at speed
+- Cars can't drive through buildings
+Put every number I might want to change (road width, top speed, grip) in a settings block at the top.`],
+  ['2. The neon look', `Make the city look like a synthwave night: purple roads, neon roof edges, lit windows, palm trees and pink street light.
+Fake the 3D: draw each roof as the building's own rectangle pushed away from the camera, then fill in the walls between the two. Taller buildings push further. Draw the ones furthest from the camera first.
+Add headlights, skid marks and a round minimap in the corner.`],
+  ['3. A living city', `Add 26 traffic cars that drive on the right, choose a random turn at each crossing and brake for whatever is in front of them.
+Add people walking around the blocks. If I drive at them they jump out of the way and shout. Nobody can get hurt, and there are no weapons.
+Let me walk around as a small yellow bug and press E to get in or out of any car.`],
+  ['4. Missions, police and cheats', `Add delivery jobs: drive to a yellow ring to pick up, then to a green ring before the timer runs out. Put 5 story jobs in one JOBS list at the top, then endless random ones. Show an arrow pointing to the goal when it is off screen.
+Add a wanted level from 0 to 5 stars. I get stars for taking someone's car or ramming traffic. Police cars chase me by road, and drive straight at me when they can see me. Staying out of sight for 6 seconds removes a star. If a police car is next to me and I'm almost stopped for 2 seconds, I'm busted.
+Add cheat codes I can type: TURBO, NOCOPS, DISCO and CASH.`],
+  ['5. Phones, and proof that it works', `Add a touch joystick with Drift and Car buttons for phones.
+Then test it, don't just read the code:
+- Run 3 minutes of game time in a loop and check that no car ends up inside a building
+- Complete every job, fail one on time, and get busted once
+- Take real screenshots on a desktop and a phone size, look at them, and fix what looks wrong
+Tell me what you found.`],
+];
 pages.push({
   url: '/gta/',
-  title: 'GTA 6-Style Portfolio Built with Claude Code (Free Code + Prompts)',
-  description: 'A GTA 6-style developer portfolio with working cheat codes, built with Claude Code in plain HTML, CSS and JS. Play it, then get the code and the prompts.',
-  image: '/img/gta-thumb.jpg',
+  title: 'GTA 6-Style HTML Code: Free Browser Game + Claude Prompts',
+  description: 'Play a GTA-style game made with Claude in one HTML file, then copy the full code and the 5 prompts. Plus a GTA 6-style portfolio. Free, no libraries.',
+  image: '/img/neon-bay.jpg',
   type: 'article',
   schema: [
     ORG,
-    crumbSchema([['/', 'Home'], ['/gta/', 'GTA Portfolio']]),
+    crumbSchema([['/', 'Home'], ['/gta/', 'Built with AI']]),
     {
       '@type': 'VideoObject',
       name: GTA.title,
@@ -618,20 +645,87 @@ pages.push({
       embedUrl: `https://www.youtube.com/embed/${GTA.id}`,
       publisher: { '@id': `${ORIGIN}/#org` },
     },
+    {
+      '@type': 'SoftwareSourceCode',
+      name: 'Neon Bay: a GTA-style browser game in one HTML file',
+      description: 'A small open-world driving game made with Claude: missions, traffic, police and cheat codes in plain HTML, CSS and JavaScript.',
+      programmingLanguage: ['HTML', 'JavaScript'],
+      license: 'https://opensource.org/license/mit',
+      url: `${ORIGIN}/gta/`,
+      image: `${ORIGIN}/img/neon-bay.jpg`,
+      author: { '@id': `${ORIGIN}/#org` },
+    },
   ],
   body: `
-<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/gta/', 'GTA Portfolio']])}
-<span class="eyebrow">🎮 Built with Claude Code</span>
-<h1>A <span class="hl">GTA 6-style</span> portfolio with working cheat codes</h1>
-<p class="lead">Plain HTML, CSS and JavaScript. No framework, no build step. Watch the build, play the live site, then make your own with the prompts below.</p>
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/gta/', 'Built with AI']])}
+<span class="eyebrow">🤖 Built with Claude</span>
+<h1>GTA 6-style <span class="hl">HTML code</span>: a game Claude made in one file</h1>
+<p class="lead">Play it here, copy the code, then use our 5 prompts to make your own with AI. No libraries, no build step, free to change.</p>
+</div>
+<div class="wrap">
+<iframe class="game-frame" src="/play/neon-bay/" title="Neon Bay, a GTA-style browser game" loading="lazy" sandbox="allow-scripts" allow="autoplay"></iframe>
 </div>
 <article class="wrap article">
+<div class="links">
+  <a class="btn btn-primary" href="#game-code">Copy the code</a>
+  <a class="btn btn-ghost" href="/play/neon-bay/index.html" download="neon-bay.html">Download the file</a>
+  <a class="btn btn-ghost" href="/play/neon-bay/">Play full screen</a>
+</div>
+<p class="note"><strong>This isn't GTA 6.</strong> Neon Bay is our own small game in that style, with its own city, art and characters. It isn't affiliated with Rockstar Games or Take-Two, and no HTML file can contain the real game. If a site offers you the "real GTA 6" to download or play in a browser, close it.</p>
+
+<h2>How to play</h2>
+<table><thead><tr><th>Do this</th><th>Keyboard</th><th>Phone</th></tr></thead><tbody>
+<tr><td>Walk or drive</td><td><code>W A S D</code> or arrow keys</td><td>Left stick</td></tr>
+<tr><td>Get in or out of a car</td><td><code>E</code></td><td>Car button</td></tr>
+<tr><td>Drift</td><td><code>Space</code></td><td>Drift button</td></tr>
+<tr><td>Cheats</td><td>Type <code>TURBO</code>, <code>NOCOPS</code>, <code>DISCO</code> or <code>CASH</code></td><td>Tap one in the menu</td></tr>
+</tbody></table>
+<p>Drive to the yellow ring to start a job, then race to the green one. If you get stars, stay out of sight of the police until they fade.</p>
+
+<h2 id="game-code">The full HTML code</h2>
+<ol>
+<li>Press <strong>Copy</strong> on the code below.</li>
+<li>Paste it into a new text file and save it as <code>index.html</code>.</li>
+<li>Double-click the file. It opens in your browser and works offline.</li>
+</ol>
+<p>It's ${GAME_LINES} lines, MIT licensed, so you can change it and publish your own version. Start with the settings at the top: <code>CAR.top</code> is the top speed and <code>JOBS</code> is the list of missions.</p>
+<div class="code-scroll" tabindex="0" role="region" aria-label="Full game code"><pre><code>${esc(GAME_CODE)}</code></pre></div>
+
+<h2>Start smaller: a car you can drive in ${GAME_STARTER.split('\n').length} lines</h2>
+<p>New to code? This is the core idea with nothing else: a car, a city and a camera that follows. Get this running first, then ask an AI to add one thing at a time.</p>
+<pre><code>${esc(GAME_STARTER)}</code></pre>
+
+<h2>The 5 prompts to make your own with Claude</h2>
+<p>Paste these one at a time into Claude Code, or another AI coding tool, in an empty folder. Play the game after each one before you go on. They were written after our build to reproduce it, so expect your game to look a little different.</p>
+${GAME_PROMPTS.map(([t, p]) => `<h3>${esc(t)}</h3>\n<pre><code>${esc(p)}</code></pre>`).join('\n')}
+<p>Make it yours by changing the theme in prompt 2: a snowy town, a space colony, your own street.</p>
+
+<h2>What Claude got wrong</h2>
+<p>The code ran first time with no errors. Playing it and looking at screenshots still turned up four mistakes:</p>
+<table><thead><tr><th>What was wrong</th><th>Fix</th></tr></thead><tbody>
+<tr><td>When a police car hit <em>you</em>, the game said you rammed the police and gave you another star.</td><td>Measure how fast you were driving towards them, not the speed of the crash.</td></tr>
+<tr><td>The first car pointed away from the first mission.</td><td>Turn it around. No test would have failed on this.</td></tr>
+<tr><td>The hero started with his face hidden behind a wall.</td><td>Move the starting point away from the building.</td></tr>
+<tr><td>Phones showed keyboard controls.</td><td>Show different help text on touch screens.</td></tr>
+</tbody></table>
+<p>So the last prompt matters: make the AI test and look, not only write.</p>
+
+<h2>Useful tools for your own build</h2>
+<ul>
+<li><a href="/tools/agents-md-generator/">CLAUDE.md generator</a>: tell Claude your rules once, such as "one file, no libraries".</li>
+<li><a href="/tools/ai-token-counter/">AI token counter</a>: check how much of the AI's memory your game file uses.</li>
+<li><a href="/tools/which-ai-subscription/">Which AI subscription?</a>: compare Claude, ChatGPT and Gemini plans before you pay.</li>
+<li><a href="/blog/claude-code-hooks-examples/">Claude Code hooks examples</a>: run your checks after every edit.</li>
+</ul>
+
+<h2 id="portfolio">The GTA 6-style portfolio</h2>
+<p>Want a website instead of a game? We also built a developer portfolio in the same style, with working cheat codes. Watch the build, play the live site, then get the code and prompts.</p>
 ${ytBox(GTA.id, GTA.title, '/img/gta-thumb.jpg')}
 <div class="links">
   <a class="btn btn-primary" href="${GTA.demo}" rel="noopener">🕹️ Play the live site</a>
   <a class="btn btn-ghost" href="${GTA.code}" rel="noopener">${ICONS.github} Get the code (MIT)</a>
 </div>
-<h2>Try the cheats</h2>
+<h2>Portfolio cheat codes</h2>
 <p>Click anywhere on the live site (not in the form) and type:</p>
 <table><thead><tr><th>Cheat</th><th>What happens</th></tr></thead><tbody>
 <tr><td><code>HESOYAM</code></td><td>Every skill jumps to five stars</td></tr>
@@ -640,7 +734,7 @@ ${ytBox(GTA.id, GTA.title, '/img/gta-thumb.jpg')}
 </tbody></table>
 <p>On a phone, tap the cheat cards instead.</p>
 
-<h2>What's inside</h2>
+<h2>What's inside the portfolio</h2>
 <ul>
 <li><strong>Synthwave sunset with parallax palms:</strong> one CSS variable (<code>--scroll</code>) set on scroll; each layer moves at its own speed.</li>
 <li><strong>Wanted-level skills:</strong> stars light up one by one with an <code>IntersectionObserver</code>.</li>
@@ -650,16 +744,28 @@ ${ytBox(GTA.id, GTA.title, '/img/gta-thumb.jpg')}
 <li><strong>"Mission passed" contact form:</strong> a demo, nothing is sent anywhere.</li>
 </ul>
 
-<h2>The 8 things Claude got wrong</h2>
+<h2>8 portfolio bugs Claude made</h2>
 <p>Most of the site worked first time. These didn't, and every one was caught by looking at real screenshots, not by trusting the code.</p>
 <table><thead><tr><th>#</th><th>What was wrong</th><th>Fix</th></tr></thead><tbody>
 ${bugRows.map((r) => `<tr><td>${esc(r[0])}</td><td>${md(r[1])}</td><td>${md(r[3])}</td></tr>`).join('\n')}
 </tbody></table>
 
-<h2 id="prompts">The prompts</h2>
+<h2 id="prompts">The portfolio prompts</h2>
 <p>Paste these into Claude Code one at a time, in an empty folder. Swap in your own name, skills and projects. They were written after the build to reproduce it, so expect small differences.</p>
 ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code></pre>`).join('\n')}
 <p class="note">The last prompt matters most: in our build, checking real screenshots caught missing palm trees, a cheat code that broke with Caps Lock and text running off the screen on phones.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>Is this the real GTA 6 HTML code?</h3>
+<p>No. GTA 6 is a huge game that can't run from an HTML file. This is an original small game in a similar style that you can read, change and share.</p>
+<h3>Can Claude make a GTA-style game?</h3>
+<p>Yes, a small one. Claude wrote this one in a single file, with driving, traffic, missions and police. It can't make anything close to the size or quality of a real GTA game.</p>
+<h3>How do I run the HTML code?</h3>
+<p>Save it as index.html and double-click it. You don't need to install anything, and it works offline. To put it online, upload that one file to any static host, such as GitHub Pages.</p>
+<h3>Can I use this code in my own project?</h3>
+<p>Yes, it's MIT licensed: use it, change it and publish it, but keep the license note in the file. Give your game its own name, and don't use Rockstar's logos, characters or music.</p>
+<h3>Does it work on a phone?</h3>
+<p>Yes. Touch controls appear on phones and tablets. Full screen works best.</p>
 </article>`,
 });
 
@@ -3635,11 +3741,14 @@ await build({ entryPoints: ['src/blog.js'], bundle: true, minify: true, format: 
 await build({ entryPoints: ['src/chat.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/chat.js` });
 await build({ entryPoints: ['src/site.js'], bundle: false, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/site.js` });
 await build({ entryPoints: ['src/site.css'], minify: true, outfile: `${OUT}/assets/site.css` });
-for (const f of ['bugsy.png', 'logo.png', 'icon-192.png', 'favicon-48.png', 'gta-thumb.jpg', 'gta-site.jpg', 'og.jpg']) {
+for (const f of ['bugsy.png', 'logo.png', 'icon-192.png', 'favicon-48.png', 'gta-thumb.jpg', 'gta-site.jpg', 'neon-bay.jpg', 'og.jpg']) {
   const src = path.join('static/img', f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, 'img', f));
 }
 fs.copyFileSync('static/img/favicon-48.png', path.join(OUT, 'favicon.ico'));
+// the Neon Bay game: the page's own copy of the code, with a canonical link so Google shows /gta/
+fs.mkdirSync(path.join(OUT, 'play', 'neon-bay'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'play', 'neon-bay', 'index.html'), GAME_CODE.replace('<title>', `<link rel="canonical" href="${ORIGIN}/gta/">\n<title>`));
 // Pinterest pins (made by private/pins/make-pins.mjs)
 if (fs.existsSync('static/img/pins')) {
   fs.mkdirSync(path.join(OUT, 'img', 'pins'), { recursive: true });

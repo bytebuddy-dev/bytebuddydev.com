@@ -227,3 +227,12 @@ if (!saveData && document.getElementById('bugsy-canvas')) {
     }
   }
 }
+
+// /gta/: hide Bugsy and the chat button while someone plays the embedded game (they would cover its buttons)
+const gameFrame = document.querySelector('.game-frame');
+if (gameFrame) {
+  const sync = () => setTimeout(() => document.body.classList.toggle('playing', document.activeElement === gameFrame), 0);
+  addEventListener('blur', sync);
+  addEventListener('focus', sync);
+  document.addEventListener('pointerdown', () => { gameFrame.blur(); sync(); });
+}
