@@ -890,6 +890,7 @@ pages.push({
 <li><strong>Read what you learned.</strong> Each lesson ends with the idea, an example from real life and one new word.</li>
 </ol>
 <p>Lesson 2 has no terminal. You run through the street and bring Chip things, and it learns from exactly those. If you only bring red cans, it will throw away a red cap.</p>
+<p>Two more lessons play in their own way. In lesson 3 you run through the street and choose the next word, with the real chances of Chip's small language model on the screen. In lesson 8 you check ten messages for a delivery robot: is it an order from the boss, or only text that somebody wrote?</p>
 <p>Between lessons, walk into the shops next to the terminals. They have ${AI_TIPS.length * 3} tips you can use with any AI tool today.</p>
 <table><thead><tr><th>Do this</th><th>Keyboard</th><th>Phone</th></tr></thead><tbody>
 <tr><td>Walk or drive</td><td><code>W A S D</code> or arrow keys</td><td>Left stick</td></tr>
@@ -1002,7 +1003,7 @@ pages.push({
 <li><strong>Press Run and watch.</strong> Your JavaScript really runs in the browser, and the robot acts out the result.</li>
 <li><strong>Read what you learned.</strong> Each lesson ends with the idea, an example from real life and one new word.</li>
 </ol>
-<p>In lesson 12 you are the event loop yourself. Normal code, promises and timers stand at your counter, and you serve them in the order JavaScript would.</p>
+<p>Three lessons let you do the work of the code first. In lesson 4 you are a loop, and you throw pizzas at the doors the code means. In lesson 8 you run three ovens at once, because waiting in front of one is too slow. In lesson 12 you are the event loop yourself. Normal code, promises and timers stand at your counter, and you serve them in the order JavaScript would.</p>
 ${CONTROLS}
 
 <h2 id="lessons">All 13 lessons, written out</h2>
@@ -1068,7 +1069,13 @@ pages.push({
 <li><strong>Change the code at the terminal.</strong> You see the numbers behind it before you run anything.</li>
 <li><strong>Press Run.</strong> The city follows your version, also if it is worse than before.</li>
 </ol>
-<p>In the Blackout mission there is no terminal. The whole city is dark, and you drive from lamp to lamp to find the broken one. With four tests you get three stars.</p>
+<p>Missions 2 to 5 have no terminal, and each one plays differently:</p>
+<ul>
+<li><strong>Clone day:</strong> paint one Dave and see who changes with him.</li>
+<li><strong>Blackout:</strong> drive from lamp to lamp in the dark and find the broken one. With four tests you get three stars.</li>
+<li><strong>Rush hour:</strong> cross a road full of taxis three times to repair their loop.</li>
+<li><strong>Wrong way:</strong> chase the thief by car, because the police run away from him.</li>
+</ul>
 ${CONTROLS}
 
 <h2 id="missions">All six bugs, explained</h2>

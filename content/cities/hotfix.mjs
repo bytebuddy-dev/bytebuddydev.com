@@ -44,6 +44,6 @@ console.log(police(1));   // → arrest him` },
 export const FIX_FAQ = [
   ['Is Hotfix free?', 'Yes. It runs in your browser, with no sign-up and no ads in the game. Your progress stays in your browser.'],
   ['Do I need to know JavaScript?', 'A little helps, because you read short pieces of real code. If it is all new to you, start with JavaScript City and come back later.'],
-  ['What happens if I choose the wrong fix?', 'The city runs it. Taxis keep piling up, or the police run even faster in the wrong direction. Then you get a short explanation and try again.'],
+  ['What happens if I choose the wrong fix?', 'The city runs it, and you see what your version does. Then you get a short explanation and try again.'],
   ['Does it work on a phone?', 'Yes, with touch controls. If it feels slow, open the menu and choose lower graphics.'],
 ];
