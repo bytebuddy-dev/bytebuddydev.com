@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-ai-url="https://bugsy-ai.bugsy-ai.workers.dev/chat" data-stats-url="https://bugsy-ai.bugsy-ai.workers.dev/hit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7q7lZnB/O21xdpB9Iv5ENpUmsQIxXxmsGhq3Y6NPAS0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://bugsy-ai.bugsy-ai.workers.dev; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Hotfix: A Free JavaScript Debugging Game (6 Missions)</title>
+<meta name="description" content="A city that runs on buggy JavaScript. Find the wrong sign, the NaN and the endless loop, change the code and watch the city follow. Free, in your browser.">
+<link rel="canonical" href="https://bytebuddydev.com/hotfix/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="p:domain_verify" content="25bb2091bf2facfd64b23a6576c7ccfa">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0814" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('bb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta property="og:site_name" content="Byte Buddy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hotfix: A Free JavaScript Debugging Game (6 Missions)">
+<meta property="og:description" content="A city that runs on buggy JavaScript. Find the wrong sign, the NaN and the endless loop, change the code and watch the city follow. Free, in your browser.">
+<meta property="og:url" content="https://bytebuddydev.com/hotfix/">
+<meta property="og:image" content="https://bytebuddydev.com/img/hotfix.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Byte Buddy Blog" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=my7kjn6j">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Hotfix","item":"https://bytebuddydev.com/hotfix/"}]},{"@type":"VideoGame","name":"Hotfix","url":"https://bytebuddydev.com/hotfix/","image":"https://bytebuddydev.com/img/hotfix.jpg","description":"A free 3D browser game about debugging JavaScript, in six missions","genre":"Educational","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://bytebuddydev.com/#org"}},{"@type":"LearningResource","name":"A free 3D browser game about debugging JavaScript, in six missions","url":"https://bytebuddydev.com/hotfix/","educationalLevel":"Beginner","learningResourceType":"Game","isAccessibleForFree":true,"inLanguage":"en","teaches":["Sign error","Reference","NaN","Infinite loop","Condition","Rollback"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Hotfix free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs in your browser, with no sign-up and no ads in the game. Your progress stays in your browser."}},{"@type":"Question","name":"Do I need to know JavaScript?","acceptedAnswer":{"@type":"Answer","text":"A little helps, because you read short pieces of real code. If it is all new to you, start with JavaScript City and come back later."}},{"@type":"Question","name":"What happens if I choose the wrong fix?","acceptedAnswer":{"@type":"Answer","text":"The city runs it. Taxis keep piling up, or the police run even faster in the wrong direction. Then you get a short explanation and try again."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes, with touch controls. If it feels slow, open the menu and choose lower graphics."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="36" height="36">Byte<span>Buddy</span></a>
+<nav class="nav" aria-label="Main"><a href="/" class="hide-sm">Home</a><a href="/tools/">Tools</a><a href="/skills/" class="hide-xs">Skills</a><a href="/repos/" class="hide-sm">Repos</a><a href="/blog/">Blog</a><a href="/ai-city/" class="hide-sm">AI game</a><a href="/gta/" class="hide-sm">Built with AI</a><a href="/about/" class="hide-xs">About</a></nav>
+<button class="search-btn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="theme-btn" type="button" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+</div></header>
+<main id="main">
+
+<div class="wrap page-hero"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Hotfix</nav>
+<span class="eyebrow">🛠️ Free game · no sign-up</span>
+<h1>Hotfix: <span class="hl">a debugging game</span></h1>
+<p class="lead">It is your first week on call, and the city runs on JavaScript. Tacos fly, taxis pile up, and everybody is called Dave. Find the bug, change the line, and the city follows your code.</p>
+</div>
+<div class="wrap">
+<div class="game-frame" data-game="/play/ai-city/?city=hotfix#play" data-title="Hotfix, a debugging game" data-own><img src="/img/hotfix.jpg" alt="Hotfix: taxis fall from the sky and pile up on a city street" width="1280" height="720"><button type="button" class="btn btn-primary">▶ Play in your browser</button></div>
+</div>
+<article class="wrap article">
+<div class="links">
+  <a class="btn btn-primary" href="/play/ai-city/?city=hotfix">Play full screen</a>
+  <a class="btn btn-ghost" href="#missions">Read the missions</a>
+</div>
+<h2 id="how">How the game works</h2>
+<ol>
+<li><strong>Drive to the problem.</strong> You will see it from far away.</li>
+<li><strong>Ask what happened.</strong> People tell you what they saw. That is not always what is wrong.</li>
+<li><strong>Change the code at the terminal.</strong> You see the numbers behind it before you run anything.</li>
+<li><strong>Press Run.</strong> The city follows your version, also if it is worse than before.</li>
+</ol>
+<table><thead><tr><th>Do this</th><th>Keyboard</th><th>Phone</th></tr></thead><tbody>
+<tr><td>Walk or drive</td><td><code>W A S D</code> or arrow keys</td><td>Left stick</td></tr>
+<tr><td>Run</td><td><code>Shift</code></td><td>Run button</td></tr>
+<tr><td>Car, door, terminal, talk</td><td><code>E</code></td><td>Use button</td></tr>
+</tbody></table>
+
+<h2 id="missions">All six bugs, explained</h2>
+<p>Spoilers! If you want to find the bugs yourself, play first. The lines with an arrow show what the code prints.</p>
+<p><strong>Warm-up</strong></p>
+<h3 id="mission-1">1. Zero gravity</h3>
+<p>Taking away a negative number adds it. One wrong sign turned &quot;fall&quot; into &quot;fly&quot;.</p>
+<p>Speed is a number, and gravity takes a little away from it in every moment. If gravity itself is negative, taking it away adds speed, and everything flies up. There are two ways to repair it: change the sign of the number, or change the minus into a plus. If you do both, you are back at the start.</p>
+<pre><code>const gravity = -9.8;
+let speed = 0;
+speed -= gravity;    // 0 - (-9.8)
+console.log(speed);  // → 9.8</code></pre>
+<p><strong>In real life:</strong> If a number goes the wrong way, read the line again with real numbers in it.</p>
+<p><strong>New word: Sign error</strong> means a minus where a plus should be, or a plus where a minus should be.</p>
+<p class="note"><strong>In the game:</strong> Bring everybody back down to the ground.</p>
+<p><strong>Junior</strong></p>
+<h3 id="mission-2">2. Clone day</h3>
+<p>Pushing an object into a list does not copy it. The list holds the same object many times.</p>
+<p>The city makes one person and pushes the same one into the list, again and again. The list then has many entries, but there is only one person behind them. Paint one shirt orange, and everybody wears orange. Make the object inside the loop, and each entry is a new one.</p>
+<pre><code>const dave = { shirt: 'blue' };
+const crowd = [dave, dave];
+crowd[0].shirt = 'orange';
+console.log(crowd[1].shirt);  // → orange
+
+const people = [{ ...dave }, { ...dave }];
+people[0].shirt = 'green';
+console.log(people[1].shirt);  // → orange</code></pre>
+<p><strong>In real life:</strong> If you change something here and it also changes over there, ask yourself: is this a copy, or is it the same object?</p>
+<p><strong>New word: Reference</strong> means an arrow to an object, not a copy of it.</p>
+<p class="note"><strong>In the game:</strong> Make forty-six different people, not forty-six Daves.</p>
+<h3 id="mission-3">3. Blackout</h3>
+<p>NaN means: this is not a number. Everything you add to it becomes NaN too. And it is not even equal to itself, so ask with Number.isNaN.</p>
+<p>One lamp has no number of watts, so the sum of all lamps becomes NaN. And NaN compared with anything is false, so the check that looks for a bad value with === never finds it. That is why the lights go out without any error message.</p>
+<pre><code>const watts = [60, undefined, 60];
+let used = 0;
+for (const w of watts) used += w;
+console.log(used);                // → NaN
+console.log(used === NaN);        // → false
+console.log(Number.isNaN(used));  // → true</code></pre>
+<p><strong>In real life:</strong> A price that says NaN in a shop started somewhere else, with one missing value.</p>
+<p><strong>New word: NaN</strong> means what you get when a calculation has no real answer.</p>
+<p class="note"><strong>In the game:</strong> Turn the lights back on, and catch the bad number next time.</p>
+<p><strong>Middle</strong></p>
+<h3 id="mission-4">4. Rush hour</h3>
+<p>A loop needs an end that it really reaches. If it waits for exactly ten and jumps from nine to twelve, it runs forever.</p>
+<p>The loop sends three taxis at a time and stops at exactly ten. It counts 3, 6, 9, 12, and never meets ten. A question like &quot;less than ten&quot; is safer than &quot;not ten&quot;, because it also stops when you jump over the number.</p>
+<pre><code>let sent = 0;
+while (sent &lt; 10) sent += 3;
+console.log(sent);  // → 12
+
+sent = 0;
+while (sent &lt; 10) sent += 1;
+console.log(sent);  // → 10</code></pre>
+<p><strong>In real life:</strong> The page freezes and the fan gets loud? Very often, that is a loop without an end.</p>
+<p><strong>New word: Infinite loop</strong> means a loop that never gets to its end.</p>
+<p class="note"><strong>In the game:</strong> Send ten taxis, and then stop.</p>
+<h3 id="mission-5">5. Wrong way</h3>
+<p>Read every condition out loud, with real numbers. Far away: run to him. Close: arrest him. One wrong sign turns it all around.</p>
+<p>The police compare the distance to the thief, but the sign points the wrong way. So they run off when he is far away. Somebody did test this code, but only on a quiet day without a thief. A test helps only if it would fail when the thing is broken.</p>
+<pre><code>const police = (meters) =&gt; meters &gt; 2 ? 'run to him' : 'arrest him';
+console.log(police(50));  // → run to him
+console.log(police(1));   // → arrest him</code></pre>
+<p><strong>In real life:</strong> Test the thing you are afraid of, and not only the quiet day. A police that never saw a thief is not tested.</p>
+<p><strong>New word: Condition</strong> means the question in an if, and the answer is true or false.</p>
+<p class="note"><strong>In the game:</strong> Make the police run to the thief, not away from him.</p>
+<p><strong>Senior</strong></p>
+<h3 id="mission-6">6. Prod is down</h3>
+<p>When a hundred things break, look for the one that broke first. Undo it, and most of the others go away. Then let a computer check it every time.</p>
+<p>Everything is red, and it is tempting to repair whatever is loudest. The log shows which error came first, and what was deployed just before it. Go back to the version that worked, and the other errors disappear with it. Then add a check that runs before every deploy, so the same mistake can't come back quietly.</p>
+<p><strong>In real life:</strong> Go back first, and find out why later. Nobody thinks well while everything is on fire.</p>
+<p><strong>New word: Rollback</strong> means going back to the last version that worked.</p>
+<p class="note"><strong>In the game:</strong> Get the whole city working again, and make sure it stays that way.</p>
+
+<h2 id="tips">15 tips from the shops</h2>
+<h3>Works Here</h3>
+<ul>
+<li><strong>Make it happen again.</strong> First, make the bug happen again, every time. A bug that you can repeat is already half fixed. Try: <code>Write down the exact steps. Then do them twice.</code></li>
+<li><strong>What changed?</strong> It worked yesterday. So what changed since then? Look at the newest changes first. Try: <code>git log --oneline -10</code></li>
+<li><strong>Same version, same result.</strong> Works on my machine often means: I have a different version. Write down the versions that your project needs. Try: <code>node --version</code></li>
+</ul>
+<h3>Meeting Room</h3>
+<ul>
+<li><strong>Say it in one line.</strong> When something is down, tell people three things: what is broken, who is hit, and when you will write again. Try: <code>Taxis are stuck since 5 PM. Only downtown. Next update in 30 minutes.</code></li>
+<li><strong>One change at a time.</strong> Change one thing, then look. If you change five things and it works, you do not know why it works.</li>
+<li><strong>Write it down after.</strong> After a big bug, write down what happened, without names. You want a better system, not a guilty person.</li>
+</ul>
+<h3>Duplicate Bar</h3>
+<ul>
+<li><strong>Ask a good question.</strong> Show the code, say what you expected, and say what happened. Then people can really help you. Try: <code>I expected 10 taxis. I got 12. Here is the loop: …</code></li>
+<li><strong>Make it small.</strong> Take away code until the bug is nearly alone. Very often you find it while you do that.</li>
+<li><strong>Read the first error.</strong> The first error is usually the cause. The next hundred are often only the echo.</li>
+</ul>
+<h3>Rubber Duck</h3>
+<ul>
+<li><strong>Talk to the duck.</strong> Explain your code to a rubber duck, line by line. The moment you get stuck, you found the bug. Try: <code>Say it out loud: this line should … but it does …</code></li>
+<li><strong>Cut it in half.</strong> Do not read everything. Look in the middle. Is it still right there? Then the bug is in the second half. Try: <code>git bisect start</code></li>
+<li><strong>Print the value.</strong> Do not guess what is in a variable. Print it, together with its name. Try: <code>console.log({ used })</code></li>
+</ul>
+<h3>Friday Deploy</h3>
+<ul>
+<li><strong>Small changes.</strong> Ship small changes. If something breaks, there are only a few lines to look at.</li>
+<li><strong>Know the way back.</strong> Before you press deploy, know how you undo it. Not after. Try: <code>git revert HEAD</code></li>
+<li><strong>Keep keys out.</strong> A key in your code is a key for everybody. Check before you push, not after the bill. <a href="/tools/secret-leak-checker/">Check your code for leaked keys</a>.</li>
+</ul>
+
+<div class="faq-head"><span class="kicker">Quick answers</span><h2 id="faq">FAQ</h2><p>4 questions people ask. Click one to open it.</p></div><div class="faq-list"><details class="faq-item"><summary><h3 id="is-hotfix-free">Is Hotfix free?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. It runs in your browser, with no sign-up and no ads in the game. Your progress stays in your browser.</p></div></details><details class="faq-item"><summary><h3 id="do-i-need-to-know-javascript">Do I need to know JavaScript?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>A little helps, because you read short pieces of real code. If it is all new to you, start with JavaScript City and come back later.</p></div></details><details class="faq-item"><summary><h3 id="what-happens-if-i-choose-the-wrong-fix">What happens if I choose the wrong fix?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>The city runs it. Taxis keep piling up, or the police run even faster in the wrong direction. Then you get a short explanation and try again.</p></div></details><details class="faq-item"><summary><h3 id="does-it-work-on-a-phone">Does it work on a phone?</h3><span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes, with touch controls. If it feels slow, open the menu and choose lower graphics.</p></div></details></div>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
+<div><p class="foot-h">New free tools</p><nav aria-label="Tools"><a href="/tools/2027-calendar/">2027 calendar</a><a href="/tools/youtube-wrapped/">YouTube Wrapped</a><a href="/tools/qr-code-generator/">QR code generator</a><a href="/tools/netflix-wrapped/">Netflix Wrapped</a><a href="/tools/whatsapp-wrapped/">WhatsApp Wrapped</a><a href="/tools/whatsapp-chat-analyzer/">WhatsApp chat analyzer</a><a href="/tools/" class="foot-all">All 21 tools →</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/ai-city/">AI City: learn AI in a game</a><a href="/javascript-city/">JavaScript City: learn to code</a><a href="/hotfix/">Hotfix: the debugging game</a><a href="/gta/">Build a GTA-style game with Claude</a></nav></div>
+<div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://www.youtube.com/@bytebuddydev" rel="noopener">YouTube</a><a href="https://github.com/bytebuddy-dev" rel="noopener">GitHub</a></nav></div>
+</div>
+<div class="foot-base"><span>© 2026 Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
+</div></footer>
+<dialog id="palette" aria-label="Search the site"><form method="dialog"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="pal-q">Search</label><input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search tools, guides, repos…" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div><ul id="pal-list" role="listbox"></ul><p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></p></form></dialog>
+<canvas id="bugsy-canvas" aria-hidden="true"></canvas>
+<div id="bugsy-bubble" role="status" aria-live="polite"></div>
+<button id="chat-launch" type="button" aria-label="Chat with Bugsy" aria-expanded="false" aria-controls="chat"><span class="chat-tip">Chat with me!</span></button>
+<section id="chat" aria-label="Chat with Bugsy" hidden>
+  <header><img src="/img/icon-192.png" alt="" width="34" height="34"><div><strong>Bugsy</strong><small>Replies instantly · I'm a bot</small></div><button class="chat-close" type="button" aria-label="Close chat">✕</button></header>
+  <div class="chat-log" aria-live="polite"></div>
+  <div class="chat-chips"></div>
+  <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<script type="module" src="/assets/site.js?v=my7kjn6j"></script>
+<script type="module" src="/assets/chat.js?v=my7kjn6j"></script>
+
+</body>
+</html>

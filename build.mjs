@@ -1,5 +1,7 @@
 // npm run build → docs/ (GitHub Pages: Settings → Pages → Deploy from branch → main /docs).
 // Every page is plain HTML (fast, fully crawlable); the 3D Bugsy is an extra layer loaded after the page.
+import { JS_MORE, JS_FAQ } from './content/cities/javascript.mjs';
+import { FIX_MORE, FIX_FAQ } from './content/cities/hotfix.mjs';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -157,7 +159,7 @@ ${body}
 <div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
 <div><p class="foot-h">New free tools</p><nav aria-label="Tools">${toolsSorted.slice(0, 6).map((t) => `<a href="${t.url}">${esc(t.short)}</a>`).join('')}<a href="/tools/" class="foot-all">All ${TOOLS.length} tools →</a></nav></div>
-<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/ai-city/">AI City: learn AI in a game</a><a href="/gta/">Build a GTA-style game with Claude</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/ai-city/">AI City: learn AI in a game</a><a href="/javascript-city/">JavaScript City: learn to code</a><a href="/hotfix/">Hotfix: the debugging game</a><a href="/gta/">Build a GTA-style game with Claude</a></nav></div>
 <div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="${SOCIAL.youtube}" rel="noopener">YouTube</a><a href="${SOCIAL.github}" rel="noopener">GitHub</a></nav></div>
 </div>
 <div class="foot-base"><span>© ${new Date().getFullYear()} Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
@@ -358,6 +360,8 @@ const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {
 const shipLi = ([d, t, u, k]) => `      <li><time datetime="${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time><span>${u ? `<a href="${u}">${esc(t)}</a>` : u === null ? `<button type="button" class="link-btn" data-open-chat>${esc(t)}</button>` : esc(t)} <em>${k}</em></span></li>`;
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2026-12-28', 'JavaScript City: learn JavaScript in a 3D game, with 18 interview questions', '/javascript-city/', 'Game'],
+  ['2026-12-28', 'Hotfix: a debugging game with six broken missions', '/hotfix/', 'Game'],
   ['2026-12-28', 'AI City: a free 3D game that teaches AI from zero to your first agent', '/ai-city/', 'Game'],
   ['2026-12-23', 'Guide: 10 AI predictions for 2027, with odds. Vote on each one', '/blog/ai-predictions-2027/', 'Guide'],
   ['2026-12-23', 'Guide: Best programming languages to learn in 2027, plus a quiz', '/blog/best-programming-languages-2027/', 'Guide'],
@@ -481,6 +485,10 @@ pages.push({
     <a class="card" href="/ai-city/">
       <img src="/img/ai-city.jpg" alt="AI City: a robot called Chip behind a table with six tacos" width="1280" height="720" loading="lazy">
       <div class="body"><span class="tag new">New · free game</span><h3>AI City: learn AI from zero by playing</h3><p>13 short lessons with a robot called Chip. At the end you download your own working AI agent.</p><span class="go">Play →</span></div>
+    </a>
+    <a class="card" href="/javascript-city/">
+      <img src="/img/javascript-city.jpg" alt="JavaScript City: a robot called Bolt behind a mountain of 300 pizzas" width="1280" height="720" loading="lazy">
+      <div class="body"><span class="tag new">New · free game</span><h3>JavaScript City: your code runs the robot</h3><p>13 lessons from variables to closures and promises, and 18 interview questions with answers.</p><span class="go">Play →</span></div>
     </a>
     <a class="card" href="/gta/">
       <img src="/img/neon-bay-3d.jpg" alt="Neon Bay 3D: a red sports car on a wet city street at sunset" width="1280" height="720" loading="lazy">
@@ -796,15 +804,27 @@ ${prompts.map((p) => `<h3>${esc(p.title)}</h3>\n<pre><code>${esc(p.text)}</code>
 // The lessons and tips are read from the game itself, so the page always says the same as the game.
 const AI_GAME = read('content/hotfix/index.html').replace(/\r\n/g, '\n');
 const AI_AGENT = read('content/hotfix/my-first-agent.mjs').replace(/\r\n/g, '\n').trim();
-const AI_LESSONS = (() => {
-  const part = AI_GAME.slice(AI_GAME.indexOf('const AI_STORY = ['), AI_GAME.indexOf('const STORY = AI'));
+// The cities share one game file, so the pages read their lessons and tips straight from it.
+const cityPart = (from, to) => { const a = AI_GAME.indexOf(from), b = AI_GAME.indexOf(to, a); if (a < 0 || b < 0) throw new Error('Cities: could not find ' + from); return AI_GAME.slice(a, b); };
+const cityLessons = (from, to) => {
   const text = (p, k) => { const m = p.match(new RegExp(k + ": ('(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\")")); return m ? new Function('return ' + m[1])() : ''; };
-  return part.split(/\n  \{ (?=name: )/).slice(1).map((p) => ({ name: text(p, 'name'), level: text(p, 'level') || 'Beginner', goal: text(p, 'goal'), learn: text(p, 'learn'), real: text(p, 'real'), word: new Function('return ' + p.match(/word: (\[.*?\])/)[1])() }));
-})();
-const AI_TIPS = [...AI_GAME.slice(AI_GAME.indexOf('const ROOMS = AI'), AI_GAME.indexOf('let room = null')).matchAll(/\{ name: ("[^"]*"|'[^']*'), kind[\s\S]*?tips: \[([\s\S]*?)\n?(?= \]|\] \},|\], news)/g)].map(([, n, tips]) => ({
+  return cityPart(from, to).split(/\n  \{ (?=name: )/).slice(1).map((p) => ({ name: text(p, 'name'), level: text(p, 'level') || 'Beginner', goal: text(p, 'goal'), learn: text(p, 'learn'), real: text(p, 'real'), word: new Function('return ' + p.match(/word: (\[.*?\])/)[1])() }));
+};
+const cityTips = (from, to) => [...cityPart(from, to).matchAll(/\{ name: ("[^"]*"|'[^']*'), kind[\s\S]*?tips: \[([\s\S]*?)\n?(?= \]|\] \},|\], news)/g)].map(([, n, tips]) => ({
   name: n.slice(1, -1),
   tips: tips.split('\n').filter((l) => /^\s+T\(/.test(l)).map((l) => new Function('T', 'return ' + l.trim().replace(/,$/, ''))((title, t, more = {}) => ({ title, text: t, ...more }))),
 }));
+const AI_LESSONS = cityLessons('const AI_STORY = [', 'const STORY = AI');
+const AI_TIPS = cityTips('const ROOMS = JS', 'let room = null');
+const JS_LESSONS = cityLessons('const JS_STORY = [', 'const AI_STORY = [');
+const JS_TIPS = cityTips('const JS_ROOMS = [', 'const ROOMS = JS');
+const JS_QUESTIONS = new Function('return ' + cityPart('const QUESTIONS = [', '\n];').replace('const QUESTIONS = ', '') + '\n]')();
+const JS_SHOP = read('content/hotfix/pizza-shop.mjs').replace(/\r\n/g, '\n').trim();
+const FIX_LESSONS = cityLessons('const STORY = AI ? AI_STORY : JS ? JS_STORY : [', '\n];');
+const FIX_TIPS = cityTips('const FIX_ROOMS = [', 'const JS_ROOMS = [');
+for (const [n, lessons, more, count] of [['JavaScript City', JS_LESSONS, JS_MORE, 13], ['Hotfix', FIX_LESSONS, FIX_MORE, 6]]) if (lessons.length !== count || more.length !== count || lessons.some((l) => !l.name || !l.goal || !l.learn || !l.real || l.word.length !== 2)) throw new Error(n + ': could not read the lessons from the game');
+for (const t of [JS_TIPS, FIX_TIPS]) if (t.length !== 5 || t.some((r) => r.tips.length !== 3)) throw new Error('Cities: could not read the tips from the game');
+if (JS_QUESTIONS.length !== 18) throw new Error('JavaScript City: could not read the questions from the game');
 // More detail than the game has room for, one per lesson.
 const AI_MORE = [
   'Think of a spam filter. With rules, you would write "block every mail that says free money", and spammers would write "fr3e m0ney". An AI looks at thousands of mails that people marked as spam and picks up the pattern, so small changes fool it less easily. In the game you choose which examples Chip sees, and then you watch Chip sort things it has never seen.',
@@ -831,7 +851,9 @@ const AICITY_FAQ = [
 ];
 if (AI_LESSONS.length !== 13 || AI_MORE.length !== 13 || AI_LESSONS.some((l) => !l.name || !l.goal || !l.learn || !l.real || l.word.length !== 2)) throw new Error('AI City: could not read the lessons from the game');
 if (AI_TIPS.length !== 5 || AI_TIPS.some((r) => r.tips.length !== 3)) throw new Error('AI City: could not read the tips from the game');
-for (const t of AI_TIPS.flatMap((r) => r.tips)) if (t.link && !read('build.mjs').includes(`url: '${t.link[0]}'`)) throw new Error('AI City: no page for ' + t.link[0]);
+for (const t of [...AI_TIPS, ...JS_TIPS, ...FIX_TIPS].flatMap((r) => r.tips)) if (t.link && !read('build.mjs').includes(`url: '${t.link[0]}'`)) throw new Error('AI City: no page for ' + t.link[0]);
+const tipsHtml = (rooms, tag = 'code') => `<h2 id="tips">${rooms.length * 3} tips from the shops</h2>
+${rooms.map((r) => `<h3>${esc(r.name)}</h3>\n<ul>\n${r.tips.map((t) => `<li><strong>${esc(t.title)}${/[?!.]$/.test(t.title) ? '' : '.'}</strong> ${esc(t.text)}${t.try ? ` Try: <${tag}>${esc(t.try.replace(/\s*\n\s*/g, ' '))}</${tag}>` : ''}${t.link ? ` <a href="${t.link[0]}">${esc(t.link[1])}</a>.` : ''}</li>`).join('\n')}\n</ul>`).join('\n')}`;
 pages.push({
   url: '/ai-city/',
   title: 'AI City: Free Game to Learn AI From Zero (13 Lessons)',
@@ -912,11 +934,13 @@ On Mac or Linux:
 <li>Answer "n" when it wants to save, and read what it does next.</li>
 </ul>
 
-<h2 id="tips">${AI_TIPS.length * 3} tips from the shops</h2>
-${AI_TIPS.map((r) => `<h3>${esc(r.name)}</h3>\n<ul>\n${r.tips.map((t) => `<li><strong>${esc(t.title)}${t.title.endsWith("?") ? "" : "."}</strong> ${esc(t.text)}${t.try ? ` Try: <em>${esc(t.try)}</em>` : ''}${t.link ? ` <a href="${t.link[0]}">${esc(t.link[1])}</a>.` : ''}</li>`).join('\n')}\n</ul>`).join('\n')}
+${tipsHtml(AI_TIPS, 'em')}
 
-<h2 id="hotfix">Second city: Hotfix</h2>
-<p>For people who like code: in <a href="/play/ai-city/?city=hotfix">Hotfix</a>, the city itself runs on buggy JavaScript. Tacos float into the sky because gravity has the wrong sign, and everybody turns into Dave. You go inside the program, change a line, and the city follows your code. It has two missions so far.</p>
+<h2 id="cities">Two more cities, for people who like code</h2>
+<ul>
+<li><a href="/javascript-city/">JavaScript City</a>: 13 lessons from your first variable to closures, promises and interview questions. A robot runs your code and delivers the pizza.</li>
+<li><a href="/hotfix/">Hotfix</a>: the city itself runs on buggy JavaScript. Tacos fly into the sky, and everybody turns into Dave. Find the bug and repair it.</li>
+</ul>
 
 <h2 id="faq">FAQ</h2>
 ${AICITY_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
@@ -925,6 +949,138 @@ ${AICITY_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
 <li><a href="/tools/ai-token-counter/">AI token counter</a>: see how an AI cuts up your text.</li>
 <li><a href="/tools/which-ai-subscription/">Which AI subscription?</a> Answer a few questions and find out what fits you.</li>
 <li><a href="/gta/">Build your own browser game with Claude</a>: the full code and prompts of the game this city grew from.</li>
+</ul>
+</article>`,
+});
+
+// ---- JavaScript City and Hotfix ----
+const gameSchema = (url, img, name, description, faq, teaches) => [
+  ORG,
+  crumbSchema([['/', 'Home'], [url, name]]),
+  { '@type': 'VideoGame', name, url: ORIGIN + url, image: ORIGIN + img, description, genre: 'Educational', gamePlatform: 'Web browser', applicationCategory: 'GameApplication', operatingSystem: 'Any', playMode: 'SinglePlayer', inLanguage: 'en', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@id': `${ORIGIN}/#org` } },
+  { '@type': 'LearningResource', name: description, url: ORIGIN + url, educationalLevel: 'Beginner', learningResourceType: 'Game', isAccessibleForFree: true, inLanguage: 'en', teaches },
+  { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+const lessonsHtml = (lessons, more, id) => lessons.map((l, i) => (i && lessons[i - 1].level === l.level ? '' : `<p><strong>${esc(l.level)}</strong></p>\n`) + `<h3 id="${id}-${i + 1}">${i + 1}. ${esc(l.name)}</h3>
+<p>${esc(l.learn)}</p>
+<p>${esc(more[i].text)}</p>
+${more[i].code ? `<pre><code>${esc(more[i].code)}</code></pre>\n` : ''}<p><strong>In real life:</strong> ${esc(l.real)}</p>
+<p><strong>New word: ${esc(l.word[0])}</strong> means ${esc(l.word[1])}.</p>
+<p class="note"><strong>In the game:</strong> ${esc(l.goal)}</p>`).join('\n');
+const CONTROLS = `<table><thead><tr><th>Do this</th><th>Keyboard</th><th>Phone</th></tr></thead><tbody>
+<tr><td>Walk or drive</td><td><code>W A S D</code> or arrow keys</td><td>Left stick</td></tr>
+<tr><td>Run</td><td><code>Shift</code></td><td>Run button</td></tr>
+<tr><td>Car, door, terminal, talk</td><td><code>E</code></td><td>Use button</td></tr>
+</tbody></table>`;
+pages.push({
+  url: '/javascript-city/',
+  title: 'JavaScript City: Free Game to Learn JavaScript (13 Lessons)',
+  description: 'Learn JavaScript by playing a free 3D browser game: variables, loops, closures, this, promises and the event loop. Plus 18 interview questions with answers.',
+  image: '/img/javascript-city.jpg',
+  type: 'article',
+  schema: gameSchema('/javascript-city/', '/img/javascript-city.jpg', 'JavaScript City', 'A free 3D browser game that teaches JavaScript in 13 short lessons', JS_FAQ, JS_LESSONS.map((l) => l.word[0])),
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/javascript-city/', 'JavaScript City']])}
+<span class="eyebrow">🍕 Free game · no sign-up</span>
+<h1>Learn JavaScript by playing: <span class="hl">JavaScript City</span></h1>
+<p class="lead">Bolt is a pizza robot, and it does exactly what your code says. That is the problem. Repair it in 13 short lessons, from your first variable to the questions people ask in interviews.</p>
+</div>
+<div class="wrap">
+<div class="game-frame" data-game="/play/ai-city/?city=js#play" data-title="JavaScript City, a game that teaches JavaScript" data-own><img src="/img/javascript-city.jpg" alt="JavaScript City: a robot called Bolt behind a mountain of 300 pizzas" width="1280" height="720"><button type="button" class="btn btn-primary">▶ Play in your browser</button></div>
+</div>
+<article class="wrap article">
+<div class="links">
+  <a class="btn btn-primary" href="/play/ai-city/?city=js">Play full screen</a>
+  <a class="btn btn-ghost" href="#lessons">Read the lessons</a>
+  <a class="btn btn-ghost" href="#interview">Interview questions</a>
+</div>
+<h2 id="how">How the game works</h2>
+<ol>
+<li><strong>Drive to the pizza stand.</strong> Something is wrong again. The robot baked 21 pizzas for Dave, or it says its name is undefined.</li>
+<li><strong>Look at the code.</strong> Tap between ready pieces, or press "Write it myself" and type your own.</li>
+<li><strong>Press Run and watch.</strong> Your JavaScript really runs in the browser, and the robot acts out the result.</li>
+<li><strong>Read what you learned.</strong> Each lesson ends with the idea, an example from real life and one new word.</li>
+</ol>
+${CONTROLS}
+
+<h2 id="lessons">All 13 lessons, written out</h2>
+<p>No time to play? Here is everything the game teaches, with an example you can paste into your browser console. The lines with an arrow show what it prints.</p>
+${lessonsHtml(JS_LESSONS, JS_MORE, 'lesson')}
+
+<h2 id="interview">18 JavaScript interview questions: what does it print?</h2>
+<p>Say your answer out loud first, with the reason. Then open it.</p>
+${JS_QUESTIONS.map((q, i) => `<h3 id="question-${i + 1}">Question ${i + 1}</h3>
+<pre><code>${esc(q.code)}</code></pre>
+<details><summary>Show the answer</summary><p><strong>It prints: <code>${esc(q.answers[0])}</code></strong></p><p>${esc(q.why)}</p></details>`).join('\n')}
+
+<h2 id="pizza-shop">Your own program: the pizza shop</h2>
+<p>After the last lesson you name your own pizza shop and download it. This is the same program, with ${lineCount(JS_SHOP)} lines. It takes orders in your terminal, bakes several pizzas at the same time, and sometimes an oven burns.</p>
+<div class="links"><a class="btn btn-primary" href="/play/ai-city/pizza-shop.mjs" download>Download pizza-shop.mjs</a></div>
+<p>Install <a href="https://nodejs.org/" rel="noopener">Node.js</a>, open a terminal in the folder with the file, and start it:</p>
+<pre><code>node pizza-shop.mjs</code></pre>
+<div class="code-scroll" tabindex="0" role="region" aria-label="Full code of the pizza shop"><pre><code>${esc(JS_SHOP)}</code></pre></div>
+<h3>Three things to try next</h3>
+<ul>
+<li>Add a fourth pizza to <code>MENU</code>. You don't have to change anything else. Why not?</li>
+<li>Give people 10% off if they order five or more.</li>
+<li>If an oven burns, bake that pizza once more before you give up and serve bread.</li>
+</ul>
+
+${tipsHtml(JS_TIPS)}
+
+<h2 id="faq">FAQ</h2>
+${JS_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
+<h2 id="more">Keep going</h2>
+<ul>
+<li><a href="/hotfix/">Hotfix</a>: now that you can read code, repair a whole city that runs on bugs.</li>
+<li><a href="/ai-city/">AI City</a>: learn how AI works, and build your first AI agent. It is written in JavaScript too.</li>
+<li><a href="/fix/">Error fixes</a>: real error messages, and what to do about them.</li>
+</ul>
+</article>`,
+});
+pages.push({
+  url: '/hotfix/',
+  title: 'Hotfix: A Free JavaScript Debugging Game (6 Missions)',
+  description: 'A city that runs on buggy JavaScript. Find the wrong sign, the NaN and the endless loop, change the code and watch the city follow. Free, in your browser.',
+  image: '/img/hotfix.jpg',
+  type: 'article',
+  schema: gameSchema('/hotfix/', '/img/hotfix.jpg', 'Hotfix', 'A free 3D browser game about debugging JavaScript, in six missions', FIX_FAQ, FIX_LESSONS.map((l) => l.word[0])),
+  body: `
+<div class="wrap page-hero">${crumbs([['/', 'Home'], ['/hotfix/', 'Hotfix']])}
+<span class="eyebrow">🛠️ Free game · no sign-up</span>
+<h1>Hotfix: <span class="hl">a debugging game</span></h1>
+<p class="lead">It is your first week on call, and the city runs on JavaScript. Tacos fly, taxis pile up, and everybody is called Dave. Find the bug, change the line, and the city follows your code.</p>
+</div>
+<div class="wrap">
+<div class="game-frame" data-game="/play/ai-city/?city=hotfix#play" data-title="Hotfix, a debugging game" data-own><img src="/img/hotfix.jpg" alt="Hotfix: taxis fall from the sky and pile up on a city street" width="1280" height="720"><button type="button" class="btn btn-primary">▶ Play in your browser</button></div>
+</div>
+<article class="wrap article">
+<div class="links">
+  <a class="btn btn-primary" href="/play/ai-city/?city=hotfix">Play full screen</a>
+  <a class="btn btn-ghost" href="#missions">Read the missions</a>
+</div>
+<h2 id="how">How the game works</h2>
+<ol>
+<li><strong>Drive to the problem.</strong> You will see it from far away.</li>
+<li><strong>Ask what happened.</strong> People tell you what they saw. That is not always what is wrong.</li>
+<li><strong>Change the code at the terminal.</strong> You see the numbers behind it before you run anything.</li>
+<li><strong>Press Run.</strong> The city follows your version, also if it is worse than before.</li>
+</ol>
+${CONTROLS}
+
+<h2 id="missions">All six bugs, explained</h2>
+<p>Spoilers! If you want to find the bugs yourself, play first. The lines with an arrow show what the code prints.</p>
+${lessonsHtml(FIX_LESSONS, FIX_MORE, 'mission')}
+
+${tipsHtml(FIX_TIPS)}
+
+<h2 id="faq">FAQ</h2>
+${FIX_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
+<h2 id="more">Keep going</h2>
+<ul>
+<li><a href="/javascript-city/">JavaScript City</a>: learn the language from the first variable to interview questions.</li>
+<li><a href="/ai-city/">AI City</a>: learn how AI works, and build your first AI agent.</li>
+<li><a href="/fix/">Error fixes</a>: real error messages, and what to do about them.</li>
 </ul>
 </article>`,
 });
@@ -3901,7 +4057,7 @@ await build({ entryPoints: ['src/blog.js'], bundle: true, minify: true, format: 
 await build({ entryPoints: ['src/chat.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/chat.js` });
 await build({ entryPoints: ['src/site.js'], bundle: false, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/site.js` });
 await build({ entryPoints: ['src/site.css'], minify: true, outfile: `${OUT}/assets/site.css` });
-for (const f of ['bugsy.png', 'logo.png', 'icon-192.png', 'favicon-48.png', 'gta-thumb.jpg', 'gta-site.jpg', 'neon-bay.jpg', 'neon-bay-3d.jpg', 'ai-city.jpg', 'og.jpg']) {
+for (const f of ['bugsy.png', 'logo.png', 'icon-192.png', 'favicon-48.png', 'gta-thumb.jpg', 'gta-site.jpg', 'neon-bay.jpg', 'neon-bay-3d.jpg', 'ai-city.jpg', 'javascript-city.jpg', 'hotfix.jpg', 'og.jpg']) {
   const src = path.join('static/img', f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, 'img', f));
 }
@@ -3918,7 +4074,7 @@ fs.writeFileSync(path.join(OUT, 'play', 'neon-bay-3d.html'), GAME_3D);
   fs.mkdirSync(path.join(OUT, 'play', 'neon-bay-3d'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'play', 'neon-bay-3d', 'index.html'), GAME_3D.replace(/<script type="importmap">[\s\S]*?<\/script>\n/, '').replace(js, () => code).replace('<title>', `<link rel="canonical" href="${ORIGIN}/gta/">\n<title>`));
 }
-// AI City and Hotfix: one game with two cities, with Three.js built in as well
+// AI City, JavaScript City and Hotfix: one game with three cities, with Three.js built in as well
 {
   const dir = path.join(OUT, 'play', 'ai-city'), [, js] = AI_GAME.match(/<script type="module">([\s\S]*?)<\/script>/);
   const out = await build({ stdin: { contents: js, resolveDir: process.cwd(), loader: 'js' }, bundle: true, minify: true, format: 'esm', target: 'es2022', write: false, legalComments: 'none' });
@@ -3926,6 +4082,7 @@ fs.writeFileSync(path.join(OUT, 'play', 'neon-bay-3d.html'), GAME_3D);
   fs.mkdirSync(path.join(dir, 'voice'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), AI_GAME.replace(/<script type="importmap">[\s\S]*?<\/script>\n/, '').replace(js, () => code).replace('<title>', `<link rel="canonical" href="${ORIGIN}/ai-city/">\n<title>`));
   fs.writeFileSync(path.join(dir, 'my-first-agent.mjs'), AI_AGENT + '\n');
+  fs.writeFileSync(path.join(dir, 'pizza-shop.mjs'), JS_SHOP + '\n');
   fs.writeFileSync(path.join(dir, 'news.json'), JSON.stringify([...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map((p) => ({ title: p.title, url: p.url }))));
   for (const f of fs.readdirSync('content/hotfix/voice')) fs.copyFileSync(path.join('content/hotfix/voice', f), path.join(dir, 'voice', f));
 }
@@ -3956,6 +4113,8 @@ fs.writeFileSync(
         name: 'Lists',
         pages: [
           { url: `${ORIGIN}/ai-city/`, title: 'AI City', note: 'A free browser game that teaches how AI works in 13 lessons, with all lessons written out and the code of a first AI agent' },
+          { url: `${ORIGIN}/javascript-city/`, title: 'JavaScript City', note: 'A free browser game that teaches JavaScript in 13 lessons, with all lessons, code examples and 18 interview questions with answers written out' },
+          { url: `${ORIGIN}/hotfix/`, title: 'Hotfix', note: 'A free browser game about debugging JavaScript: six missions, each with the bug, the fix and the reason' },
           { url: `${ORIGIN}/skills/`, title: 'Claude Skills', note: 'Skills repos worth installing, with what each one does' },
           { url: `${ORIGIN}/repos/`, title: 'GitHub repos', note: 'The repos from our videos' },
         ],
