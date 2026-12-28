@@ -229,10 +229,17 @@ if (!saveData && document.getElementById('bugsy-canvas')) {
 }
 
 // /gta/: hide Bugsy and the chat button while someone plays the embedded game (they would cover its buttons)
-const gameFrame = document.querySelector('.game-frame');
-if (gameFrame) {
-  const sync = () => setTimeout(() => document.body.classList.toggle('playing', document.activeElement === gameFrame), 0);
+const gameBox = document.querySelector('.game-frame');
+gameBox?.querySelector('button').addEventListener('click', () => {
+  const f = document.createElement('iframe'); // loads only on click, so the page stays fast
+  f.src = gameBox.dataset.game;
+  f.title = 'Neon Bay 3D, a GTA-style browser game';
+  f.allow = 'autoplay; fullscreen';
+  f.sandbox = 'allow-scripts';
+  gameBox.replaceChildren(f);
+  const sync = () => setTimeout(() => document.body.classList.toggle('playing', document.activeElement === f), 0);
   addEventListener('blur', sync);
   addEventListener('focus', sync);
-  document.addEventListener('pointerdown', () => { gameFrame.blur(); sync(); });
-}
+  document.addEventListener('pointerdown', () => { f.blur(); sync(); });
+  f.addEventListener('load', () => { f.focus(); sync(); }); // only once it has loaded, or the keyboard stays with the page
+});

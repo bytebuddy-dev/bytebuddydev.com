@@ -1643,8 +1643,11 @@ select.mini:not([multiple]):not([size]) { padding-right: 30px !important; backgr
 .ship-more .ship-log { margin-top: 18px; }
 
 /* ---------- /gta/: embedded game and long code ---------- */
-.game-frame { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 78vh; border: 1px solid var(--line); border-radius: 18px; background: #120a24; box-shadow: var(--shadow); margin-bottom: 26px; }
+.game-frame { position: relative; overflow: hidden; display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 78vh; border: 1px solid var(--line); border-radius: 18px; background: #120a24; box-shadow: var(--shadow); margin-bottom: 26px; }
 @media (max-width: 640px) { .game-frame { aspect-ratio: auto; height: 74vh; } }
 .article .code-scroll { max-height: 440px; overflow: auto; border-radius: 14px; margin: 1.2em 0; }
 .article .code-scroll pre { margin: 0; }
 .playing :is(#bugsy-canvas, #bugsy-bubble, #chat-launch) { visibility: hidden !important; pointer-events: none !important; }
+.game-frame :is(img, iframe) { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.game-frame .btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 18px; padding: 16px 28px; cursor: pointer; white-space: nowrap; }
+.game-frame .btn:hover { transform: translate(-50%, -52%); }
