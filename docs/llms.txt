@@ -62,6 +62,7 @@
 
 ## Lists
 
+- [AI City](https://bytebuddydev.com/ai-city/): A free browser game that teaches how AI works in 13 lessons, with all lessons written out and the code of a first AI agent
 - [Claude Skills](https://bytebuddydev.com/skills/): Skills repos worth installing, with what each one does
 - [GitHub repos](https://bytebuddydev.com/repos/): The repos from our videos
 

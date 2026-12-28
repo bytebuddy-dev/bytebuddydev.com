@@ -233,9 +233,9 @@ const gameBox = document.querySelector('.game-frame');
 gameBox?.querySelector('button').addEventListener('click', () => {
   const f = document.createElement('iframe'); // loads only on click, so the page stays fast
   f.src = gameBox.dataset.game;
-  f.title = 'Neon Bay 3D, a GTA-style browser game';
-  f.allow = 'autoplay; fullscreen';
-  f.sandbox = 'allow-scripts';
+  f.title = gameBox.dataset.title || 'Neon Bay 3D, a GTA-style browser game';
+  f.allow = 'autoplay; fullscreen; clipboard-write';
+  if (!('own' in gameBox.dataset)) f.sandbox = 'allow-scripts'; // AI City saves your progress, opens tips and downloads your agent
   gameBox.replaceChildren(f);
   const sync = () => setTimeout(() => document.body.classList.toggle('playing', document.activeElement === f), 0);
   addEventListener('blur', sync);
