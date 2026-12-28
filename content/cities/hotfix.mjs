@@ -14,13 +14,19 @@ console.log(crowd[1].shirt);  // → orange
 const people = [{ ...dave }, { ...dave }];
 people[0].shirt = 'green';
 console.log(people[1].shirt);  // → orange` },
-  { text: 'One lamp has no number of watts, so the sum of all lamps becomes NaN. And NaN compared with anything is false, so the check that looks for a bad value with === never finds it. That is why the lights go out without any error message.',
-    code: `const watts = [60, undefined, 60];
-let used = 0;
-for (const w of watts) used += w;
-console.log(used);                // → NaN
-console.log(used === NaN);        // → false
-console.log(Number.isNaN(used));  // → true` },
+  { text: 'One lamp of sixteen is broken, and every lamp behind it is dark. You could test them one by one. But a test in the middle tells you which half has the problem, so you can forget the other half. Sixteen lamps need four tests, and a million would need only twenty. Git can search your old commits in the same way. The command is called git bisect.',
+    code: `const broken = 9;
+const test = (lamp) => (lamp < broken ? 40 : NaN);   // watts, or no real number
+let good = 0, bad = 16, tests = 0;
+
+while (bad - good > 1) {
+  const middle = Math.floor((good + bad) / 2);
+  tests++;
+  if (Number.isNaN(test(middle))) bad = middle;
+  else good = middle;
+}
+console.log(bad);     // → 9
+console.log(tests);   // → 4` },
   { text: 'The loop sends three taxis at a time and stops at exactly ten. It counts 3, 6, 9, 12, and never meets ten. A question like "less than ten" is safer than "not ten", because it also stops when you jump over the number.',
     code: `let sent = 0;
 while (sent < 10) sent += 3;

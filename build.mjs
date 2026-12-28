@@ -889,6 +889,7 @@ pages.push({
 <li><strong>Press Run and watch.</strong> Your choice changes what the robots really do. A wrong choice is worth seeing too.</li>
 <li><strong>Read what you learned.</strong> Each lesson ends with the idea, an example from real life and one new word.</li>
 </ol>
+<p>Lesson 2 has no terminal. You run through the street and bring Chip things, and it learns from exactly those. If you only bring red cans, it will throw away a red cap.</p>
 <p>Between lessons, walk into the shops next to the terminals. They have ${AI_TIPS.length * 3} tips you can use with any AI tool today.</p>
 <table><thead><tr><th>Do this</th><th>Keyboard</th><th>Phone</th></tr></thead><tbody>
 <tr><td>Walk or drive</td><td><code>W A S D</code> or arrow keys</td><td>Left stick</td></tr>
@@ -1001,6 +1002,7 @@ pages.push({
 <li><strong>Press Run and watch.</strong> Your JavaScript really runs in the browser, and the robot acts out the result.</li>
 <li><strong>Read what you learned.</strong> Each lesson ends with the idea, an example from real life and one new word.</li>
 </ol>
+<p>In lesson 12 you are the event loop yourself. Normal code, promises and timers stand at your counter, and you serve them in the order JavaScript would.</p>
 ${CONTROLS}
 
 <h2 id="lessons">All 13 lessons, written out</h2>
@@ -1066,6 +1068,7 @@ pages.push({
 <li><strong>Change the code at the terminal.</strong> You see the numbers behind it before you run anything.</li>
 <li><strong>Press Run.</strong> The city follows your version, also if it is worse than before.</li>
 </ol>
+<p>In the Blackout mission there is no terminal. The whole city is dark, and you drive from lamp to lamp to find the broken one. With four tests you get three stars.</p>
 ${CONTROLS}
 
 <h2 id="missions">All six bugs, explained</h2>

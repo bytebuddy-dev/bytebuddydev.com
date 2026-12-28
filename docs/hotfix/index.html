@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=my7okut5">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Hotfix","item":"https://bytebuddydev.com/hotfix/"}]},{"@type":"VideoGame","name":"Hotfix","url":"https://bytebuddydev.com/hotfix/","image":"https://bytebuddydev.com/img/hotfix.jpg","description":"A free 3D browser game about debugging JavaScript, in six missions","genre":"Educational","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://bytebuddydev.com/#org"}},{"@type":"LearningResource","name":"A free 3D browser game about debugging JavaScript, in six missions","url":"https://bytebuddydev.com/hotfix/","educationalLevel":"Beginner","learningResourceType":"Game","isAccessibleForFree":true,"inLanguage":"en","teaches":["Sign error","Reference","NaN","Infinite loop","Condition","Rollback"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Hotfix free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs in your browser, with no sign-up and no ads in the game. Your progress stays in your browser."}},{"@type":"Question","name":"Do I need to know JavaScript?","acceptedAnswer":{"@type":"Answer","text":"A little helps, because you read short pieces of real code. If it is all new to you, start with JavaScript City and come back later."}},{"@type":"Question","name":"What happens if I choose the wrong fix?","acceptedAnswer":{"@type":"Answer","text":"The city runs it. Taxis keep piling up, or the police run even faster in the wrong direction. Then you get a short explanation and try again."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes, with touch controls. If it feels slow, open the menu and choose lower graphics."}}]}]}</script>
+<link rel="stylesheet" href="/assets/site.css?v=my7q5638">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bytebuddydev.com/#org","name":"Byte Buddy","url":"https://bytebuddydev.com/","logo":"https://bytebuddydev.com/img/icon-192.png","sameAs":["https://www.youtube.com/@bytebuddydev","https://www.instagram.com/bytebuddydev/","https://www.tiktok.com/@bytebuddydev","https://github.com/bytebuddy-dev"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bytebuddydev.com/"},{"@type":"ListItem","position":2,"name":"Hotfix","item":"https://bytebuddydev.com/hotfix/"}]},{"@type":"VideoGame","name":"Hotfix","url":"https://bytebuddydev.com/hotfix/","image":"https://bytebuddydev.com/img/hotfix.jpg","description":"A free 3D browser game about debugging JavaScript, in six missions","genre":"Educational","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","playMode":"SinglePlayer","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://bytebuddydev.com/#org"}},{"@type":"LearningResource","name":"A free 3D browser game about debugging JavaScript, in six missions","url":"https://bytebuddydev.com/hotfix/","educationalLevel":"Beginner","learningResourceType":"Game","isAccessibleForFree":true,"inLanguage":"en","teaches":["Sign error","Reference","Binary search","Infinite loop","Condition","Rollback"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Hotfix free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs in your browser, with no sign-up and no ads in the game. Your progress stays in your browser."}},{"@type":"Question","name":"Do I need to know JavaScript?","acceptedAnswer":{"@type":"Answer","text":"A little helps, because you read short pieces of real code. If it is all new to you, start with JavaScript City and come back later."}},{"@type":"Question","name":"What happens if I choose the wrong fix?","acceptedAnswer":{"@type":"Answer","text":"The city runs it. Taxis keep piling up, or the police run even faster in the wrong direction. Then you get a short explanation and try again."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes, with touch controls. If it feels slow, open the menu and choose lower graphics."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,6 +60,7 @@
 <li><strong>Change the code at the terminal.</strong> You see the numbers behind it before you run anything.</li>
 <li><strong>Press Run.</strong> The city follows your version, also if it is worse than before.</li>
 </ol>
+<p>In the Blackout mission there is no terminal. The whole city is dark, and you drive from lamp to lamp to find the broken one. With four tests you get three stars.</p>
 <table><thead><tr><th>Do this</th><th>Keyboard</th><th>Phone</th></tr></thead><tbody>
 <tr><td>Walk or drive</td><td><code>W A S D</code> or arrow keys</td><td>Left stick</td></tr>
 <tr><td>Run</td><td><code>Shift</code></td><td>Run button</td></tr>
@@ -95,17 +96,23 @@ console.log(people[1].shirt);  // → orange</code></pre>
 <p><strong>New word: Reference</strong> means an arrow to an object, not a copy of it.</p>
 <p class="note"><strong>In the game:</strong> Make forty-six different people, not forty-six Daves.</p>
 <h3 id="mission-3">3. Blackout</h3>
-<p>NaN means: this is not a number. Everything you add to it becomes NaN too. And it is not even equal to itself, so ask with Number.isNaN.</p>
-<p>One lamp has no number of watts, so the sum of all lamps becomes NaN. And NaN compared with anything is false, so the check that looks for a bad value with === never finds it. That is why the lights go out without any error message.</p>
-<pre><code>const watts = [60, undefined, 60];
-let used = 0;
-for (const w of watts) used += w;
-console.log(used);                // → NaN
-console.log(used === NaN);        // → false
-console.log(Number.isNaN(used));  // → true</code></pre>
-<p><strong>In real life:</strong> A price that says NaN in a shop started somewhere else, with one missing value.</p>
-<p><strong>New word: NaN</strong> means what you get when a calculation has no real answer.</p>
-<p class="note"><strong>In the game:</strong> Turn the lights back on, and catch the bad number next time.</p>
+<p>Test in the middle. Then you know which half is broken, and you can forget the other half. Sixteen lamps need only four tests.</p>
+<p>One lamp of sixteen is broken, and every lamp behind it is dark. You could test them one by one. But a test in the middle tells you which half has the problem, so you can forget the other half. Sixteen lamps need four tests, and a million would need only twenty. Git can search your old commits in the same way. The command is called git bisect.</p>
+<pre><code>const broken = 9;
+const test = (lamp) =&gt; (lamp &lt; broken ? 40 : NaN);   // watts, or no real number
+let good = 0, bad = 16, tests = 0;
+
+while (bad - good &gt; 1) {
+  const middle = Math.floor((good + bad) / 2);
+  tests++;
+  if (Number.isNaN(test(middle))) bad = middle;
+  else good = middle;
+}
+console.log(bad);     // → 9
+console.log(tests);   // → 4</code></pre>
+<p><strong>In real life:</strong> Developers search old versions of their code like this. With a thousand versions, ten tests are enough.</p>
+<p><strong>New word: Binary search</strong> means you test in the middle, and forget one half every time.</p>
+<p class="note"><strong>In the game:</strong> Find the one broken lamp, and bring the light back.</p>
 <p><strong>Middle</strong></p>
 <h3 id="mission-4">4. Rush hour</h3>
 <p>A loop needs an end that it really reaches. If it waits for exactly ten and jumps from nine to twelve, it runs forever.</p>
@@ -191,8 +198,8 @@ console.log(police(1));   // → arrest him</code></pre>
   <div class="chat-chips"></div>
   <form><label class="sr" for="chat-input">Message</label><input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask Bugsy or leave a message…"><button type="submit" aria-label="Send">➤</button></form>
 </section>
-<script type="module" src="/assets/site.js?v=my7okut5"></script>
-<script type="module" src="/assets/chat.js?v=my7okut5"></script>
+<script type="module" src="/assets/site.js?v=my7q5638"></script>
+<script type="module" src="/assets/chat.js?v=my7q5638"></script>
 
 </body>
 </html>

@@ -55,9 +55,15 @@
   #btns { right: 16px; bottom: 24px; gap: 10px; align-items: flex-end; }
   #btns button { width: 72px; height: 72px; border-radius: 50%; padding: 0; font-size: 13px; background: #ff4d9dcc; color: #fff; }
   #pause { position: absolute; right: 16px; top: 80px; padding: 7px 12px; font-size: 13px; background: #0b0716b8; color: #fff; }
-  #resume { position: absolute; right: 16px; top: 124px; padding: 10px 16px; font-size: 15px; } #resume[hidden] { display: none; } .touch #resume { top: 226px; } .first { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; } #walk { background: #2b1d4d; color: #fff; border: 1px solid #7a5fbd; } #card #go, #card #look { margin: 0 8px 8px 0; }
+  .stars { color: #ffd400; font-size: 34px; letter-spacing: 4px; line-height: 1; } .stars i { color: #ffffff30; font-style: normal; } #lessons .stars { font-size: 14px; letter-spacing: 1px; color: #ffd400; }
+  .mini #toast { top: 12px; font-size: clamp(20px, 5vw, 30px); left: 30%; right: 25%; } .mini #toast small { font-size: 15px; } @media (max-width: 760px) { #card .foot button { padding: 11px 15px; font-size: 15px; } } .touch.mini #toast { top: 244px; left: 0; right: 0; }
+  #card .foot { position: sticky; bottom: -24px; margin: 0 -26px -24px; padding: 14px 26px 14px; background: linear-gradient(#110b2200, #110b22 14px); }
+  .strip { display: flex; gap: 2px; margin-top: 8px; } #job .strip i { flex: 1; height: 12px; border-radius: 2px; background: #ffffff38; } #job .strip i.on { background: #5dffb0; } #job .strip i.no { background: #ff5d73; }
+  .wait, .mind u { display: block; height: 9px; margin-top: 8px; border-radius: 5px; background: #ffffff26; overflow: hidden; } #job .wait i { display: block; height: 100%; background: #ffd400; }
+  .mind { display: block; margin-top: 8px; font-size: 13px; } .mind b { display: block; color: #ffd400; } .mind span { display: flex; align-items: center; gap: 8px; } .mind u { flex: 1; margin: 0 0 0 auto; max-width: 62%; height: 8px; } #job .mind i { display: block; height: 100%; background: #5dff8a; } #job .mind i.minus { background: #4db4ff; }
+  #resume { position: absolute; right: 16px; top: 124px; padding: 10px 16px; font-size: 15px; } #resume[hidden] { display: none; } .touch #resume { top: 226px; } .first { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; } #walk { background: #2b1d4d; color: #fff; border: 1px solid #7a5fbd; } #card #go, #card #look, #card #replay { margin: 0 8px 8px 0; }
   .paused #card, .paused #talk, .paused #code { visibility: hidden; }
-  #card .back { display: block; margin: -6px 0 14px -6px; padding: 8px 12px; font-size: 14px; } #card .back, #card #look { background: #2b1d4d; color: #fff; }
+  #card .back { display: block; margin: -6px 0 14px -6px; padding: 8px 12px; font-size: 14px; } #card .back, #card #look, #card #replay { background: #2b1d4d; color: #fff; }
   #talk { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(680px, calc(100% - 24px)); display: flex; gap: 14px; align-items: center; background: #0b0716ee; border: 1px solid #ffffff2e; border-radius: 16px; padding: 14px 16px; }
   #talk > div { flex: 1; min-width: 0; }
   #talk[hidden], #code[hidden] { display: none; }
@@ -287,8 +293,8 @@ const oddShare = (t) => 1 - (1 - chances(nextWords(['Your', 'taco', 'is']), t).f
 let chat = 0;
 function robotLife(dt) {
   for (const p of [...people, ...npcs, ...actors]) if (p.sayT > 0) p.sayT -= dt; if ((chat -= dt) > 0) return; chat = AI ? 0.45 : 1.7;
-  if (!AI) { const p = cine || room ? null : pick(people.filter((q) => !(q.sayT > 0) && dist(q, player) < 20)); if (p) { p.say = pick(made === 'newPerson()' ? GOSSIP : ['I am Dave.', 'Hi Dave!', 'Dave? Me too!']); p.sayT = 3.6; p.now = false; } return; }
-  const from = cine ? { x: cine.look[0], y: cine.look[2] } : player, p = demo || act || actors.length && cine ? null : pick([...people, ...npcs.filter((n) => n.id === 'chip' && cine && !talkLines)].filter((q) => !(q.sayT > 0) && dist(q, from) < 22)); if (p) { p.say = sentence(); p.sayT = 3.6; p.now = false; }
+  if (!AI) { const p = cine || room || mini ? null : pick(people.filter((q) => !(q.sayT > 0) && dist(q, player) < 20)); if (p) { p.say = pick(made === 'newPerson()' ? GOSSIP : ['I am Dave.', 'Hi Dave!', 'Dave? Me too!']); p.sayT = 3.6; p.now = false; } return; }
+  const from = cine ? { x: cine.look[0], y: cine.look[2] } : player, p = demo || act || mini || actors.length && cine ? null : pick([...people, ...npcs.filter((n) => n.id === 'chip' && cine && !talkLines)].filter((q) => !(q.sayT > 0) && dist(q, from) < 22)); if (p) { p.say = sentence(); p.sayT = 3.6; p.now = false; }
 }
 // Robot taxis: they drive wherever their answer says, even into the sea
 const taxis = [];
@@ -417,10 +423,10 @@ const GOSSIP = JS ? ['I am 0.30000000000000004 sure.', '[object Object]? That is
 const OUCH = JS ? ['My stack!', 'I was mid-await!', 'Uncaught Person!', 'Everything is NaN…', 'try { walk } catch!'] : ['I lost my train of code!', 'I see two cursors…', 'Who merged you?', 'Conflict! Merge conflict!', 'Is it Friday already?', 'I had it in my head!'];
 const CITIES = [['hotfix', 'hotfix', 'Hotfix'], ['aicity', 'ai', 'AI City'], ['jscity', 'js', 'JavaScript City']];
 // Mission 3: every lamp adds its watts to one number. One new lamp has no watts.
-let dark = 0, darkTo = 0; const lampAt = (l) => { const P = PLACE[2].road; return Math.abs(l.y - P.y + 3) < 12 && l.x > P.x - 12 ? l.x - P.x - 1000 : dist(l, P); }, LINE = [...lamps].sort((a, b) => lampAt(a) - lampAt(b)), NEW_LAMP = 2; // first down this street, then the rest of the city
+let dark = 0, darkTo = 0, gloom = 0; const lampAt = (l) => { const P = PLACE[2].road; return Math.abs(l.y - P.y + 3) < 12 && l.x > P.x - 12 ? l.x - P.x - 1000 : dist(l, P); }, LINE = [...lamps].sort((a, b) => lampAt(a) - lampAt(b)), NEW_LAMP = 2; // first down this street, then the rest of the city
 function totals(add) { let used = 0; return LINE.map((l, i) => { const lamp = i === NEW_LAMP ? {} : { watts: 40 }; used = used + (add === 'lamp.watts ?? 40' ? lamp.watts ?? 40 : add === 'lamp.watts + 0' ? lamp.watts + 0 : lamp.watts); return used; }); }
 function lights(add, upTo = LINE.length) { const t = totals(add); let off = 0; LINE.forEach((l, i) => { l.off = !(i <= upTo && t[i] < 20000); off += l.off; }); darkTo = off / LINE.length; lampsChanged = true; }
-function updatePower(dt) { dark += (darkTo - dark) * Math.min(1, dt * 2.5); }
+function updatePower(dt) { gloom += ((mini?.night || 0) - gloom) * Math.min(1, dt * 3); dark += (darkTo - dark) * Math.min(1, dt * 2.5); }
 const alarmRings = (test, used) => test === 'Number.isNaN(used)' ? Number.isNaN(used) : used === NaN; // eslint-disable-line use-isnan
 function powerOn(v) {
   const t = totals(v.add); lights(v.add, -1); let at = -1; people.slice(0, 10).forEach((p, i) => { p.b = PLACE[2].block; p.t = 0.2 + i * 0.07; });
@@ -1063,14 +1069,13 @@ const JS_STORY = [
     { desk: 'together', text: "Go to the terminal: Bolt's code" },
     { learned: 1 },
     { face: 'dave', talk: [['dave', 'Two pizzas and some bread. And I still get my bus!']] } ] },
-  { name: 'Who goes first?', level: 'The hard parts', at: 1, cast: { bolt: [1, -5.5, 2.3], sal: [1, -2.3, 2.6], dave: [1, -8.7, 2.6] }, setup: () => clearRoad(PLACE[1]),
-    goal: 'Guess the right order, and then run it.', about: 'How JavaScript decides what runs next.',
+  { name: 'Who goes first?', level: 'The hard parts', at: 1, cast: { bolt: [1, -1.7, 2.3], sal: [1, -0.3, 2.6], dave: [1, -10.6, 2.6] }, setup: () => clearRoad(PLACE[1]),
+    goal: 'Serve every customer in the order JavaScript would.', about: 'How JavaScript decides what runs next.',
     learn: 'Normal code runs first. Then come all the promises that are ready. Then the timers. Even a timer of zero has to wait in line.', real: 'If a page freezes, one long piece of code stands at the front of the line, and everybody behind it has to wait.', word: ['Event loop', 'the part of JavaScript that decides who is next'],
     steps: [
     { lesson: 1 },
-    { go: () => PLACE[1].road, text: 'Drive to Sal' },
-    { meet: 'sal', text: 'Get out and talk to Sal', talk: [['sal', 'A timer, a promise and a normal line of code all want to talk to Bolt. At the same time.'], ['bugsy', 'JavaScript does one thing at a time. So there is a line. And some people may go first.'], ['sal', 'Like at the airport.']] },
-    { desk: 'order', text: "Go to the terminal: Bolt's code" },
+    { see: 'sal', talk: [['sal', 'A timer, a promise and a normal line of code all want pizza. At the same time.'], ['bugsy', 'Normal code goes first. Then all the promises. Then one timer. And then you look again, because a new promise may be waiting.'], ['sal', 'Like at the airport.']] },
+    { mini: 'line' },
     { learned: 1 },
     { face: 'sal', talk: [['sal', 'So zero seconds does not mean now. My dentist also works like that.']] } ] },
   { name: 'The interview', level: 'Final lesson', at: 4, cast: { maya: [4, -2, 2.4], bolt: [4, -5.5, 2.3], sal: [4, 1.6, 2.6], dave: [4, 3.4, 2.6] }, setup: () => clearRoad(PLACE[4]),
@@ -1099,13 +1104,12 @@ const AI_STORY = [
     { learned: 1 },
     { face: 'sal', talk: [['sal', 'Blue taco, yes. Wallet, no. Chip is now smarter than my nephew.']] } ] },
   { name: 'How does AI learn?', at: 2, cast: { dave: [2, 0], chip: [2, -5.5, 2.3] }, setup: () => { brain.read = 'nothing'; clearRoad(PLACE[2]); },
-    goal: "Train Chip to clean the street without throwing away Dave's things.", about: 'What training is, and why the examples matter so much.',
+    goal: 'Teach Chip what is trash, before the street party starts.', about: 'What training is, and why the examples matter so much.',
     learn: 'AI learns by practising on examples. This is called training. It can only learn what the examples show.', real: 'If an AI only ever saw photos of white cats, it may not recognise a black one. Bad examples make a bad AI.', word: ['Training', 'practising on many examples with the right answers'],
     steps: [
     { lesson: 1 },
-    { go: () => PLACE[2].road, text: 'Drive to Dave' },
-    { meet: 'dave', text: 'Get out and talk to Dave', talk: [['dave', "Hi, I'm Dave. Chip cleans our street now. It threw away my cap. And my lunch."], ['you', 'What did Chip practise with?'], ['dave', 'Photos of red cans. Only red cans. My cap is red.']] },
-    { desk: 'trash', text: "Go to the terminal: Chip's training" },
+    { see: 'dave', talk: [['dave', "Hi, I'm Dave. Chip cleans our street now. It threw away my cap. And my lunch."], ['bugsy', 'Chip has seen nothing yet. Bring it things from the street. Trash goes in the green ring. Good things go in the blue ring.']] },
+    { mini: 'teach' },
     { learned: 1 },
     { face: 'dave', talk: [['dave', 'My red cap is back. It smells like robot.']] } ] },
   { name: 'How does a chatbot write?', at: 3, cast: { chip: [3, 0] }, setup: () => { brain.read = 'nothing'; clearRoad(PLACE[3]); },
@@ -1239,11 +1243,11 @@ function explore() { const n = STORY.findIndex((c, i) => !done.includes(i)); goL
 function openCard(kind) { // before a lesson: the goal. After it: what you learned.
   const c = STORY[story] || STORY.at(-1), n = STORY.indexOf(c); card = kind; for (const k in keys) keys[k] = false; stick = null; let h, say;
   if (kind === 'goal') { h = '<small>' + TOWN.part + ' ' + (n + 1) + ' of ' + STORY.length + ' · ' + (c.level || 'Beginner') + '</small><h2>' + c.name + '</h2><p><b class="k">Your goal</b>' + c.goal + '</p><p><b class="k">You will learn</b>' + c.about + '</p>'; say = [c.goal]; }
-  else if (kind === 'learned') { if (!done.includes(n)) done.push(n); try { localStorage.setItem(TOWN.id + '-done', JSON.stringify(done)); } catch { /* private mode */ } drawLessons(); h = '<small>' + TOWN.part + ' ' + (n + 1) + ' of ' + STORY.length + ' complete</small><h2>' + c.name + '</h2><p><b class="k">What you learned</b>' + c.learn + '</p><p><b class="k">In real life</b>' + c.real + '</p><p><b class="k">New word</b>' + c.word[0] + ': ' + c.word[1] + '.</p>' + (ROOMS[c.at] ? '<p><b class="k">Want more?</b>Walk into ' + ROOMS[c.at].name + ' next to the terminal. It has more tips.</p>' : ''); say = [c.learn, c.real]; }
+  else if (kind === 'learned') { if (!done.includes(n)) done.push(n); try { localStorage.setItem(TOWN.id + '-done', JSON.stringify(done)); } catch { /* private mode */ } drawLessons(); h = '<small>' + TOWN.part + ' ' + (n + 1) + ' of ' + STORY.length + ' complete</small><h2>' + c.name + '</h2>' + (won ? '<p>' + starRow(won.n) + '</p><p>' + won.line + '</p>' : '') + '<p><b class="k">What you learned</b>' + c.learn + '</p>' + (won ? '<p><b class="k">What you just did, as code</b></p><pre>' + esc(won.code) + '</pre>' : '') + '<p><b class="k">In real life</b>' + c.real + '</p><p><b class="k">New word</b>' + c.word[0] + ': ' + c.word[1] + '.</p>' + (ROOMS[c.at] ? '<p><b class="k">Want more?</b>Walk into ' + ROOMS[c.at].name + ' next to the terminal. It has more tips.</p>' : ''); say = [c.learn, c.real]; }
   else if (kind === 'home') { const el = $('card').firstElementChild; homeCard(el); el.scrollTop = 0; $('card').hidden = false; return $('go').addEventListener('click', closeCard); }
   else if (kind === 'quiz') { const el = $('card').firstElementChild; $('card').hidden = false; return quizCard(el); }
   else h = '<small>All ' + STORY.length + ' ' + TOWN.part.toLowerCase() + 's complete</small><h2>You finished ' + TOWN.name + '</h2>' + (CITIES.filter((c) => c[0] !== TOWN.id).map((c) => '<p><a href="?city=' + c[1] + '">Next city: ' + c[2] + ' →</a></p>').join('')) + '<ol>' + STORY.map((q) => '<li><b>' + q.name + '</b><br>' + q.learn + '</li>').join('') + '</ol>';
-  const el = $('card').firstElementChild; el.innerHTML = BACK + bar(n) + h + (kind === 'final' && !FIX ? '<button type="button" class="quiet" id="mine">' + (AI ? 'Get my agent again' : 'Get my program again') + '</button> ' : '') + '<button type="button" id="go">' + (kind === 'goal' ? 'Start the ' + TOWN.part.toLowerCase() : kind === 'learned' ? 'Continue' : 'Drive around') + '</button>' + (kind === 'goal' || kind === 'learned' ? ' <button type="button" id="look">' + (kind === 'goal' ? 'Look around first' : 'Look around') + '</button>' : ''); $('look')?.addEventListener('click', roam); el.scrollTop = 0; $('card').hidden = false; $('go').addEventListener('click', closeCard); $('mine')?.addEventListener('click', () => { freeCard = true; openCard('home'); }); if (say) speak('bugsy', ...say);
+  const el = $('card').firstElementChild; el.innerHTML = BACK + bar(n) + h + (kind === 'final' && !FIX ? '<button type="button" class="quiet" id="mine">' + (AI ? 'Get my agent again' : 'Get my program again') + '</button> ' : '') + '<div class="foot"><button type="button" id="go">' + (kind === 'goal' ? 'Start the ' + TOWN.part.toLowerCase() : kind === 'learned' ? 'Continue' : 'Drive around') + '</button>' + (kind === 'goal' || kind === 'learned' ? ' <button type="button" id="look">' + (kind === 'goal' ? 'Look around first' : 'Look around') + '</button>' : '') + (kind === 'learned' && won ? '<button type="button" id="replay">Play again</button>' : '') + '</div>'; $('replay')?.addEventListener('click', playAgain); $('look')?.addEventListener('click', roam); el.scrollTop = 0; $('card').hidden = false; $('go').addEventListener('click', closeCard); $('mine')?.addEventListener('click', () => { freeCard = true; openCard('home'); }); if (say) speak('bugsy', ...say);
 }
 let agentCode = '', agentJob = 'todoList', agentName = AI ? 'Chip' : 'Bolt', shopName = 'Pizza Bolt', freeCard = false; if (!FIX) fetch(AI ? 'my-first-agent.mjs' : 'pizza-shop.mjs').then((r) => r.ok ? r.text() : '').then((t) => { agentCode = t; }).catch(() => {});
 const js = (t) => "'" + String(t).replace(/[^\p{L}\p{N} .,!-]/gu, '').slice(0, 24) + "'"; // a name can never break the code
@@ -1259,8 +1263,8 @@ function homeCard(el) {
 }
 function closeCard() { const k = card; if (!k || !running) return; hush(); card = null; $('card').hidden = true; if (k !== 'tip') cine = null; const free = freeCard; freeCard = false; if (k !== 'final' && k !== 'tip' && !free) nextStep(); }
 function castFor(ch) { for (const id in ch.cast) { const [at, dx = 0, dy = 2.4] = ch.cast[id], n = npcs.find((q) => q.id === id), P = PLACE[at]; Object.assign(n, { x: dx ? P.road.x + dx : P.npc.x, y: P.road.y + 6 + dy, sayT: 0 }); } }
-function goLesson(i) { hush(); talkLines = null; card = null; $('card').hidden = $('talk').hidden = $('code').hidden = true; inside = false; puzzle = null; demo = act = null; leaveRoom(); trial = wait = 0; cine = null; story = i; step = -1; setMenu(false); nextStep(); }
-function drawLessons() { $('lessons').innerHTML = STORY.map((c, i) => '<li><button type="button">' + (i + 1) + '. ' + c.name + (done.includes(i) ? '<span>✓ done</span>' : '') + '</button></li>').join(''); [...$('lessons').querySelectorAll('button')].forEach((b, i) => b.addEventListener('click', () => { if (!$('play').disabled) goLesson(i); })); }
+function goLesson(i) { hush(); endMini(); won = null; talkLines = null; card = null; $('card').hidden = $('talk').hidden = $('code').hidden = true; inside = false; puzzle = null; demo = act = null; leaveRoom(); trial = wait = 0; cine = null; story = i; step = -1; setMenu(false); nextStep(); }
+function drawLessons() { $('lessons').innerHTML = STORY.map((c, i) => '<li><button type="button">' + (i + 1) + '. ' + c.name + (done.includes(i) ? '<span>' + (best[c.name] ? starRow(best[c.name]) : '✓ done') + '</span>' : '') + '</button></li>').join(''); [...$('lessons').querySelectorAll('button')].forEach((b, i) => b.addEventListener('click', () => { if (!$('play').disabled) goLesson(i); })); }
 const STORY = AI ? AI_STORY : JS ? JS_STORY : [
   { name: 'Zero gravity', level: 'Warm-up', at: 0, cast: { sal: [0, 0] }, setup: healthy,
     goal: 'Bring everybody back down to the ground.', about: 'How one wrong sign can turn a program upside down.',
@@ -1289,15 +1293,13 @@ const STORY = AI ? AI_STORY : JS ? JS_STORY : [
     { learned: 1 },
     { face: 'dave', talk: [['dave', "It's quiet. I'm the only Dave."], ['dave', '...I miss them a little.']] },
     { talk: [['maya', 'Two bugs in one day. You can stay.'], ['bugsy', "Don't celebrate yet. The lights downtown just went off. All of them."]] } ] },
-  { name: 'Blackout', level: 'Junior', at: 2, cast: { dave: [2, 0] }, setup: () => { healthy(); lights('lamp.watts'); },
-    goal: 'Turn the lights back on, and catch the bad number next time.', about: 'What NaN is, and why one bad number breaks everything after it.',
-    learn: 'NaN means: this is not a number. Everything you add to it becomes NaN too. And it is not even equal to itself, so ask with Number.isNaN.', real: 'A price that says NaN in a shop started somewhere else, with one missing value.', word: ['NaN', 'what you get when a calculation has no real answer'],
+  { name: 'Blackout', level: 'Junior', at: 2, cast: { dave: [2, 0] }, setup: () => { healthy(); lights('lamp.watts', -1); },
+    goal: 'Find the one broken lamp, and bring the light back.', about: 'How developers find one bug in a very long program, without looking everywhere.',
+    learn: 'Test in the middle. Then you know which half is broken, and you can forget the other half. Sixteen lamps need only four tests.', real: 'Developers search old versions of their code like this. With a thousand versions, ten tests are enough.', word: ['Binary search', 'you test in the middle, and forget one half every time'],
     steps: [
     { lesson: 1 },
-    { talk: [['bugsy', 'The lights went out, one lamp after the other. And the signs say NaN.'], ['you', 'Who is Nan?'], ['bugsy', 'Not a number. Nobody knows who invited her.']] },
-    { go: () => PLACE[2].road, text: 'Drive to the dark street' },
-    { meet: 'dave', text: 'Get out and talk to Dave', talk: [['dave', 'Strange. It works on my street.'], ['you', 'Your street is dark too.'], ['dave', 'It worked on my street. Then I put up one more lamp.'], ['dave', 'The box asked how many watts. I left it empty. I am a man of mystery.']] },
-    { desk: 'power', text: 'Go to the terminal: lamps.js' },
+    { see: 'dave', talk: [['bugsy', 'The lights went out. Sixteen lamps hang on one wire, and one of them is broken.'], ['dave', 'I put up a new lamp today. I do not remember which one.'], ['bugsy', 'Take the car. Stop at any lamp, and test it.']] },
+    { mini: 'blackout' },
     { learned: 1 },
     { face: 'dave', talk: [['dave', 'Light! I was never afraid. My friend was afraid. My friend is also called Dave.']] } ] },
   { name: 'Rush hour', level: 'Middle', at: 3, cast: { dave: [3, 0] }, setup: () => { healthy(); CAST.dave.role = 'the new intern'; },
@@ -1338,14 +1340,14 @@ const STORY = AI ? AI_STORY : JS ? JS_STORY : [
 ];
 function crowd(block, n) { people.slice(0, n).forEach((p, i) => { p.b = block; p.t = (i / n) * 4 + rnd(0, 0.1); }); } // bring people to where the story is
 function nextStep() {
-  const ch = STORY[story]; if (!ch) return; roaming = false; step++;
+  const ch = STORY[story]; if (!ch) return; roaming = false; endMini(); step++;
   if (step >= ch.steps.length) { story++; step = -1; if (story < STORY.length) { return nextStep(); } return finish(); }
   const st = ch.steps[step], P = PLACE[ch.at]; job.name = TOWN.part + ' ' + (story + 1) + ' of ' + STORY.length + ': ' + ch.name; job.a = (st.text || '') + '<span class="goal">Goal: ' + ch.goal + '</span>'; job.goal = null; wait = 0;
-  if (st.home) openCard('home'); else if (st.quiz) openCard('quiz'); else if (st.lesson) { leaveRoom(); castFor(ch); demo = act = null; actors.length = 0; if (!FIX) crates.length = 0; if (AI) { setTable(0); setTable(2); } if (JS) for (let i = 0; i < 5; i++) setTable(i, []); ch.setup(); openCard('goal'); } else if (st.learned) openCard('learned'); else if (st.face) { const n = npcs.find((q) => q.id === st.face); cine = faceCam(n); talk(st.talk); }
-  else if (st.run) { st.run(); wait = st.wait; } else if (st.go) job.goal = st.go(); else if (st.meet) job.goal = npcs.find((n) => n.id === st.meet); else if (st.desk) job.goal = P.desk; else if (st.talk) talk(st.talk);
+  if (st.mini) { won = null; puzzle = null; leaveRoom(); mini = MINI[st.mini](); if (st.brief) speak('bugsy', st.brief); } else if (st.home) openCard('home'); else if (st.quiz) openCard('quiz'); else if (st.lesson) { leaveRoom(); castFor(ch); demo = act = null; actors.length = 0; if (!FIX) crates.length = 0; if (AI) { setTable(0); setTable(2); } if (JS) for (let i = 0; i < 5; i++) setTable(i, []); ch.setup(); openCard('goal'); } else if (st.learned) openCard('learned'); else if (st.face) { const n = npcs.find((q) => q.id === st.face); cine = faceCam(n); talk(st.talk); }
+  else if (st.run) { st.run(); wait = st.wait; } else if (st.go) job.goal = st.go(); else if (st.meet) job.goal = npcs.find((n) => n.id === st.meet); else if (st.desk) job.goal = P.desk; else if (st.talk) { if (st.see) cine = faceCam(npcs.find((n) => n.id === st.see)); talk(st.talk); }
 }
 function updateJob(dt) {
-  updateDemo(dt); updateAct(dt); updatePower(dt); if (story >= STORY.length || card) return; if (step < 0) return nextStep(); const st = STORY[story].steps[step];
+  updateDemo(dt); updateAct(dt); updatePower(dt); if (story >= STORY.length || card) return; if (step < 0) return nextStep(); if (mini && !talkLines) mini.tick(dt); const st = STORY[story]?.steps[step]; if (!st || card) return;
   if (wait > 0 && (wait -= dt) <= 0) nextStep(); else if (st.go && dist(player, job.goal) < 7) { sound(660, 0.12); nextStep(); }
   paintShirts(dt);
   for (const t of [...cars, ...people, ...npcs]) if (t !== player.car && t.id !== 'sal' && t.type !== 'script') gravity(t, dt);
@@ -1353,7 +1355,7 @@ function updateJob(dt) {
   if (trial > 0 && (trial -= dt) <= 0) judge();
 }
 const currentStep = () => STORY[story]?.steps[step];
-const target = () => { if (!talkLines && !inside && !card && !cine) { const t = roomTarget(); if (t || room) return t; } const st = STORY[story]?.steps[step]; if (!st || player.car || talkLines || inside || card) return null; if (st.meet && dist(player, job.goal) < 3.4) return { say: 'talk to ' + job.goal.name, act: () => { talk(st.talk); cine = faceCam(job.goal); const n = job.goal; Object.assign(player, { x: n.x + Math.cos(n.home) * 1.9 + 0.9, y: n.y + Math.sin(n.home) * 1.9 }); } }; if (st.desk && dist(player, job.goal) < 3.2) return { say: AI ? 'go inside the brain' : JS ? 'open the code' : 'go inside the code', act: () => enter(st.desk) }; return null; };
+const target = () => { if (mini) return talkLines || card || cine ? null : mini.target(); if (!talkLines && !inside && !card && !cine) { const t = roomTarget(); if (t || room) return t; } const st = STORY[story]?.steps[step]; if (!st || player.car || talkLines || inside || card) return null; if (st.meet && dist(player, job.goal) < 3.4) return { say: 'talk to ' + job.goal.name, act: () => { talk(st.talk); cine = faceCam(job.goal); const n = job.goal; Object.assign(player, { x: n.x + Math.cos(n.home) * 1.9 + 0.9, y: n.y + Math.sin(n.home) * 1.9 }); } }; if (st.desk && dist(player, job.goal) < 3.2) return { say: AI ? 'go inside the brain' : JS ? 'open the code' : 'go inside the code', act: () => enter(st.desk) }; return null; };
 function finish() { job.goal = null; job.name = TOWN.name + ' complete'; job.a = 'Drive around as long as you like, or pick a ' + TOWN.part.toLowerCase() + ' from the menu.'; openCard('final'); }
 
 // ---------- talking ----------
@@ -1619,7 +1621,7 @@ function update(dt) {
   let ix = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), iy = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0);
   if (stick) { ix = stick.x; iy = Math.abs(stick.y) < 0.2 ? 0 : stick.y; }
   player.moving = 0;
-  if (card || talkLines || inside || trial > 0 || (puzzle && cine)) { ix = iy = 0; if (player.car) { player.car.vx *= 0.94; player.car.vy *= 0.94; } }
+  if (card || talkLines || inside || trial > 0 || (puzzle && cine) || (mini && cine)) { ix = iy = 0; if (player.car) { player.car.vx *= 0.94; player.car.vy *= 0.94; } }
   if (player.car) {
     const c = player.car; drive(c, -iy, ix, keys.Space || touchDrift, dt, CAR.top * (turbo ? 1.5 : 1));
     if (c.slide > 5) for (const s of [-0.8, 0.8]) { const x = c.x - Math.cos(c.a) * 1.4 - Math.sin(c.a) * s, y = c.y - Math.sin(c.a) * 1.4 + Math.cos(c.a) * s; addSkid(x, y, Math.atan2(c.vy, c.vx), Math.hypot(c.vx, c.vy) * dt + 0.1); if (Math.random() < dt * 40) smoke.push({ x, y, z: 0.25, vx: c.vx * 0.15 + rnd(-0.6, 0.6), vy: c.vy * 0.15 + rnd(-0.6, 0.6), life: 1, size: rnd(0.9, 1.5) }); }
@@ -1668,15 +1670,15 @@ THREE.ShaderChunk.fog_vertex = '#ifdef USE_FOG\n vFogDepth = -mvPosition.z; vFog
 THREE.ShaderChunk.fog_pars_fragment = '#ifdef USE_FOG\n uniform vec3 fogColor; uniform float fogDensity; varying float vFogDepth; varying vec3 vFogDir;\n#endif';
 THREE.ShaderChunk.fog_fragment = `#ifdef USE_FOG
   float sunward = max(dot(normalize(vFogDir), ${glsl(SUN)}), 0.0);
-  vec3 haze = mix(fogColor, ${AI ? 'vec3(0.3, 0.55, 0.72)' : JS ? 'vec3(0.95, 0.82, 0.62)' : 'vec3(1.05, 0.5, 0.24)'}, pow(sunward, 3.0));
+  vec3 haze = mix(fogColor, ${AI ? 'vec3(0.3, 0.55, 0.72)' : JS ? 'vec3(0.95, 0.82, 0.62)' : 'vec3(1.05, 0.5, 0.24)'} * min(1.0, dot(fogColor, vec3(1.0)) * ${AI ? '1.76' : JS ? '0.57' : '1.29'}), pow(sunward, 3.0));
   gl_FragColor.rgb = mix(gl_FragColor.rgb, haze, 1.0 - exp(-fogDensity * fogDensity * vFogDepth * vFogDepth));
 #endif`;
 scene.fog = new THREE.FogExp2(AI ? new THREE.Color(0.1, 0.19, 0.28) : JS ? new THREE.Color(0.5, 0.6, 0.7) : new THREE.Color(0.3, 0.21, 0.27), 0.0031);
 
 const skyMat = new THREE.ShaderMaterial({
-  side: THREE.BackSide, depthWrite: false, fog: false, defines: { CLOUDS: 1 }, uniforms: { t: { value: 0 }, sunSize: { value: 1 } },
+  side: THREE.BackSide, depthWrite: false, fog: false, defines: { CLOUDS: 1 }, uniforms: { t: { value: 0 }, sunSize: { value: 1 }, day: { value: 1 } },
   vertexShader: 'varying vec3 d; void main(){ d = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); gl_Position = p.xyww; }',
-  fragmentShader: `varying vec3 d; uniform float t, sunSize;
+  fragmentShader: `varying vec3 d; uniform float t, sunSize, day;
   float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
   float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
   float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<6;i++){ s+=a*n(p); p=p*2.03+vec2(7.1,3.3); a*=.5; } return s; }
@@ -1695,7 +1697,7 @@ const skyMat = new THREE.ShaderMaterial({
     #endif
     c+=vec3(22.,13.,6.)*smoothstep(.99945,.9997,s)*sunSize*(1.-cl*.8);
     if(v.y<0.) c=mix(c,vec3(.1,.08,.1),smoothstep(0.,-.12,v.y));
-    gl_FragColor=vec4(c,1.); }`,
+    gl_FragColor=vec4(c*day,1.); }`,
 });
 if (AI) for (const [a, b] of [['vec3(.36,.24,.33)', 'vec3(.1,.24,.36)'], ['vec3(.055,.09,.24)', 'vec3(.02,.05,.15)'], ['vec3(1.25,.52,.2)', 'vec3(.3,.6,.78)'], ['vec3(.16,.17,.36)', 'vec3(.06,.13,.3)'], ['vec3(1.2,.55,.2)', 'vec3(.4,.65,.9)'], ['vec3(.2,.13,.2)', 'vec3(.05,.09,.15)'], ['vec3(.8,.32,.3)', 'vec3(.16,.3,.45)'], ['vec3(1.7,.8,.36)', 'vec3(.5,.75,.95)'], ['vec3(22.,13.,6.)', 'vec3(9.,12.,15.)']]) skyMat.fragmentShader = skyMat.fragmentShader.replace(a, b); // moonlight instead of sunset
 if (JS) for (const [a, b] of [['vec3(.36,.24,.33)', 'vec3(.62,.74,.86)'], ['vec3(.055,.09,.24)', 'vec3(.1,.27,.62)'], ['vec3(1.25,.52,.2)', 'vec3(1.15,.95,.7)'], ['vec3(.16,.17,.36)', 'vec3(.16,.34,.66)'], ['vec3(1.2,.55,.2)', 'vec3(1.,.8,.5)'], ['vec3(.2,.13,.2)', 'vec3(.5,.56,.66)'], ['vec3(.8,.32,.3)', 'vec3(.95,.92,.9)'], ['vec3(1.7,.8,.36)', 'vec3(1.5,1.3,1.05)'], ['vec3(22.,13.,6.)', 'vec3(24.,20.,14.)']]) skyMat.fragmentShader = skyMat.fragmentShader.replace(a, b);
@@ -1706,7 +1708,7 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), skyMat); sky.fru
 }
 const sun = new THREE.DirectionalLight(AI ? '#9fcbff' : JS ? '#ffe3b8' : '#ffac66', AI ? 4.6 : 7.5); sun.castShadow = true;
 const sunPower = sun.intensity; Object.assign(sun.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 1, far: 420 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06; sun.shadow.mapSize.set(2048, 2048); scene.add(sun, sun.target);
-scene.add(new THREE.HemisphereLight('#8d9ad6', '#4a3436', 0.5));
+const hemi = new THREE.HemisphereLight('#8d9ad6', '#4a3436', 0.5), fogDay = scene.fog.color.clone(); scene.add(hemi);
 
 // ================= TEXTURES, PAINTED IN CODE =================
 const paint = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); fn(g, w, h); return c; };
@@ -2073,6 +2075,93 @@ const voiceLabel = () => { $('voice').textContent = 'Voices: ' + (voiceOn ? 'on'
 $('voice').addEventListener('click', () => { voiceOn = !voiceOn; if (!voiceOn) hush(); voiceLabel(); try { localStorage.setItem('hotfix-voice', voiceOn ? 'on' : 'off'); } catch { /* private mode */ } });
 $('quality').addEventListener('click', () => { if (auto) { auto = false; setQuality(2); } else if (quality) setQuality(quality - 1); else auto = true; $('quality').textContent = 'Graphics: ' + (auto ? 'auto' : LEVELS[quality]); });
 
+// ================= MISSIONS YOU PLAY =================
+// No terminal: what you do with your hands is the lesson. Every mission gives back a small object: tick, target (what E does), hud, tags (signs in the city) and clear.
+let mini = null, won = null, best = {}; try { best = JSON.parse(localStorage.getItem(TOWN.id + '-stars') || '{}'); } catch { /* private mode */ }
+const starRow = (n) => '<span class="stars" aria-label="' + n + ' of 3 stars">' + '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i></span>', clock = (s) => Math.floor(Math.max(0, s) / 60) + ':' + String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0');
+function endMini() { if (!mini) return; const m = mini; mini = null; cine = demo = null; job.goal = null; m.clear?.(); }
+function winMini(n, line, code) { const id = STORY[story].name; won = { n, line, code }; best[id] = Math.max(n, best[id] || 0); try { localStorage.setItem(TOWN.id + '-stars', JSON.stringify(best)); } catch { /* private mode */ } endMini(); for (let i = 0; i < n; i++) sound(523 * [1, 1.26, 1.5][i], 0.35, 'triangle', i * 0.16); nextStep(); }
+function playAgain() { hush(); card = null; $('card').hidden = true; cine = null; step = STORY[story].steps.findIndex((s) => s.mini) - 1; nextStep(); }
+function noTraffic(P, reach = 40) { for (const c of cars) if (c.type !== 'script' && c !== player.car && Math.abs(c.y - P.y) < 13 && Math.abs(c.x - P.x) < reach) putOnRoad(c, P, c.type === 'parked' ? KERB : LANE); }
+const ringMat = (c) => { const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false }); return m; };
+const rings = AI ? ['#12d84f', '#1277ff'].map((c) => { const m = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.3, 48).rotateX(-Math.PI / 2), ringMat(c)); m.visible = false; return m; }) : [];
+const MINI = {
+  // Hotfix: sixteen lamps on one wire. Test in the middle, forget one half, and again.
+  blackout() {
+    const mid = Math.round(PLACE[2].road.y / CELL) * CELL, row = lamps.filter((l) => Math.abs(Math.abs(l.y - mid) - 10.2) < 0.3).sort((a, b) => a.x - b.x), broken = 1 + Math.floor(Math.random() * row.length), light = []; let good = 0, bad = row.length, tests = 0, left = 150, fixing = 0, note = 'All the lamps behind the broken one are dark. Which one do you test first?';
+    for (const l of lamps) { l.off = true; l.fall = 0; } darkTo = 1; lampsChanged = true; const c = player.car || cars.find((q) => q.wasMine) || cars[0], from = { x: row[0].x - 17, y: mid + LANE };
+    for (const o of cars) if (o !== c && o.type !== 'script' && Math.abs(o.y - mid) < 9 && (o.type !== 'parked' || Math.abs(o.x - from.x) < 40)) putOnRoad(o, from, o.type === 'parked' ? KERB : LANE);
+    for (const o of cars) o.wasMine = false; Object.assign(c, { ...from, a: 0, vx: 0, vy: 0, goal: null, type: 'mine', wasMine: true }); player.car = c; Object.assign(player, { ...from, a: 0 }); view.yaw = 0; view.free = 0;
+    const near1 = () => { let k = 0; row.forEach((l, i) => { if (Math.abs(l.x - player.x) < Math.abs(row[k].x - player.x)) k = i; }); return Math.abs(row[k].x - player.x) < 13 && Math.abs(player.y - mid) < 14 ? k + 1 : 0; };
+    const test = (k) => {
+      if (k <= good || k >= bad) return toast(k <= good ? 'This lamp works' : 'This lamp is dark', 'You know that already');
+      tests++; if (k < broken) { for (let i = good; i < k; i++) light.push(row[i]); good = k; toast('Lamp ' + k + ' is good', 'So the lamps before it are good too'); } else { bad = k; shake = 0.15; sound(120, 0.5, 'sawtooth'); toast('Lamp ' + k + ': NaN', 'The broken lamp is here, or before it'); }
+      if (bad - good === 1) { job.goal = row[bad - 1]; note = 'Only one lamp is left. It must be lamp ' + bad + '!'; } else note = 'It is between lamp ' + (good + 1) + ' and lamp ' + bad + '. ' + (bad - good) + ' lamps are left.';
+    };
+    const repair = () => { const l = row[bad - 1]; fixing = 0.01; job.goal = null; toast('Light!'); sound(880, 0.6); player.car && (player.car.vx = player.car.vy = 0); cine = { t: 0, cut: true, drift: 1, eye: [l.x - 26, 8, mid - 3], look: [l.x + 12, 2, mid + 2] }; };
+    let pause = 0;
+    return { get night() { return fixing ? 0 : 1; }, row, get broken() { return broken; }, get tests() { return tests; }, set left(v) { left = v; }, tick(dt) {
+      if (fixing) { fixing += dt; darkTo = 0; const at = row[bad - 1]; for (const l of lamps) if (l.off && dist(l, at) < fixing * 130) { l.off = false; lampsChanged = true; } if (fixing > 3.4) winMini(Math.max(1, (tests <= 4 ? 3 : tests <= 6 ? 2 : 1) - (left <= 0 ? 1 : 0)), 'You found one lamp of sixteen with ' + tests + (tests === 1 ? ' test.' : ' tests.') + (tests <= 4 ? '' : ' Four are enough, if you always test in the middle.') + (left <= 0 ? ' But the ice cream is soup now.' : ''), "let good = 0, bad = 16;\n\nwhile (bad - good > 1) {\n  const middle = Math.floor((good + bad) / 2);\n  if (Number.isNaN(test(middle))) bad = middle;\n  else good = middle;\n}\nrepair(bad);   // lamp " + bad); return; }
+      if (left > 0 && (left -= dt) <= 0) toast("Sal's ice cream melted", 'Keep looking. Now it is soup'); if (light.length && (pause -= dt) <= 0) { pause = 0.11; light.shift().off = false; lampsChanged = true; sound(420 + (row.length - light.length) * 35, 0.12); }
+    }, target() { if (fixing) return null; const k = near1(); return !k ? null : bad - good === 1 && k === bad ? { say: 'repair lamp ' + k, act: repair } : { say: 'test lamp ' + k, act: () => test(k) }; },
+    hud: () => note + '<span class="strip">' + row.map((_, i) => '<i class="' + (i < good ? 'on' : i >= bad - (bad - good === 1 ? 1 : 0) || i === row.length - 1 ? 'no' : '') + '"></i>').join('') + '</span><span class="goal">Tests: ' + tests + ' · ' + (left > 0 ? "Sal's ice cream melts in " + clock(left) : 'The ice cream is soup') + '</span>',
+    tags: () => row.map((l, i) => ({ x: l.x, y: l.y, h: 3.3, far: 95, text: i < good ? 'Lamp ' + (i + 1) + ' ✓' : i + 1 > bad || i + 1 === bad && (tests || bad === row.length) ? 'Lamp ' + (i + 1) + ': NaN' : 'Lamp ' + (i + 1) + ' ?', good: i < good ? true : i + 1 >= bad ? false : undefined })),
+    map(dot) { row.forEach((l, i) => dot(l.x, l.y, i < good ? '#5dffb0' : i + 1 >= bad ? '#ff5d73' : '#ffd400')); },
+    clear() { for (const l of lamps) l.off = false; darkTo = 0; lampsChanged = true; } };
+  },
+  // JavaScript City: you are the event loop. Normal code, then every promise, then one timer, and look again.
+  line() {
+    const at = 1, P = PLACE[at].road, cx = P.x - 5.5, spotX = (i) => cx + (2 - i) * 1.35, RANK = { normal: 0, promise: 1, timer: 2 }, COLOUR = { normal: '#4aa3ff', promise: '#35d07f', timer: '#ff9a3d' };
+    const ROUNDS = [['timer', 'promise', 'normal'], ['timer', 'promise', 'normal', 'promise', 'normal'], ['timer+', 'timer', 'promise+', 'normal'], ['timer+', 'promise', 'timer', 'normal', 'promise+']];
+    let round = -1, line = [], coming = [], count = {}, money = 0, row = 0, wrong = 0, patience = 0, most = 14, pause = 1.2, shoo = 0; const leaving = []; actors.length = 0; setTable(at, []); if (player.car) { player.car.type = 'parked'; player.car.vx = player.car.vy = 0; player.car = null; } noTraffic(P); Object.assign(player, { x: cx, y: P.y + 5.7, a: Math.PI / 2 });
+    const next = () => [...line].sort((a, b) => RANK[a.kind] - RANK[b.kind] || a.no - b.no)[0];
+    const come = (what) => { const used = line.map((g) => g.slot), free = [0, 1, 2, 3, 4].filter((i) => !used.includes(i)), slot = pick(free), kind = what.replace('+', ''), i = Math.floor(rnd(0, 6)); count[kind] = (count[kind] || 0) + 1; const g = { id: 'guest', born: time, kind, plus: what.endsWith('+'), no: count[kind], slot, skin: ['#8a5636', '#f0c4a0', '#c98b62'][i % 3], hair: ['#17110d', '#6e4a26', '#3a3a3e', '#b98a4a'][i % 4], cut: i % 4, top: COLOUR[kind], legs: '#2a3446', tall: rnd(0.95, 1.05), x: spotX(slot), y: P.y + 10.2, a: -Math.PI / 2, step: 0, moving: 0, sayT: 0 }; line.push(g); actors.push(g); sound(300 + RANK[kind] * 90, 0.06); };
+    const says1 = (g, text) => { g.say = text; g.sayT = 2.2; g.now = true; }, go = (g) => { line = line.filter((q) => q !== g); g.gone = 0.01; leaving.push(g); };
+    const why = (g, n) => n.kind === g.kind ? 'Number ' + n.no + ' was here first! ✗' : n.kind === 'normal' ? 'Normal code goes first! ✗' : 'Promises go before timers! ✗';
+    const serve = (g) => { const n = next(); if (g !== n && time - n.born < 1) return says1(n, 'Wait, I just got here!'); if (g !== n) { wrong++; row = 0; says1(g, why(g, n)); shake = 0.15; return sound(140, 0.35, 'sawtooth'); }
+      row++; money += 4 + Math.min(row, 10); says1(g, 'Thank you! ✓'); sound(500 + Math.min(row, 12) * 45, 0.14); const m = slots[at][g.slot]; m.geometry = geos[pick(['cheese', 'chili', 'mushroom'])]; m.position.set(g.x, 1, P.y + 7.1); m.visible = true; m.off = 0.9; go(g); patience = most; if (g.plus) coming.push({ t: 0.35, what: 'promise' }); };
+    const facing1 = () => line.filter((g) => g.y < P.y + 8.6 && Math.abs(g.x - player.x) < 0.7).sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0];
+    return { get line() { return line; }, get wrong() { return wrong; }, next, serve, get eye() { const tall = W < H; return { eye: [cx, tall ? 4.3 : 3.2, P.y + (tall ? -2.6 : 0.6)], look: [cx, tall ? 1.7 : 1.3, P.y + 8.4] }; }, tick(dt) {
+      view.yaw = Math.PI / 2; view.pitch = 0; player.pace = Math.max(player.pace || 0, 5.4); player.x = clamp(player.x, cx - 3.3, cx + 3.3); player.y = clamp(player.y, P.y + 5.2, P.y + 6.2); if (!player.moving) player.a += turnTo(player.a, Math.PI / 2) * Math.min(1, dt * 8); if ((shoo -= dt) < 0) { shoo = 0.4; noTraffic(P); }
+      for (const m of slots[at]) if (m.visible && (m.off -= dt) < 0) m.visible = false;
+      for (const g of line) { const d = g.y - (P.y + 8.4); g.moving = d > 0.05 ? 0.8 : 0; if (d > 0) { g.y -= Math.min(d, 3 * dt); g.step += dt * 8; } }
+      for (const g of [...leaving]) { g.gone += dt; g.moving = 0.8; g.step += dt * 8; const s = g.x > cx ? 1 : -1; if (g.gone < 0.8) { g.y += 2.2 * dt; g.a = Math.PI / 2; } else { g.x += s * 3.4 * dt; g.a = s > 0 ? 0 : Math.PI; } if (g.gone > 2.6) { leaving.splice(leaving.indexOf(g), 1); actors.splice(actors.indexOf(g), 1); } }
+      for (const c of [...coming]) if ((c.t -= dt) <= 0) { coming.splice(coming.indexOf(c), 1); come(c.what); if (c.what === 'promise' && round > 1) toast('A new promise', 'It came while you were working'); }
+      if (!line.length && !coming.length) { if ((pause -= dt) > 0) return; pause = 1.4; round++; if (round >= ROUNDS.length) return winMini(wrong === 0 ? 3 : wrong <= 3 ? 2 : 1, 'You served 21 customers and earned $' + money + '. ' + (wrong ? wrong + (wrong === 1 ? ' customer' : ' customers') + ' had to complain.' : 'Nobody had to complain.'), "setTimeout(() => serve('timer'), 0);\nPromise.resolve().then(() => serve('promise'));\nserve('normal code');\n\n// 1. normal code   2. promise   3. timer"); count = {}; most = [14, 10, 9, 8][round]; patience = most + 2; ROUNDS[round].forEach((what, i) => coming.push({ t: 0.15 + i * 0.3, what })); return toast('Round ' + (round + 1), ['Three customers, one waiter', 'Same kind? Then the lower number goes first', 'Some customers bring a friend', 'Rush hour!'][round]); }
+      if (!coming.length && (patience -= dt) <= 0) { const g = next(); wrong++; row = 0; says1(g, 'Too slow! ✗'); go(g); patience = most; sound(140, 0.35, 'sawtooth'); if (g.plus) coming.push({ t: 0.35, what: 'promise' }); }
+    }, target() { const g = coming.length ? null : facing1(); return g ? { say: 'serve: ' + g.kind + (g.kind === 'normal' ? ' code' : '') + (count[g.kind] > 1 ? ' ' + g.no : ''), act: () => serve(g) } : null; },
+    hud: () => (round < 1 ? 'Normal code, then promises, then timers.' : 'Look at the line. Who is next?') + '<span class="wait"><i style="width:' + Math.round(clamp(patience / most, 0, 1) * 25) * 4 + '%"></i></span><span class="goal">Round ' + Math.max(1, Math.min(round + 1, 4)) + ' of 4 · $' + money + (row > 2 ? ' · ' + row + ' in a row!' : '') + '</span>',
+    label(put) { for (const g of line) put(g.x, 2.12 + (g.slot % 2) * (W < H ? 0.42 : 0.3), g.y, g.kind + (count[g.kind] > 1 ? ' ' + g.no : ''), COLOUR[g.kind]); }, tags: () => [], clear() { actors.length = 0; setTable(at, []); } };
+  },
+  // AI City: every thing you bring is a training example, and Chip really learns from it (the same small model as in train())
+  teach() {
+    const P = PLACE[2].road, cx = P.x - 5.5, chip = npcs.find((n) => n.id === 'chip'), home = { x: cx, y: P.y + 8.3 }, ZONE = [{ x: cx + 3.2, y: P.y + 4, label: 1, name: 'TRASH' }, { x: cx - 3.2, y: P.y + 4, label: 0, name: 'KEEP' }], WHAT = { can: ['old can', [1, 0.8, 0.9], 1], paper: ['dirty paper', [0, 1, 0.9], 1], cup: ['used cup', [0, 0.7, 1], 1], apple: ['red apple', [1, 0, 0], 0], gift: ['birthday gift', [0, 0, 0], 0], lemon: ['fresh lemon', [0, 0, 0], 0] };
+    const FEEL = ['red', 'crushed', 'dirty'], examples = [], items = [], model = () => train(examples.map((e) => [e.x, e.y]), 400); let brain1 = null, held = null, left = 90, tries = 0, exam = 0, note = 'Pick up things and bring them to a ring. Chip learns from every one.', shoo = 0, shown = 0;
+    const lay1 = () => { const spread = [['can', -4, 1], ['can', 2, -1], ['can', -12, 0], ['can', 7, 2], ['can', -1, -5], ['paper', 14, -3], ['cup', -18, -4], ['apple', 11, -7], ['gift', -15, 3], ['lemon', 19, 1], ['paper', -22, 0], ['cup', 20, -6], ['apple', -9, -8], ['gift', 5, -8]]; for (const [kind, dx, dy] of spread) { if (items.some((o) => o.dx === dx && o.dy === dy && o !== held)) continue; const m = new THREE.Mesh(geos[kind], tables.trash[0].material); m.castShadow = true; m.scale.setScalar(2.1); m.position.set(P.x + dx, 0.06, P.y + dy); scene.add(m); items.push({ kind, dx, dy, m }); } };
+    if (player.car) { player.car.type = 'parked'; player.car.vx = player.car.vy = 0; player.car = null; } noTraffic(P); lay1(); setTable(2); Object.assign(player, { x: cx, y: P.y - 4.6, a: Math.PI / 2 }); view.yaw = Math.PI / 2; view.pitch = 0.1; ZONE.forEach((z, i) => { if (!rings[i].parent) scene.add(rings[i]); rings[i].visible = true; rings[i].position.set(z.x, 0.05, z.y); });
+    const give = (z) => { const [name, x] = WHAT[held.kind]; examples.push({ name, x, y: z.label }); brain1 = model(); scene.remove(held.m); items.splice(items.indexOf(held), 1); held = null; const seen = FEEL.filter((_, i) => x[i] > 0.5); chip.say = (seen.length ? seen.join(', ') : 'clean and nice') + ' → ' + (z.label ? 'trash!' : 'keep!'); chip.sayT = 2.6; chip.now = true; sound(z.label ? 520 : 660, 0.15); note = examples.length < 3 ? 'Good. Bring more.' : 'You can test Chip now, or bring more things.'; };
+    const drop = () => { if (!held) return; held.m.scale.setScalar(2.1); held.m.position.set(player.x, 0.06, player.y); held.wait = true; held = null; sound(300, 0.08); };
+    const start = () => { if (!examples.length) { left = 40; note = 'Chip has seen nothing yet. Show it something first!'; return toast('Chip knows nothing', 'Bring it something'); } drop(); exam = 0.01; Object.assign(chip, home, { walk: 0 }); cine = tableCam(PLACE[2]); demo = { t: 0, kind: 'trash', items: THINGS.trash.list.map(([name, x, truth], i) => ({ m: tables.trash[i], name, truth, said: sure(brain1, x) > 0.5 ? 1 : 0 })) }; for (const o of demo.items) { o.m.position.copy(o.m.home); o.m.visible = true; } };
+    const result = () => {
+      const D = demo.items, right = D.filter((o) => o.said === o.truth).length, liars = examples.filter((e) => Object.values(WHAT).find((w) => w[0] === e.name)[2] !== e.y); tries++;
+      if (right === 6) { const show1 = examples.filter((e, i) => examples.findIndex((q) => q.name === e.name) === i).slice(0, 5); return winMini(Math.max(1, 4 - tries), 'Chip got 6 of 6 after ' + examples.length + ' examples' + (tries > 1 ? ' and ' + tries + ' tests.' : ', on the first try.'), 'const examples = [\n' + show1.map((e) => "  ['" + e.name + "', '" + (e.y ? 'trash' : 'keep') + "'],").join('\n') + "\n  // " + examples.length + ' in total\n];\nchip.train(examples);\n\nchip.decide(\'red cap\');   // keep: it never saw one before'); }
+      note = right + ' of 6. ' + (liars.length ? 'You told Chip: ' + liars[0].name + ' is ' + (liars[0].y ? 'trash' : 'good') + '. It believed you. We took that one out.' : !examples.some((e) => !e.y) ? 'Chip has only seen trash. So now everything is trash. Show it good things too!' : !examples.some((e) => e.y) ? 'Chip has never seen trash. So it keeps everything.' : D.some((o) => !o.truth && o.said && /cap|apple/.test(o.name)) ? 'Everything red was trash, so Chip thinks red means trash. Show it something red and good.' : 'Chip has not seen enough different things.');
+      for (const e of liars) examples.splice(examples.indexOf(e), 1); brain1 = examples.length ? model() : null; exam = 0; cine = demo = null; setTable(2); lay1(); left = 70; toast(right + ' of 6', 'Chip needs better examples'); sound(150, 0.5, 'sawtooth');
+    };
+    return { items, examples, ZONE, start, get held() { return held; }, set left(v) { left = v; }, tick(dt) {
+      if (exam) { exam += dt; if (exam > 7) result(); return; } if ((shoo -= dt) < 0) { shoo = 0.4; noTraffic(P); } if ((left -= dt) <= 0) return start();
+      const dx = player.x - chip.x, dy = player.y - chip.y, d = Math.hypot(dx, dy); chip.walk = d > 2.3 ? 0.85 : 0; if (d > 2.3) { const v = Math.min(8.6, 2 + (d - 2.3) * 3) * dt; chip.x += dx / d * v; chip.y += dy / d * v; chip.step += dt * 11; chip.run = d > 4 ? 0.8 : 0; }
+      for (const o of solids) { const x = chip.x - o.x, y = chip.y - o.y, q = Math.hypot(x, y); if (q < o.r + 0.4 && q > 0) { chip.x = o.x + x / q * (o.r + 0.4); chip.y = o.y + y / q * (o.r + 0.4); } }
+      if (!held) { for (const o of items) { const d = Math.hypot(o.m.position.x - player.x, o.m.position.z - player.y); if (o.wait) o.wait = d < 1.7; else if (d < 1.15) { held = o; break; } } if (held) { sound(760, 0.08); shown++; if (shown < 3) toast(WHAT[held.kind][0], 'Trash or not? Bring it to a ring'); } }
+      for (const o of items) if (o !== held) o.m.rotation.y = time * 1.3 + o.dx; if (held) { held.m.scale.setScalar(1.35); held.m.position.set(player.x + Math.cos(player.a) * 0.55, 0.98, player.y + Math.sin(player.a) * 0.55); const z = ZONE.find((q) => dist(q, player) < 1.35); if (z) give(z); } rings.forEach((r, i) => { r.scale.setScalar(held ? 1 + Math.sin(time * 6 + i) * 0.06 : 1); });
+    }, target: () => exam ? null : held ? { say: 'put it down', act: drop } : examples.length >= 3 ? { say: 'test Chip', act: start } : null,
+    hud: () => note + '<span class="mind"><b>What means trash to Chip?</b>' + FEEL.map((f, i) => { const w = brain1 ? brain1.w[i] : 0; return '<span>' + f + '<u><i class="' + (w < 0 ? 'minus' : '') + '" style="width:' + Math.round(clamp(Math.abs(w) / 6, 0, 1) * 100) + '%"></i></u></span>'; }).join('') + '</span><span class="goal">Examples: ' + examples.length + ' · The party starts in ' + clock(left) + '</span>',
+    tags: () => exam ? [] : [...ZONE.map((z) => ({ x: z.x, y: z.y, h: 0.5, far: 60, text: z.name, col: z.label ? '#8dffc0' : '#9fd0ff' })), ...items.filter((o) => o !== held && Math.hypot(o.m.position.x - player.x, o.m.position.z - player.y) < 12).map((o) => ({ x: o.m.position.x, y: o.m.position.z, h: 0.85, text: WHAT[o.kind][0] }))],
+    map(dot) { for (const o of items) if (o !== held) dot(o.m.position.x, o.m.position.z, '#ffd400'); dot(ZONE[0].x, ZONE[0].y, '#5dff8a'); dot(ZONE[1].x, ZONE[1].y, '#4db4ff'); },
+    clear() { for (const o of items) scene.remove(o.m); for (const r of rings) r.visible = false; Object.assign(chip, home, { walk: 0, run: 0 }); setTable(2); } };
+  },
+};
+
 // ================= DRAWING EACH FRAME =================
 const eye = V(0, 0, 0), aim = V(0, 0, 0), camTo = V(0, 0, 0); let fov = 60, camDist = 7; const aside = { x: 0, y: 0 };
 function moveCamera(dt) {
@@ -2080,6 +2169,7 @@ function moveCamera(dt) {
   if (cine) { // a fixed camera: conversations, the street while your code runs, and the view inside the program
     cine.t += dt; const e = cine.eye, l = cine.look, wires = inside && FIX, side = wires && innerWidth > 760 ? 6 : 0, up = wires ? 7 : 0, k = cine.cut ? 1 : Math.min(1, dt * 3.5); cine.cut = false;
     eye.lerp(camTo.set(e[0] + side + Math.sin(cine.t * 0.3) * (cine.drift || 0), e[1] + up, e[2]), k); aim.lerp(camTo.set(l[0] + side, l[1] - (wires ? 2 : 0), l[2]), k); }
+  else if (mini?.eye && started) { const m = mini.eye, k = Math.min(1, dt * 5); eye.lerp(camTo.set(...m.eye), k); aim.lerp(camTo.set(...m.look), k); }
   else if (!started) { const a = time * 0.12 + 2.5, t = cars[0]; eye.set(t.x + Math.cos(a) * 7.2, 1.7, t.y + Math.sin(a) * 7.2); aim.set(t.x, 1.5, t.y); }
   else {
     if (c && view.free <= 0) { const back = c.vx * Math.cos(c.a) + c.vy * Math.sin(c.a) < -3 && keys.KeyS; view.yaw += turnTo(view.yaw, c.a) * (1 - Math.exp(-(back ? 1 : 4.2) * dt)); view.pitch *= Math.exp(-2 * dt); }
@@ -2107,7 +2197,7 @@ function placeThings(dt) {
   for (const m of partList) m.count = 0; const flat2 = heavy() ? 0.62 : 1;
   const padWord = player.car ? 'Drift' : 'Run'; if ($('bDrift').textContent !== padWord) $('bDrift').textContent = padWord;
   if (!player.car && !(cine && (talkLines || card))) { const kerb = blocks.some((b) => player.x > b.x && player.x < b.x + b.w && player.y > b.y && player.y < b.y + b.w); drawPerson(player.x, player.y, player.a, player.step, player.moving, HERO, kerb ? 0.17 : 0.01, player.moving ? player.run * -0.2 : 0, 1, player.moving ? player.run : 0); }
-  for (const n of npcs) { if (n.id === 'dave' && made !== 'newPerson()') n.top = made === 'person' ? shared.top : DAVE.top; const d = dist(n, player), want = d < 9 ? Math.atan2(player.y - n.y, player.x - n.x) : n.home; n.a += turnTo(n.a, want) * Math.min(1, dt * 4); n.waving = d < 26 && d > 6 && !talkLines; if (d < 170) drawPerson(n.x, n.y, n.a, n.lift > 0.05 ? time * 5 : 0, n.lift > 0.05 ? 0.8 : 0, n, 0.17 + n.lift, 0, flat2); }
+  for (const n of npcs) { if (n.id === 'dave' && made !== 'newPerson()') n.top = made === 'person' ? shared.top : DAVE.top; const d = dist(n, player), want = d < 9 ? Math.atan2(player.y - n.y, player.x - n.x) : n.home; n.a += turnTo(n.a, want) * Math.min(1, dt * 4); n.waving = d < 26 && d > 6 && !talkLines; if (d < 170) drawPerson(n.x, n.y, n.a, n.lift > 0.05 ? time * 5 : n.walk ? n.step : 0, n.lift > 0.05 ? 0.8 : n.walk || 0, n, 0.17 + n.lift, 0, flat2, n.walk ? n.run : 0); }
   if (room) drawPerson(KEEPER.x, KEEPER.y, Math.atan2(player.y - KEEPER.y, player.x - KEEPER.x), 0, 0, { ...(room.kind === 'home' ? CAST.dave : FIX ? { ...CAST.sal, apron: '', beard: '' } : CAST.chip), top: room.kind === 'home' ? CAST.dave.top : room.col, waving: dist(KEEPER, player) > 3 });
   for (const r of actors) drawPerson(r.x, r.y, r.a, r.step, r.moving, r, 0.17, 0, 1, r.run || 0);
   for (const p of people) if (Math.abs(p.x - camera.position.x) + Math.abs(p.y - camera.position.z) < 170) { const look = lookOf(p), up = p.lift || 0; drawPerson(p.x, p.y, p.a, made === 'person' ? time * 5 : p.step * (p.jump > 0 ? 2 : 1), p.jump > 0 ? 1 : up > 0.05 ? 0.8 : heavy() ? 0 : 0.6, look, 0.17 + up + (p.jump > 1.7 ? Math.sin((2.2 - p.jump) * 6.28) * 0.5 : 0), up > 0.05 ? Math.sin((p.spin || 0) + p.x) * 0.7 * Math.min(1, up / 2) : p.dizzy > 0 ? Math.sin(time * 7) * 0.2 * Math.min(1, p.dizzy) : 0, flat2, p.jump > 0 ? 1 : 0); }
@@ -2116,11 +2206,11 @@ function placeThings(dt) {
   if (lampsChanged) placeLamps(); if (skidDirty) { skidGeo.attributes.position.needsUpdate = true; skidDirty = false; }
   const face = (mesh, list, size) => { mesh.count = list.length; list.forEach((s, i) => { dummy.position.set(s.x, s.z, s.y); dummy.quaternion.copy(camera.quaternion); dummy.scale.setScalar(size(s)); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); }); mesh.instanceMatrix.needsUpdate = true; };
   face(puff, smoke, (s) => s.size * Math.min(1, s.life * 2.5)); face(spark, sparks, (s) => s.life * 1.6);
-  const me = player.car; headlight.intensity = me ? 90 : 0; if (me) { headlight.position.set(me.x + Math.cos(me.a) * 2, 0.85, me.y + Math.sin(me.a) * 2); headlight.target.position.set(me.x + Math.cos(me.a) * 20, 0, me.y + Math.sin(me.a) * 20); }
+  const me = player.car; headlight.intensity = me ? 90 + gloom * 260 : 0; headlight.distance = 48 + gloom * 50; if (me) { headlight.position.set(me.x + Math.cos(me.a) * 2, 0.85, me.y + Math.sin(me.a) * 2); headlight.target.position.set(me.x + Math.cos(me.a) * 20, 0, me.y + Math.sin(me.a) * 20); }
   const cop = cars.filter((c) => c.model === 'police').sort((a, b) => dist(a, player) - dist(b, player))[0], blink = Math.floor(time * 7) % 2; lampRed.color.set('#ff1626').multiplyScalar(blink ? 9 : 0.35); lampBlue.color.set('#1f5bff').multiplyScalar(blink ? 0.35 : 11); flash.intensity = cop && stars ? 55 : 0; if (room) { flash.position.set(RX + 2.5, 2.9, RY + 0.5); flash.color.set(room.col); flash.intensity = 13; } else if (cop) { flash.position.set(cop.x, 2.2, cop.y); flash.color.set(blink ? '#ff2233' : '#2a62ff'); }
   const gc = '#ffc21a', st = currentStep(), small = st && !st.go; goal.position.set((job.goal || player).x, 0.1, (job.goal || player).y); goal.scale.set(small ? 0.17 : 1, small ? 0.35 : 1, small ? 0.17 : 1); goalRing.scale.copy(goal.scale); goalRing.position.copy(goal.position); goalMat.uniforms.c.value.set(gc); goalMat.uniforms.t.value = time; goalRing.material.color.set(gc).multiplyScalar(2);
   goalRing.visible = started && !!job.goal && !talkLines && !cine; goal.visible = goalRing.visible && !small;
-  blinkMat.color.set('#ff2a1a').multiplyScalar(Math.sin(time * 3) > 0 ? 5 : 0.3); const party = disco ? (time * 0.35) % 1 : 0; for (const s in facades) { if (disco) facades[s].emissive.setHSL(party, 1, 0.6); else facades[s].emissive.set('#fff'); facades[s].emissiveIntensity = disco ? 3 : 1.15 * (1 - dark * 0.96); } shopMat.emissiveIntensity = 1.25 * (1 - dark * 0.96); signMat.emissiveIntensity = 3.2 * (1 - dark * 0.98); sun.intensity = sunPower * (1 - dark * 0.8); scene.environmentIntensity = 0.8 * (1 - dark * 0.55); if (disco) poolMat.color.setHSL((party + 0.5) % 1, 1, 0.55); else poolMat.color.set(AI ? '#38b6ff' : '#ff9a4a');
+  blinkMat.color.set('#ff2a1a').multiplyScalar(Math.sin(time * 3) > 0 ? 5 : 0.3); const party = disco ? (time * 0.35) % 1 : 0; for (const s in facades) { if (disco) facades[s].emissive.setHSL(party, 1, 0.6); else facades[s].emissive.set('#fff'); facades[s].emissiveIntensity = disco ? 3 : 1.15 * (1 - dark * 0.96); } shopMat.emissiveIntensity = 1.25 * (1 - dark * 0.96); signMat.emissiveIntensity = 3.2 * (1 - dark * 0.98); sun.intensity = sunPower * (1 - dark * 0.8) * (1 - gloom * 0.93); scene.environmentIntensity = 0.8 * (1 - dark * 0.55) * (1 - gloom * 0.6); hemi.intensity = 0.5 * (1 - gloom * 0.5); skyMat.uniforms.day.value = 1 - gloom * 0.93; scene.fog.color.copy(fogDay).multiplyScalar(1 - gloom * 0.93); if (disco) poolMat.color.setHSL((party + 0.5) % 1, 1, 0.55); else poolMat.color.set(AI ? '#38b6ff' : '#ff9a4a');
   swayTime.value = time; skyMat.uniforms.t.value = time; seaN.offset.set(time * 0.012, time * 0.008);
   const step = 150 / 1024, sx = Math.round((player.x + Math.cos(view.yaw) * 25) / step) * step, sz = Math.round((player.y + Math.sin(view.yaw) * 25) / step) * step; sun.target.position.set(sx, 0, sz); sun.position.set(sx, 0, sz).addScaledVector(SUN, 210);
 }
@@ -2132,22 +2222,22 @@ function renderMirror() { // draw the city upside down for the wet roads
 }
 function bubbles() { // what robots and taxis are saying, nearest first, never on top of each other
   const typed = (p) => p.now ? p.say : p.say.split(' ').slice(0, 1 + Math.floor((3.6 - p.sayT) / 0.28)).join(' '); // one word at a time, the way a chatbot writes
-  const all = [...(room ? [{ x: KEEPER.x, y: KEEPER.y, h: 2.35, text: room.hello }] : demo ? demo.items.filter((o) => o.text && demo.t).map((o, i) => ({ x: o.m.home.x, y: o.m.home.z, h: 1.62 + (demo.items.indexOf(o) % 2) * (W < H ? 0.75 : 0.3), text: o.text + (o.good ? ' ✓' : ' ✗'), good: o.good })) : [...(act?.tags || []), ...(act || cine && actors.length ? [...npcs, ...actors] : [...people, ...npcs, ...actors]).filter((p) => p.sayT > 0).map((p) => ({ x: p.x, y: p.y, h: actors.length > 1 && actors.indexOf(p) === 1 ? 2.35 + (W < H ? 0.7 : 0.4) : act?.tags.length ? 3 : 2.35, text: typed(p), good: p.say.endsWith('✓') ? true : p.say.endsWith('✗') ? false : undefined }))]), ...(dark > 0.4 && !cine && !room ? LINE.filter((l) => l.off && Math.hypot(l.x - player.x, l.y - player.y) < 28).map((l) => ({ x: l.x, y: l.y, h: 3, text: 'NaN' })) : []), ...taxis.filter((c) => c.say).map((c) => ({ x: c.x, y: c.y, h: 2.7 + Math.max(-1, c.lift || 0), text: c.say, far: 95 }))], used = []; for (const b of all) b.d = Math.hypot(b.x - camera.position.x, b.y - camera.position.z);
+  const all = [...(room ? [{ x: KEEPER.x, y: KEEPER.y, h: 2.35, text: room.hello }] : demo ? demo.items.filter((o) => o.text && demo.t).map((o, i) => ({ x: o.m.home.x, y: o.m.home.z, h: 1.62 + (demo.items.indexOf(o) % 2) * (W < H ? 0.75 : 0.3), text: o.text + (o.good ? ' ✓' : ' ✗'), good: o.good })) : [...(act?.tags || []), ...(act || cine && actors.length ? [...npcs, ...actors] : [...people, ...npcs, ...actors]).filter((p) => p.sayT > 0).map((p) => ({ x: p.x, y: p.y, h: actors.length > 1 && actors.indexOf(p) === 1 ? 2.35 + (W < H ? 0.7 : 0.4) : act?.tags.length ? 3 : 2.35, text: typed(p), good: p.say.endsWith('✓') ? true : p.say.endsWith('✗') ? false : undefined }))]), ...(mini && !cine ? mini.tags() : []), ...(dark > 0.4 && !cine && !room && !mini ? LINE.filter((l) => l.off && Math.hypot(l.x - player.x, l.y - player.y) < 28).map((l) => ({ x: l.x, y: l.y, h: 3, text: 'NaN' })) : []), ...taxis.filter((c) => c.say).map((c) => ({ x: c.x, y: c.y, h: 2.7 + Math.max(-1, c.lift || 0), text: c.say, far: 95 }))], used = []; for (const b of all) b.d = Math.hypot(b.x - camera.position.x, b.y - camera.position.z);
   g2.textAlign = 'center'; g2.textBaseline = 'middle';
   for (const b of all.sort((a, c) => a.d - c.d)) { if (b.d > (b.far || 30) || used.length > 6) continue; camTo.set(b.x, b.h, b.y).project(camera); if (camTo.z >= 1) continue; let x = (camTo.x + 1) / 2 * W; const size = clamp(20 - b.d * 0.22, 13, 18); g2.font = '700 ' + size + 'px system-ui'; const w = g2.measureText(b.text).width + 20, h = size + 14, y = (1 - camTo.y) / 2 * H - h; if (x < 0 || x > W || y < h || y > H) continue; x = clamp(x, w / 2 + 6, W - w / 2 - 6); if (used.some((u) => Math.abs(u.x - x) < (u.w + w) / 2 + 4 && Math.abs(u.y - y) < (u.h + h) / 2 + 4)) continue; used.push({ x, y, w, h });
-    g2.fillStyle = b.good === undefined ? '#f4fbffee' : b.good ? '#8dffc0' : '#ffb3bd'; g2.beginPath(); g2.roundRect(x - w / 2, y - h / 2, w, h, 9); g2.fill(); g2.beginPath(); g2.moveTo(x - 6, y + h / 2 - 1); g2.lineTo(x + 6, y + h / 2 - 1); g2.lineTo(x, y + h / 2 + 8); g2.fill(); g2.fillStyle = '#0c1a26'; g2.fillText(b.text, x, y + 1); }
+    g2.fillStyle = b.col || (b.good === undefined ? '#f4fbffee' : b.good ? '#8dffc0' : '#ffb3bd'); g2.beginPath(); g2.roundRect(x - w / 2, y - h / 2, w, h, 9); g2.fill(); g2.beginPath(); g2.moveTo(x - 6, y + h / 2 - 1); g2.lineTo(x + 6, y + h / 2 - 1); g2.lineTo(x, y + h / 2 + 8); g2.fill(); g2.fillStyle = '#0c1a26'; g2.fillText(b.text, x, y + 1); }
   g2.textBaseline = 'alphabetic';
 }
 function drawOverlay() {
   g2.clearRect(0, 0, W, H); if (cine && !talkLines && !card) for (const n of actors) if (n.label) { camTo.set(n.x, 2.12, n.y).project(camera); if (camTo.z < 1) { const sx = (camTo.x + 1) / 2 * W, sy = (1 - camTo.y) / 2 * H, t = n.label + (n.ticket ? ' · ' + n.ticket : ''); g2.textAlign = 'center'; g2.font = '800 14px system-ui'; g2.lineWidth = 4; g2.strokeStyle = '#000a'; g2.strokeText(t, sx, sy); g2.fillStyle = '#ffd400'; g2.fillText(t, sx, sy); } } if (started && !talkLines && !card) bubbles(); if (!started || cine || card || room) return; const colr = '#ffd400', where = job.goal || player, touch = isTouch(), rad = touch ? 46 : clamp(H * 0.13, 50, 82), x = touch ? W - rad - 16 : rad + 16, y = touch ? 122 + rad : H - rad - 16, k = rad / 135, turn = -view.yaw - Math.PI / 2;
   g2.save(); g2.beginPath(); g2.arc(x, y, rad, 0, 7); g2.fillStyle = '#1d4a5e'; g2.fill(); g2.clip(); g2.translate(x, y); g2.rotate(turn); g2.scale(k, k); g2.translate(-player.x, -player.y); const e = ROAD / 2 + SAND; g2.fillStyle = '#c9a878'; g2.fillRect(-e, -e, CITY + e * 2, CITY + e * 2); g2.fillStyle = '#b9b3c4'; g2.fillRect(-ROAD / 2, -ROAD / 2, CITY + ROAD, CITY + ROAD);
-  for (const b of blocks) { g2.fillStyle = b.kind === 'park' ? '#4d8a4a' : '#2f2a3c'; g2.fillRect(b.x, b.y, b.w, b.w); } ROOMS.forEach((r, i) => { const d = doorOf(i); g2.fillStyle = r.col; g2.fillRect(d.x - 11, d.y - 5, 22, 22); }); for (const c of cars) if (c.type === 'police') { g2.fillStyle = Math.floor(time * 7) % 2 ? '#ff2d55' : '#3b82f6'; g2.beginPath(); g2.arc(c.x, c.y, 8, 0, 7); g2.fill(); } g2.restore();
+  for (const b of blocks) { g2.fillStyle = b.kind === 'park' ? '#4d8a4a' : '#2f2a3c'; g2.fillRect(b.x, b.y, b.w, b.w); } ROOMS.forEach((r, i) => { const d = doorOf(i); g2.fillStyle = r.col; g2.fillRect(d.x - 11, d.y - 5, 22, 22); }); mini?.map?.((x, y, c) => { g2.fillStyle = c; g2.beginPath(); g2.arc(x, y, 7, 0, 7); g2.fill(); }); for (const c of cars) if (c.type === 'police') { g2.fillStyle = Math.floor(time * 7) % 2 ? '#ff2d55' : '#3b82f6'; g2.beginPath(); g2.arc(c.x, c.y, 8, 0, 7); g2.fill(); } g2.restore();
   const dx = where.x - player.x, dy = where.y - player.y, a = Math.atan2(dy, dx) + turn, d = Math.hypot(dx, dy), r = Math.min(d * k, rad - 6); g2.lineWidth = 2; g2.strokeStyle = '#0b0716'; g2.fillStyle = colr; g2.beginPath(); g2.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 6, 0, 7); g2.fill(); g2.stroke();
   g2.save(); g2.translate(x, y); g2.rotate(player.a + turn); g2.fillStyle = '#fff'; g2.beginPath(); g2.moveTo(9, 0); g2.lineTo(-6, -6); g2.lineTo(-6, 6); g2.closePath(); g2.fill(); g2.stroke(); g2.restore(); g2.lineWidth = 3; g2.strokeStyle = '#fff'; g2.beginPath(); g2.arc(x, y, rad, 0, 7); g2.stroke();
   if (d > 14) { g2.save(); g2.translate(W / 2, touch ? 118 : 44); g2.save(); g2.rotate(a); g2.fillStyle = colr; g2.lineWidth = 4; g2.strokeStyle = '#0b0716'; g2.beginPath(); g2.moveTo(19, 0); g2.lineTo(-11, -13); g2.lineTo(-5, 0); g2.lineTo(-11, 13); g2.closePath(); g2.stroke(); g2.fill(); g2.restore(); g2.textAlign = 'center'; g2.font = '800 15px system-ui'; g2.lineWidth = 4; g2.strokeStyle = '#0b0716'; g2.strokeText(Math.round(d) + ' m', 0, 36); g2.fillStyle = '#fff'; g2.fillText(Math.round(d) + ' m', 0, 36); g2.restore(); } // arrow to the goal
   if (player.car && !touch) { g2.textAlign = 'right'; g2.font = '900 34px system-ui'; g2.lineWidth = 5; g2.strokeStyle = '#0008'; const t = Math.round(Math.hypot(player.car.vx, player.car.vy) * 2.4) + ' mph'; g2.strokeText(t, W - 18, H - 22); g2.fillStyle = '#fff'; g2.fillText(t, W - 18, H - 22); }
   const label = (x, h, y, text, c) => { camTo.set(x, h, y).project(camera); if (camTo.z >= 1) return; const sx = (camTo.x + 1) / 2 * W, sy = (1 - camTo.y) / 2 * H; g2.lineWidth = 4; g2.strokeStyle = '#000a'; g2.strokeText(text, sx, sy); g2.fillStyle = c; g2.fillText(text, sx, sy); };
-  g2.textAlign = 'center'; g2.font = '800 14px system-ui'; for (const n of npcs) if (dist(n, player) < 30) label(n.x, 2.25 + n.lift, n.y, n.name, '#ffd400'); if (made !== 'newPerson()') for (const p of people) if (dist(p, player) < 28) label(p.x, 2.2 + (p.lift || 0), p.y, 'Dave', '#fff');
+  g2.textAlign = 'center'; g2.font = '800 14px system-ui'; for (const n of npcs) if (dist(n, player) < 30) label(n.x, 2.25 + n.lift, n.y, n.name, '#ffd400'); mini?.label?.(label); if (made !== 'newPerson()') for (const p of people) if (dist(p, player) < 28) label(p.x, 2.2 + (p.lift || 0), p.y, 'Dave', '#fff');
   g2.textAlign = 'center'; g2.font = '800 17px system-ui'; for (const p of people) if (p.dizzy > 0) { for (let i = 0; i < 3; i++) label(p.x + Math.cos(time * 5 + i * 2.1) * 0.32, 2.02, p.y + Math.sin(time * 5 + i * 2.1) * 0.32, '★', '#ffd400'); } for (const p of people) if (p.jump > 0.7 || p.dizzy > 0) { camTo.set(p.x, 2.2, p.y).project(camera); if (camTo.z < 1) { g2.lineWidth = 4; g2.strokeStyle = '#0009'; const sx = (camTo.x + 1) / 2 * W, sy = (1 - camTo.y) / 2 * H; g2.strokeText(p.shout, sx, sy); g2.fillStyle = '#fff'; g2.fillText(p.shout, sx, sy); } }
 }
 
@@ -2157,7 +2247,7 @@ function toast(text, sub = '') { const t = $('toast'); t.textContent = text; if 
 function setText(el, html) { if (el.last !== html) { el.last = html; el.innerHTML = html; } }
 function updateHud() {
   $('pause').hidden = panelOpen(); $('resume').hidden = !roaming || !!card || panelOpen(); setText($('cash'), (FIX ? 'Bugs fixed: ' : 'Lessons: ') + done.length + ' / ' + STORY.length);
-  document.body.classList.toggle('story', !!cine || !!talkLines || !!card); $('job').hidden = !job.name || !!cine || !!card; $('cash').hidden = !!cine || !!card; setText($('job'), room ? '<small>' + room.name + '</small>Walk to a screen and read it.<span class="goal">Tips found: ' + tipsSeen.length + ' of ' + ALL_TIPS + '</span>' : '<small>' + job.name + '</small>' + job.a); const near = !player.car && !talkLines && nearestCar(), t = target(), key = isTouch() ? 'Tap Use to ' : 'Press E to ';
+  document.body.classList.toggle('mini', !!mini); document.body.classList.toggle('story', !!cine || !!talkLines || !!card); $('job').hidden = !job.name || !!cine || !!card; $('cash').hidden = !!cine || !!card; setText($('job'), room ? '<small>' + room.name + '</small>Walk to a screen and read it.<span class="goal">Tips found: ' + tipsSeen.length + ' of ' + ALL_TIPS + '</span>' : '<small>' + (mini ? STORY[story].name : job.name) + '</small>' + (mini ? mini.hud() : job.a)); const near = !player.car && !talkLines && nearestCar(), t = target(), key = isTouch() ? 'Tap Use to ' : 'Press E to ';
   setText($('hint').firstElementChild, cine || talkLines || card ? '' : t ? key + t.say : player.car && job.goal && STORY[story].steps[step].meet && dist(player, job.goal) < 16 ? key + 'get out' : near && !(near.lift > 0.3) ? key + 'get in' : '');
 }
 function setMenu(open) {
@@ -2188,7 +2278,7 @@ $('exam').addEventListener('click', () => { if ($('play').disabled) return; quiz
 reset(); for (const p of people) { const s = personSpot(p); Object.assign(p, s); } if (isTouch()) quality = 1; resize();
 moveCamera(0); placeThings(0); // prepare all materials at the same time: several times faster than one by one on first use
 renderer.debug.checkShaderErrors = false; renderer.setRenderTarget(composer ? composer.readBuffer : null); await renderer.compileAsync(scene, camera); renderer.setRenderTarget(null);
-window.game = { AI, JS, TOWN, QUESTIONS, LINE, totals, taxiLoop, catches, runJs, sourceOf, healthy, get out() { return out; }, get quiz() { return quiz; }, get dark() { return dark; }, get bumps() { return bumped; }, set choice(v) { Object.assign(choice, v); drawCode(); }, ROOMS, enterRoom, leaveRoom, doorOf, STANDS, myCode, get room() { return room; }, get news() { return news; }, agentRun, readsSticker, brought, get act() { return act; }, actors, brain, answers, brainFor, tables, goLesson, get card() { return card; }, get roaming() { return roaming; }, get demo() { return demo; }, get done() { return done; }, get choice() { return choice; }, taxis, sentence, chances, nextWords, oddShare, sendTaxis, get heat() { return heat; }, get trial() { return trial; }, clipId, get speaking() { return speaking ? speaking.buffer.duration : 0; }, law, npcs, PLACE, PUZZLES, STORY, crates, nextStep, enter, showLine, get step() { return [story, step]; }, get inside() { return inside; }, get made() { return made; }, get fixed() { return fixed; }, get talking() { return !!talkLines; }, player, cars, people, buildings, lamps, view, update, spot, renderer, scene, camera, setQuality, setMenu, useCar, newCar, frame, get job() { return job; }, get stars() { return stars; }, set stars(v) { stars = v; }, get cash() { return cash; }, set cash(v) { cash = v; }, get quality() { return quality; }, set auto(v) { auto = v; }, set running(v) { running = v; }, get flags() { return { turbo, noCops, disco }; } };
+window.game = { AI, JS, TOWN, QUESTIONS, LINE, totals, taxiLoop, catches, runJs, sourceOf, healthy, get out() { return out; }, get quiz() { return quiz; }, get dark() { return dark; }, get bumps() { return bumped; }, set choice(v) { Object.assign(choice, v); drawCode(); }, ROOMS, enterRoom, leaveRoom, doorOf, STANDS, myCode, get room() { return room; }, get news() { return news; }, agentRun, readsSticker, brought, get act() { return act; }, actors, brain, answers, brainFor, tables, goLesson, get card() { return card; }, get mini() { return mini; }, get won() { return won; }, get roaming() { return roaming; }, get demo() { return demo; }, get done() { return done; }, get choice() { return choice; }, taxis, sentence, chances, nextWords, oddShare, sendTaxis, get heat() { return heat; }, get trial() { return trial; }, clipId, get speaking() { return speaking ? speaking.buffer.duration : 0; }, law, npcs, PLACE, PUZZLES, STORY, crates, nextStep, enter, showLine, get step() { return [story, step]; }, get inside() { return inside; }, get made() { return made; }, get fixed() { return fixed; }, get talking() { return !!talkLines; }, player, cars, people, buildings, lamps, view, update, spot, renderer, scene, camera, setQuality, setMenu, useCar, newCar, frame, get job() { return job; }, get stars() { return stars; }, set stars(v) { stars = v; }, get cash() { return cash; }, set cash(v) { cash = v; }, get quality() { return quality; }, set auto(v) { auto = v; }, set running(v) { running = v; }, get flags() { return { turbo, noCops, disco }; } };
 $('play').disabled = false; $('play').textContent = 'Play'; requestAnimationFrame(frame);
 if (location.hash === '#play') setMenu(false);
 </script>
