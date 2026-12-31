@@ -77,9 +77,11 @@ const ORG = {
   '@type': 'Organization',
   '@id': `${ORIGIN}/#org`,
   name: 'Byte Buddy',
+  alternateName: ['Byte Buddy Dev', 'bytebuddydev'],
+  description: 'Byte Buddy (Byte Buddy Dev) makes free AI coding tools, guides and short videos for developers.',
   url: `${ORIGIN}/`,
   logo: `${ORIGIN}/img/icon-192.png`,
-  sameAs: Object.values(SOCIAL),
+  sameAs: [...Object.values(SOCIAL), 'https://www.pinterest.com/bytebuddydev/', 'https://bytebuddydev.itch.io/'],
 };
 
 const NAV = [
@@ -412,19 +414,19 @@ const pages = [];
 // ---- home ----
 pages.push({
   url: '/',
-  title: 'Byte Buddy: AI Coding Tools, Free Dev Resources & How Tech Works',
-  description: 'Practical tech for developers, hosted by a bug. Free GitHub repo lists, Claude Code skills, prompts and the code behind our videos.',
+  title: 'Byte Buddy Dev: Free AI Tools & Coding Guides',
+  description: 'Byte Buddy Dev is the home of @bytebuddydev: free AI tools that run in your browser, Claude Code guides, GitHub repo lists and the code from our videos.',
   schema: [
     ORG,
-    { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: `${ORIGIN}/`, name: 'Byte Buddy', publisher: { '@id': `${ORIGIN}/#org` } },
+    { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: `${ORIGIN}/`, name: 'Byte Buddy', alternateName: ['Byte Buddy Dev', 'bytebuddydev', 'bytebuddydev.com'], publisher: { '@id': `${ORIGIN}/#org` } },
   ],
   body: `
 <section class="hero" aria-labelledby="hero-title">
   <div class="grid-floor" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div>
-      <span class="eyebrow">🐝 Byte Buddy</span>
-      <h1 id="hero-title">Practical tech for developers, <span class="hl">hosted by a bug</span></h1>
+      <span class="eyebrow">🐝 @bytebuddydev</span>
+      <h1 id="hero-title">Byte Buddy: practical tech for developers, <span class="hl">hosted by a bug</span></h1>
       <p class="lead">AI coding tools, free developer resources and how tech really works. Every repo, prompt and line of code from our videos, in one place.</p>
       <div class="cta">
         <a class="btn btn-primary" href="/tools/">Browse free tools →</a>
@@ -3893,13 +3895,13 @@ if (FIXES.length)
 // ---- about / contact / privacy ----
 pages.push({
   url: '/about/',
-  title: 'About Byte Buddy',
-  description: 'Byte Buddy makes short, practical videos about AI coding tools, free developer resources and how tech works, hosted by Bugsy the bug.',
+  title: 'About Byte Buddy Dev (@bytebuddydev)',
+  description: 'Byte Buddy Dev makes short, practical videos about AI coding tools, free developer resources and how tech works, hosted by Bugsy the bug.',
   schema: [ORG, crumbSchema([['/', 'Home'], ['/about/', 'About']])],
   body: `
 <div class="wrap page-hero">${crumbs([['/', 'Home'], ['/about/', 'About']])}<h1>About <span class="hl">Byte Buddy</span></h1></div>
 <article class="wrap article">
-<p>Byte Buddy is a tech channel for developers and curious people. We make short videos on YouTube, Instagram and TikTok about three things:</p>
+<p>Byte Buddy, also known as Byte Buddy Dev or <strong>@bytebuddydev</strong>, is a tech channel and <a href="/tools/">free tools website</a> for developers and curious people. We make short videos on YouTube, Instagram and TikTok about three things:</p>
 <ul>
 <li><strong>AI coding tools:</strong> Claude Code, MCP servers, agents and prompting, shown on real projects.</li>
 <li><strong>How tech works:</strong> the engineering behind games, apps and everyday software.</li>
@@ -3913,6 +3915,8 @@ pages.push({
 <li>Code shown in a video is run before it goes on screen.</li>
 <li>When an AI tool gets something wrong in a build, we show it. The GTA portfolio page lists all 8 mistakes.</li>
 </ul>
+<h2>Is this the Byte Buddy Java library?</h2>
+<p>No. We share a name with <a href="https://bytebuddy.net/" rel="noopener">Byte Buddy, the Java code generation library</a>, but the two are not connected. If you need the library or its documentation, go to bytebuddy.net. If you want AI tools, coding guides or our videos, you're in the right place.</p>
 <h2>Follow along</h2>
 ${socials()}
 </article>`,
