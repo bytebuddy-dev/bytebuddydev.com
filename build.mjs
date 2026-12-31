@@ -427,7 +427,7 @@ pages.push({
     <div>
       <span class="eyebrow">🐝 @bytebuddydev</span>
       <h1 id="hero-title">Byte Buddy: practical tech for developers, <span class="hl">hosted by a bug</span></h1>
-      <p class="lead">AI coding tools, free developer resources and how tech really works. Every repo, prompt and line of code from our videos, in one place.</p>
+      <p class="lead">Byte Buddy Dev makes free AI coding tools, guides and short videos about how tech really works. Every repo, prompt and line of code from our videos, in one place.</p>
       <div class="cta">
         <a class="btn btn-primary" href="/tools/">Browse free tools →</a>
         <a class="btn btn-ghost" href="${SOCIAL.youtube}" rel="noopener">${ICONS.youtube} Watch on YouTube</a>

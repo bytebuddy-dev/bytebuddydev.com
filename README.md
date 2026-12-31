@@ -1,4 +1,6 @@
-# Byte Buddy
+# Byte Buddy Dev
+
+**Byte Buddy Dev** ([bytebuddydev.com](https://bytebuddydev.com), @bytebuddydev) makes free AI coding tools, guides and short videos for developers. It is not connected to [Byte Buddy](https://bytebuddy.net/), the Java code generation library.
 
 Source of **[bytebuddydev.com](https://bytebuddydev.com)**: free tools and guides for developers who code with AI agents, hosted by Bugsy, our 3D mascot.
 
