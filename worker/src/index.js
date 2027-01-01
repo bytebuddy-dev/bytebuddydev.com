@@ -2,14 +2,15 @@
 // The Groq key lives here as a secret (never in the website's code).
 //
 // POST /hit, GET /stats: the site's visit counter (see stats.js).
-// POST /chat  { messages: [{ role: 'user' | 'assistant', content }] }
+// POST /chat  { messages: [{ role: 'user' | 'assistant', content }], lesson?: id of a course lesson in course-notes.js }
 //   → { reply, action: 'none' | 'skill' | 'contact', skill_md }
 //   → { fallback: true } when Groq is unavailable or the quota is used up (the site then uses scripted Bugsy)
 //
 // Guards: allowed origins only, ≤ 8 requests/minute per IP and ≤ 60/minute in total (Cloudflare rate limiting),
 // ≤ 10 messages of ≤ 600 characters, short answers (max_completion_tokens).
 
-import { SYSTEM_PROMPT } from './prompt.js';
+import { SYSTEM_PROMPT, lessonPrompt } from './prompt.js';
+import { LESSONS } from './course-notes.js';
 import { adminHtml, ADMIN_HEADERS } from './admin-page.js';
 import { handleHit, handleStats, record, refererPath, COUNT_ORIGINS } from './stats.js';
 
@@ -110,6 +111,7 @@ export default {
       const job = record(env, 'chat', refererPath(request) || '/', '', false, request);
       if (job) ctx?.waitUntil ? ctx.waitUntil(job) : await job;
     }
+    const lesson = typeof body.lesson === 'string' && Object.hasOwn(LESSONS, body.lesson) ? LESSONS[body.lesson] : null;
     if (!env.GROQ_API_KEY) return json({ fallback: true }, 200, origin);
 
     try {
@@ -118,7 +120,7 @@ export default {
         headers: { Authorization: `Bearer ${env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: env.GROQ_MODEL || DEFAULT_MODEL,
-          messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...clean],
+          messages: [{ role: 'system', content: lesson ? lessonPrompt(lesson) : SYSTEM_PROMPT }, ...clean],
           response_format: RESPONSE_FORMAT,
           max_completion_tokens: 1800,
           temperature: 0.5,

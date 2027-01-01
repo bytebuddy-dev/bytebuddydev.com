@@ -77,6 +77,7 @@ if (launch && chat) {
       ),
     skills: () => bot('Here you go: <a href="/skills/">10 Claude Skills repos that feel illegal to know</a>, each with its install command. 🧠'),
     gta: () => bot('The 5 prompts (with copy buttons) are on the <a href="/gta/#prompts">GTA portfolio page</a>. The live site and code are there too. 🎮'),
+    course: () => bot('Yes! Our <a href="/ai-course/">free AI course</a> starts from zero, in plain words, with small games. No coding needed. <a href="/ai-course/what-is-ai/">Start with lesson 1 →</a> 🧠'),
     repos: () => bot('All 30 are on the <a href="/repos/">GitHub repos page</a>, split into parts 1–3.'),
     youtube: () =>
       bot(
@@ -154,6 +155,7 @@ if (launch && chat) {
     ['hello', /^(hi|hey|hello|yo|salam|assalam|sup)\b/],
     // contact first: "collab on a video" is a message, not a request for links
     ['contact', /\b(contact|message|email|mail|collab|sponsor|business|mistake|wrong|error|idea|suggest|hire|dm)/],
+    ['course', /\b(course|lessons?|beginner|learn(ing)? (about )?(ai|artificial))\b/],
     ['gta', /\b(gta|prompt|cheat|portfolio|hesoyam)/],
     ['skills', /\b(skill|claude)/],
     ['repos', /\b(repo|github|list)/],
@@ -164,7 +166,7 @@ if (launch && chat) {
     ['who', /(who|what) are you|bugsy|\babout\b/],
   ];
 
-  const MAIN = () => [
+  const MAIN = () => lesson ? lesson.qa.map((x) => [x[0], () => lessonAnswer(x)]) : [
     ['🛠️ Make me a skill', () => answer('makeskill')],
     ['🔗 Links from a video', () => answer('links')],
     ['💬 Message the creator', () => answer('contact')],
@@ -172,6 +174,24 @@ if (launch && chat) {
     ['🎮 GTA prompts', () => answer('gta')],
     ['😂 Tell me a joke', () => answer('joke')],
   ];
+  // ---------- course lessons: prepared answers from the page (<script id="lesson-qa">), instant and free ----------
+  const lesson = (() => { try { return JSON.parse(document.getElementById('lesson-qa').textContent); } catch { return null; } })();
+  const STOP = new Set('a an and are be but can do does for from how i in is it me my not of on or so that the this to use was what when which why with you your explain tell about please'.split(' '));
+  const words = (s) => new Set(s.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP.has(w)));
+  const lessonMatch = (text) => {
+    if (!lesson) return null;
+    const exact = lesson.qa.find(([b, q]) => q === text || b === text);
+    if (exact) return exact;
+    const t = words(text);
+    const best = lesson.qa.map((x) => { const q = words(x[1] + ' ' + x[0]), k = words(x[3]); let n = 0; for (const w of t) n += q.has(w) ? 2 : k.has(w) ? 1.5 : 0; return [n, x]; }).sort((a, b) => b[0] - a[0])[0];
+    return best[0] >= 2 ? best[1] : null;
+  };
+  const lessonAnswer = async (x) => {
+    history.push({ role: 'user', content: x[1] }, { role: 'assistant', content: x[2] });
+    await bot(aiHtml(x[2]));
+    setChips(MAIN());
+  };
+
   const answer = async (key, typed) => {
     const r = await ANSWERS[key](typed);
     if (r !== 'keep-chips') setChips(MAIN());
@@ -182,7 +202,7 @@ if (launch && chat) {
   const history = []; // [{ role, content }] for the AI's context
   const SOCIAL = /^https:\/\/(www\.)?(youtube\.com\/@bytebuddydev|instagram\.com\/bytebuddydev|tiktok\.com\/@bytebuddydev|github\.com\/bytebuddy-dev)([/?#]|$)/;
   // Our own pages only: "/path". Browsers read "/\evil.com" and "//evil.com" as another website, so no second slash or backslash.
-  const OWN = /^\/(?![/\\])[^\\\s]*$/;
+  const OWN = /^(?:\/(?![/\\])|#)[^\\\s]*$/; // or #section on this page
   /** AI text → safe HTML: escaped, with **bold** and [links](…) only to our pages or our channels. */
   const aiHtml = (s) =>
     esc(s)
@@ -205,7 +225,7 @@ if (launch && chat) {
       const res = await fetch(AI_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: [...history, { role: 'user', content: text }].slice(-10) }),
+        body: JSON.stringify({ messages: [...history, { role: 'user', content: text }].slice(-10), ...(lesson && { lesson: lesson.id }) }),
         signal: ctrl.signal,
       });
       clearTimeout(timer);
@@ -257,7 +277,10 @@ if (launch && chat) {
 
   const reply = async (text) => {
     const t = text.toLowerCase();
-    const hit = INTENTS.find(([, re]) => re.test(t));
+    // the page's own buttons ("Ask Bugsy to explain this") have a prepared answer
+    const ready = lesson?.qa.find(([, q]) => q === text);
+    if (ready) return lessonAnswer(ready);
+    const hit = lesson && !/\b(contact|collab|sponsor|creator)|(email|message) (you|the human)/.test(t) ? null : INTENTS.find(([, re]) => re.test(t));
     // Instant local answers first: contact handover and ready-made skill templates.
     if (hit?.[0] === 'contact' || hit?.[0] === 'agentsmd' || hit?.[0] === 'mcp') return answer(hit[0], text);
     // With AI on, only a strong template match (e.g. "code review", not just "broken") skips the AI.
@@ -266,6 +289,8 @@ if (launch && chat) {
     // Everything else: AI Bugsy, if it's switched on and answering.
     const data = await askAI(text);
     if (data) return showAI(text, data);
+    const known = lessonMatch(text);
+    if (known) return lessonAnswer(known);
     if (hit) return answer(hit[0], hit[0] === 'makeskill' ? text : undefined);
     // Anything else is treated as a message for the creator.
     await bot("I'm a simple bot, so I'll pass that to the human. Send it with one tap (on GitHub your text is already filled in):");
@@ -283,7 +308,7 @@ if (launch && chat) {
     dispatchEvent(new CustomEvent('bugsy:mood', { detail: 'wave' }));
     if (!opened) {
       opened = true;
-      bot("Hi! I'm Bugsy 🐝 What can I help you find?", 250).then(() => setChips(MAIN()));
+      bot(lesson ? `Hi! I'm Bugsy 🐝 I know this lesson (${esc(lesson.title)}). Pick a question or type your own.` : "Hi! I'm Bugsy 🐝 What can I help you find?", 250).then(() => setChips(MAIN()));
     }
     if (matchMedia('(pointer: fine)').matches) setTimeout(() => input.focus({ preventScroll: true }), 60);
   };
@@ -294,6 +319,14 @@ if (launch && chat) {
     launch.focus({ preventScroll: true });
   };
   launch.addEventListener('click', () => (chat.hidden ? open() : close()));
+  addEventListener('bugsy:ask', async (e) => {
+    const first = !opened;
+    if (chat.hidden) open();
+    if (first) await new Promise((r) => setTimeout(r, 700)); // his hello comes first
+    user(e.detail);
+    lastUserText = e.detail;
+    reply(e.detail);
+  });
   chat.querySelector('.chat-close').addEventListener('click', close);
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !chat.hidden) close();

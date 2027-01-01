@@ -15,6 +15,14 @@ import hlPs from 'highlight.js/lib/languages/powershell';
 import hlYaml from 'highlight.js/lib/languages/yaml';
 import hlToml from 'highlight.js/lib/languages/ini';
 import hlJs from 'highlight.js/lib/languages/javascript';
+import hlPy from 'highlight.js/lib/languages/python';
+import { COURSE } from './content/course/ai.mjs';
+import * as L_TOKENS from './content/course/tokens.mjs';
+import * as L_WHAT from './content/course/what-is-ai.mjs';
+import * as L_LEARN from './content/course/how-ai-learns.mjs';
+import * as L_WRITES from './content/course/how-chatgpt-writes.mjs';
+import * as L_MAKEUP from './content/course/why-ai-makes-things-up.mjs';
+const COURSE_LESSONS = { 'what-is-ai': L_WHAT, 'how-ai-learns': L_LEARN, 'what-are-tokens': L_TOKENS, 'how-chatgpt-writes': L_WRITES, 'why-ai-makes-things-up': L_MAKEUP };
 import { SERVERS as MCP_SERVERS, CHECKED as MCP_CHECKED } from './src/tools/mcp-servers.js';
 import { CHECKED as HOOKS_CHECKED } from './src/tools/hooks-recipes.js';
 import { RULES as SECRET_RULES } from './src/tools/secret-rules.js';
@@ -37,7 +45,9 @@ const ORIGIN = 'https://bytebuddydev.com';
 const AI_URL = process.env.BUGSY_AI_URL ?? 'https://bugsy-ai.bugsy-ai.workers.dev/chat'; // BUGSY_AI_URL= (empty) for scripted Bugsy only
 // Visit counter + private stats (same Worker, see worker/src/stats.js). STATS_URL= (empty) turns counting off.
 const STATS_URL = process.env.STATS_URL ?? 'https://bugsy-ai.bugsy-ai.workers.dev';
-const OUT = 'docs';
+// The AI course is live. Lessons without a slug in content/course/ai.mjs show as "coming soon". COURSE=1 node build.mjs writes preview/ instead of docs/.
+const COURSE_LIVE = true;
+const OUT = process.env.COURSE ? 'preview' : 'docs';
 const TODAY = new Date().toISOString().slice(0, 10);
 const SOCIAL = {
   youtube: 'https://www.youtube.com/@bytebuddydev',
@@ -90,6 +100,7 @@ const NAV = [
   ['/skills/', 'Skills', 'hide-xs'],
   ['/repos/', 'Repos', 'hide-sm'],
   ['/blog/', 'Blog', ''],
+  ['/ai-course/', 'AI course', 'hide-sm'],
   ['/ai-city/', 'AI game', 'hide-sm'],
   ['/gta/', 'Built with AI', 'hide-sm'],
   ['/about/', 'About', 'hide-xs'],
@@ -114,7 +125,7 @@ const CSP = [
 ].join('; ') + ';'; // trailing ; so anything appended later (some antivirus tools do) stays a separate rule
 
 /** Full HTML page. `scripts` = extra page scripts in /assets (e.g. a tool). */
-const layout = ({ url, title, description, image = '/img/og.jpg', body, schema = [], type = 'website', scripts = [] }) => `<!doctype html>
+const layout = ({ url, title, description, image = '/img/og.jpg', body, schema = [], type = 'website', scripts = [], styles = [] }) => `<!doctype html>
 <html lang="en"${AI_URL ? ` data-ai-url="${esc(AI_URL)}"` : ''}${STATS_URL ? ` data-stats-url="${esc(STATS_URL)}/hit"` : ''}>
 <head>
 <meta charset="utf-8">
@@ -144,7 +155,7 @@ const layout = ({ url, title, description, image = '/img/og.jpg', body, schema =
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=${STAMP}">
-${schema.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema })}</script>` : ''}
+${styles.map((f) => `<link rel="stylesheet" href="/assets/${f}?v=${STAMP}">\n`).join('')}${schema.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema })}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -161,7 +172,7 @@ ${body}
 <div class="foot-grid">
 <div class="foot-brand"><a class="brand" href="/"><img src="/img/icon-192.png" alt="" width="34" height="34" loading="lazy">Byte<span>Buddy</span></a><p>Practical tech for developers, hosted by a bug. Free tools and guides, checked against the official docs.</p></div>
 <div><p class="foot-h">New free tools</p><nav aria-label="Tools">${toolsSorted.slice(0, 6).map((t) => `<a href="${t.url}">${esc(t.short)}</a>`).join('')}<a href="/tools/" class="foot-all">All ${TOOLS.length} tools →</a></nav></div>
-<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/ai-city/">AI City: learn AI in a game</a><a href="/javascript-city/">JavaScript City: learn to code</a><a href="/hotfix/">Hotfix: the debugging game</a><a href="/gta/">Build a GTA-style game with Claude</a></nav></div>
+<div><p class="foot-h">Guides</p><nav aria-label="Guides"><a href="/ai-course/">Free AI course</a><a href="/blog/">Blog</a><a href="/fix/">Error fixes</a><a href="/skills/">Claude Skills repos</a><a href="/repos/">30 GitHub repos</a><a href="/ai-city/">AI City: learn AI in a game</a><a href="/javascript-city/">JavaScript City: learn to code</a><a href="/hotfix/">Hotfix: the debugging game</a><a href="/gta/">Build a GTA-style game with Claude</a></nav></div>
 <div><p class="foot-h">Byte Buddy</p><nav aria-label="Byte Buddy"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="${SOCIAL.youtube}" rel="noopener">YouTube</a><a href="${SOCIAL.github}" rel="noopener">GitHub</a></nav></div>
 </div>
 <div class="foot-base"><span>© ${new Date().getFullYear()} Byte Buddy</span><span>Free, no sign-up. Nothing you type in our tools leaves your browser.</span></div>
@@ -362,6 +373,7 @@ const niceDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {
 const shipLi = ([d, t, u, k]) => `      <li><time datetime="${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time><span>${u ? `<a href="${u}">${esc(t)}</a>` : u === null ? `<button type="button" class="link-btn" data-open-chat>${esc(t)}</button>` : esc(t)} <em>${k}</em></span></li>`;
 // The home page's "Always shipping" log. Newest first; url null = opens the Bugsy chat.
 const SHIPPED = [
+  ['2027-01-02', 'Free AI course: lessons 1 to 5, in plain words, with games and mind maps', '/ai-course/', 'Course'],
   ['2026-12-28', 'JavaScript City: learn JavaScript in a 3D game, with 18 interview questions', '/javascript-city/', 'Game'],
   ['2026-12-28', 'Hotfix: a debugging game with six broken missions', '/hotfix/', 'Game'],
   ['2026-12-28', 'AI City: a free 3D game that teaches AI from zero to your first agent', '/ai-city/', 'Game'],
@@ -484,6 +496,10 @@ pages.push({
 <section id="new"><div class="wrap">
   <div class="section-head"><div><span class="kicker">Guides &amp; lists</span><h2>Fresh from the videos</h2></div><p>Every repo, prompt and line of code, in one place.</p></div>
   <div class="cards">
+    <a class="card" href="/ai-course/">
+      <div class="art art-repos" aria-hidden="true"><span>AI</span><small>from zero to hero</small></div>
+      <div class="body"><span class="tag new">New · free course</span><h3>Learn AI by playing with it</h3><p>Short lessons in plain words, with games, drawings, quizzes and interview questions. No coding needed.</p><span class="go">Start lesson 1 →</span></div>
+    </a>
     <a class="card" href="/ai-city/">
       <img src="/img/ai-city.jpg" alt="AI City: a robot called Chip behind a table with six tacos" width="1280" height="720" loading="lazy">
       <div class="body"><span class="tag new">New · free game</span><h3>AI City: learn AI from zero by playing</h3><p>13 short lessons with a robot called Chip. At the end you download your own working AI agent.</p><span class="go">Play →</span></div>
@@ -3892,6 +3908,71 @@ if (FIXES.length)
 </div>`,
   });
 
+// ---- AI course ----
+if (COURSE_LIVE || process.env.COURSE) {
+  hljs.registerLanguage('python', hlPy);
+  const C = COURSE;
+  const written = COURSE_LESSONS;
+  const hl = (code, lang) => `<pre><code class="hljs">${lang === 'text' ? esc(code) : hljs.highlight(code, { language: lang }).value}</code></pre>`;
+  const tok = (t) => tkEnc.encode(t, [], []).map((id) => ({ id, t: tkEnc.decode([id]) }));
+  const all = C.parts.flatMap((p) => p.lessons.map((l) => ({ ...l, part: p })));
+  const ready = all.filter((l) => l.slug);
+  const COURSE_FAQ = [
+    ['Is the course free?', 'Yes. Every lesson, quiz and code example is free, and you don\'t need an account.'],
+    ['Is the course finished?', `Not yet. ${ready.length} of ${all.length} lessons are ready, and the next ones are being written. You can start now: the first part, "Start here", is complete.`],
+    ['Do I need to know how to code?', 'No. Every lesson works without code. The coding parts are in closed boxes you can skip. The "Build with it" part is where code becomes the main thing.'],
+    ['How long does it take?', 'About 10 minutes per lesson. One lesson a day takes you through the course in about three weeks.'],
+    ['Does it work on a phone?', 'Yes. Reading, playing and the quizzes all work on a phone. For the coding boxes you need a computer.'],
+  ];
+  pages.push({
+    url: C.url, styles: ['course.css'], scripts: ['course.js'],
+    title: 'Free AI Course for Beginners: From Zero to Hero',
+    description: 'Learn AI from zero with short lessons you play, not only read. Plain words, real examples, quizzes and interview questions. No coding needed to start.',
+    schema: [ORG, crumbSchema([['/', 'Home'], [C.url, 'AI course']]),
+      { '@type': 'Course', name: C.name, description: 'A free course that explains AI in plain words, from what AI is to building your first AI agent.', url: ORIGIN + C.url, provider: { '@id': ORIGIN + '/#org' }, isAccessibleForFree: true, inLanguage: 'en', educationalLevel: 'Beginner', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', category: 'Free' }, hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT4H' } }],
+    body: `<div class="cz">
+<section class="path-hero"><div class="wrap">${crumbs([['/', 'Home'], [C.url, 'AI course']])}
+<h1>Learn AI by playing with it</h1>
+<p class="lead">A free course from "what is AI?" to building your own AI agent. Short lessons, plain words, and something to try in every one. You don't need to know how to code.</p>
+<div class="cta"><a class="btn btn-primary" href="${C.url}${ready[0].slug}/">${'Start with lesson 1'} →</a></div>
+<div class="tower" aria-hidden="true">${all.map((l) => `<span class="${l.slug ? 'ready' : ''}" data-lesson="${l.slug || ''}" style="--pc:${l.part.color}"></span>`).join('')}</div>
+</div></section>
+${C.parts.map((p) => `<section class="part" style="--pc:${p.color}"><div class="wrap"><div class="part-h"><h2><span>${esc(p.name)}</span></h2><p>${esc(p.promise)}</p></div><ol class="les">${p.lessons.map((l) => `<li class="${l.slug ? 'ready' : ''}"${l.slug ? ` data-lesson="${l.slug}"` : ''}><span class="n">${l.n}</span><div><h3>${l.slug ? `<a href="${C.url}${l.slug}/">${esc(l.t)}</a>` : esc(l.t)}</h3><p>${esc(l.d)}</p></div><span class="st">${l.slug ? 'Start →' : 'Coming soon'}</span></li>`).join('')}</ol></div></section>`).join('\n')}
+<section class="part"><div class="wrap" style="display:block"><h2>How every lesson works</h2><div class="how"><div><h3>Play first</h3><p>You try something, and it surprises you. Then you read why it happened.</p></div><div><h3>Code is optional</h3><p>Coders open the code box, with every install step and every line explained. Everyone else skips it.</p></div><div><h3>Check yourself</h3><p>A short quiz, then real interview questions with answers you can say out loud.</p></div></div></div></section>
+<article class="wrap article"><h2>FAQ</h2>${COURSE_FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}</article>
+</div>`,
+  });
+  for (const l of ready) {
+    const m = written[l.slug];
+    const d = m.lesson({ esc, tok, hl, AI_CITY: '/ai-city/' });
+    const url = `${C.url}${l.slug}/`;
+    const M = m.META, ASK = Object.fromEntries(Object.entries(m.ASK).map(([id, i]) => [id, m.BUGSY[i][1]]));
+    const nextL = all.find((x) => x.n === l.n + 1);
+    for (const id of Object.keys(m.ASK)) if (!d.steps.some((s) => s.id === id)) throw new Error('Course: no step ' + id);
+    const steps = [...d.steps,
+      { id: 'quiz', kicker: 'Check yourself', h: 'Four quick questions', body: `<div class="cz-quiz" data-perfect="${esc(M.perfect)}" data-quiz="${esc(JSON.stringify(m.QUIZ))}"><p>Loading the quiz…</p></div>` },
+      { id: 'interview', kicker: 'For your next job', h: 'Interview questions about ' + M.about, body: `<p>Read the question, say your answer <b>out loud</b>, then open it and compare. Don't learn these by heart. Use your own words.</p><div class="iv">${m.INTERVIEW.map((q) => `<details><summary><span class="lvl ${q.level}">${q.level}</span><h3>${esc(q.q)}</h3></summary><div><p class="say">${esc(q.say)}</p><p class="bonus"><b>To stand out:</b> ${esc(q.bonus)}</p></div></details>`).join('')}</div>` }];
+    pages.push({
+      url, type: 'article', styles: ['course.css'], scripts: [l.slug === 'what-are-tokens' ? 'course-tokens.js' : 'course-games.js'],
+      title: M.title,
+      description: M.description,
+      schema: [ORG, crumbSchema([['/', 'Home'], [C.url, 'AI course'], [url, l.t]]),
+        { '@type': ['LearningResource', 'Article'], headline: M.h1, name: l.t, url: ORIGIN + url, isPartOf: { '@type': 'Course', name: C.name, url: ORIGIN + C.url }, author: { '@id': ORIGIN + '/#org' }, publisher: { '@id': ORIGIN + '/#org' }, isAccessibleForFree: true, learningResourceType: 'Lesson', educationalLevel: 'Beginner', teaches: M.teaches }],
+      body: `<div class="cz" style="--pc:${l.part.color}">
+<section class="cz-hero"><div class="wrap">${crumbs([['/', 'Home'], [C.url, 'AI course'], [url, l.t]])}
+<div><p class="cz-tag"><span>Lesson ${l.n}</span> ${esc(l.part.name)}</p><h1>${esc(M.h1)}</h1><p class="lead">${esc(M.lead)}</p><ul class="cz-meta"><li>About 10 minutes</li><li>No coding needed</li><li>${M.games}</li></ul><a class="btn btn-primary" href="#${steps[0].id}">Show me →</a></div>${d.hero}</div></section>
+<nav class="rail" aria-label="Steps in this lesson"><div class="wrap"><p>1/${steps.length}  ${esc(steps[0].h)}</p><ol>${steps.map((s) => `<li><a href="#${s.id}" title="${esc(s.h)}" aria-label="${esc(s.h)}"></a></li>`).join('')}</ol><button type="button" class="aa" aria-label="Text size: normal. Press to change">Text size</button></div></nav>
+<script type="application/json" id="lesson-qa">${JSON.stringify({ id: l.slug, title: l.t, qa: m.BUGSY }).replace(/</g, '\\u003c')}</script>
+${steps.map((s, i) => `<section class="step" id="${s.id}"><div class="col"><p class="st-k"><i>${i + 1}</i>${esc(s.kicker)}</p><h2>${esc(s.h)}</h2>${s.body}${ASK[s.id] ? `<button type="button" class="ask" data-ask="${esc(ASK[s.id])}"><img src="/img/icon-192.png" alt="" width="30" height="30">Ask Bugsy to explain this</button>` : ''}</div></section>`).join('\n')}
+<section class="step cz-recap" id="recap"><div class="col wide"><h2>The whole lesson in one picture</h2><p>Forgot a part? Tap it to jump back.</p>${d.map}</div><div class="col"><h2>And in three lines</h2><ol>${d.recap.map((x, i) => `<li class="k${[0, 3, 1][i % 3]}">${esc(x)}</li>`).join('')}</ol>
+<div class="cz-done"><button type="button" class="cz-next-btn" data-finish="${l.slug}">Mark lesson as done</button><p aria-live="polite"></p></div>
+<div class="cz-next"><p class="soon">${nextL.slug ? 'Next lesson' : 'Next lesson, coming soon'}</p><h3>${nextL.slug ? `<a href="${C.url}${nextL.slug}/">${nextL.n}. ${esc(nextL.t)} →</a>` : nextL.n + '. ' + esc(nextL.t)}</h3><p>${esc(d.next.d)}</p><p class="links"><a href="${d.next.play[1]}">${esc(d.next.play[0])}</a><a href="${C.url}">See the whole course</a><a href="${SOCIAL.youtube}" rel="noopener">Watch our lessons on YouTube</a></p></div></div></section>
+<article class="wrap article" style="max-width:796px"><h2>FAQ</h2>${m.FAQ.map(([q, a]) => '<h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>').join('\n')}</article>
+</div>`,
+    });
+  }
+}
+
 // ---- about / contact / privacy ----
 pages.push({
   url: '/about/',
@@ -3943,7 +4024,7 @@ pages.push({
 <div class="wrap page-hero">${crumbs([['/', 'Home'], ['/privacy/', 'Privacy']])}<h1>Privacy policy</h1><p class="meta">Last updated: ${TODAY}</p></div>
 <article class="wrap article">
 <h2>What we collect</h2>
-<p>This website does not use cookies or accounts, and we don't collect personal information. Bugsy's greeting remembers that you've seen it using your browser's session storage, and your light/dark choice is saved in your browser's local storage. On the blog, your browser also remembers which guides you've read, how far you got and your text size, so it can show ✓ Read and offer to continue where you left off. None of it ever leaves your device.</p>
+<p>This website does not use cookies or accounts, and we don't collect personal information. Bugsy's greeting remembers that you've seen it using your browser's session storage, and your light/dark choice is saved in your browser's local storage. On the blog, your browser also remembers which guides you've read, how far you got and your text size, so it can show ✓ Read and offer to continue where you left off. In the AI course, it remembers which lessons you finished and your text size. None of it ever leaves your device.</p>
 ${STATS_URL ? `<h2>Visit counter</h2>
 <p>To see which pages and tools are useful, each page you open sends a small note to our server (a Cloudflare Worker) with:</p>
 <ul>
@@ -3956,7 +4037,7 @@ ${STATS_URL ? `<h2>Visit counter</h2>
 <ul>
 <li><strong>Hosting:</strong> the site is served by GitHub Pages. GitHub may log technical data such as IP addresses to keep the service secure (see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>).</li>
 <li><strong>Fonts:</strong> fonts load from Google Fonts, which receives your IP address to deliver them (see the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>).</li>
-${AI_URL ? `<li><strong>Chat with Bugsy (AI):</strong> messages you type in the chat are sent through our server to <a href="https://groq.com/privacy-policy" rel="noopener">Groq</a>, which runs the AI model that writes Bugsy's replies. We do not store chat messages. Don't type personal or sensitive information into the chat.</li>` : `<li><strong>Chat with Bugsy:</strong> the chat runs in your browser. Messages are only sent somewhere if you click a contact button (Instagram or GitHub).</li>`}
+${AI_URL ? `<li><strong>Chat with Bugsy (AI):</strong> messages you type in the chat are sent through our server to <a href="https://groq.com/privacy-policy" rel="noopener">Groq</a>, which runs the AI model that writes Bugsy's replies. On a course lesson, the lesson's name is sent too, so Bugsy knows what you are reading. We do not store chat messages. Don't type personal or sensitive information into the chat.</li>` : `<li><strong>Chat with Bugsy:</strong> the chat runs in your browser. Messages are only sent somewhere if you click a contact button (Instagram or GitHub).</li>`}
 <li><strong>YouTube videos:</strong> videos show a thumbnail first. The player only loads from youtube-nocookie.com when you click play, after which YouTube's and Google's policies apply.</li>
 </ul>
 <h2>Advertising</h2>
@@ -4066,6 +4147,19 @@ await build({ entryPoints: ['src/tools/rules.js'], bundle: true, minify: true, f
 await build({ entryPoints: ['src/tools/secrets.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-secrets.js` });
 await build({ entryPoints: ['src/tools/hooks.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-hooks.js` });
 await build({ entryPoints: ['src/tools/agents-md.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/tool-agents-md.js` });
+if (COURSE_LIVE || process.env.COURSE) {
+  // what AI Bugsy knows about each lesson (the Worker picks by lesson id, so visitors can't send their own instructions)
+  const notes = {};
+  for (const [id, m] of Object.entries(COURSE_LESSONS)) {
+    const l = COURSE.parts.flatMap((p) => p.lessons).find((x) => x.slug === id);
+    notes[id] = { title: `Lesson ${l.n}: ${l.t}`, notes: [...m.BUGSY.map(([, q, a]) => `Q: ${q}\nA: ${a}`), ...m.FAQ.map(([q, a]) => `Q: ${q}\nA: ${a}`), ...m.INTERVIEW.map((x) => `Interview (${x.level}): ${x.q}\nA: ${x.say}`), 'QUIZ ON THIS PAGE (give a hint, never the answer): ' + m.QUIZ.map((x) => `${x.q} [answer: ${x.a[x.ok]}]`).join(' | ')].join('\n') };
+  }
+  fs.writeFileSync('worker/src/course-notes.js', `// Made by build.mjs from content/course/. Don't edit by hand.\nexport const LESSONS = ${JSON.stringify(notes, null, 1)};\n`);
+  for (const f of ['course', 'course-tokens', 'course-games']) await build({ entryPoints: [`src/${f}.js`], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/${f}.js`, external: ['/assets/*'] });
+  await build({ entryPoints: ['src/course.css'], minify: true, outfile: `${OUT}/assets/course.css` });
+  fs.mkdirSync(path.join(OUT, 'ai-course', 'files'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'ai-course', 'files', 'my-tokenizer.mjs'), L_TOKENS.TOKENIZER_JS);
+}
 await build({ entryPoints: ['src/home.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/home.js` });
 await build({ entryPoints: ['src/blog.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/blog.js` });
 await build({ entryPoints: ['src/chat.js'], bundle: true, minify: true, format: 'esm', target: 'es2020', outfile: `${OUT}/assets/chat.js` });
@@ -4126,6 +4220,7 @@ fs.writeFileSync(
       {
         name: 'Lists',
         pages: [
+          { url: `${ORIGIN}/ai-course/`, title: 'AI course', note: 'A free AI course for beginners in plain words: what AI is, how it learns, tokens, how ChatGPT writes and why AI makes things up, with quizzes and interview questions' },
           { url: `${ORIGIN}/ai-city/`, title: 'AI City', note: 'A free browser game that teaches how AI works in 13 lessons, with all lessons written out and the code of a first AI agent' },
           { url: `${ORIGIN}/javascript-city/`, title: 'JavaScript City', note: 'A free browser game that teaches JavaScript in 13 lessons, with all lessons, code examples and 18 interview questions with answers written out' },
           { url: `${ORIGIN}/hotfix/`, title: 'Hotfix', note: 'A free browser game about debugging JavaScript: six missions, each with the bug, the fix and the reason' },

@@ -62,6 +62,7 @@
 
 ## Lists
 
+- [AI course](https://bytebuddydev.com/ai-course/): A free AI course for beginners in plain words: what AI is, how it learns, tokens, how ChatGPT writes and why AI makes things up, with quizzes and interview questions
 - [AI City](https://bytebuddydev.com/ai-city/): A free browser game that teaches how AI works in 13 lessons, with all lessons written out and the code of a first AI agent
 - [JavaScript City](https://bytebuddydev.com/javascript-city/): A free browser game that teaches JavaScript in 13 lessons, with all lessons, code examples and 18 interview questions with answers written out
 - [Hotfix](https://bytebuddydev.com/hotfix/): A free browser game about debugging JavaScript: six missions, each with the bug, the fix and the reason

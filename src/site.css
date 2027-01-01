@@ -150,6 +150,9 @@ html.party body { animation: party 2.4s linear infinite; }
 .nav { margin-left: auto; display: flex; gap: 6px; }
 .nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; padding: 7px 12px; border-radius: 99px; transition: color 0.15s, background-color 0.15s; }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--ink); background: var(--hover); }
+.nav a { white-space: nowrap; }
+@media (max-width: 1160px) { .nav a[href='/'], .nav a[href='/gta/'], .nav a[href='/repos/'] { display: none; } }
+@media (max-width: 900px) { .nav a[href='/skills/'], .nav a[href='/about/'] { display: none; } }
 @media (max-width: 760px) { .nav a.hide-sm { display: none; } .nav a { padding: 8px 8px; font-size: 14px; } }
 
 /* ---------- hero ---------- */
