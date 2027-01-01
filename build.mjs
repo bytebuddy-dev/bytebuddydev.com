@@ -908,6 +908,7 @@ pages.push({
 <li><strong>Read what you learned.</strong> Each lesson ends with the idea, an example from real life and one new word.</li>
 </ol>
 <p>Lesson 2 has no terminal. You run through the street and bring Chip things, and it learns from exactly those. If you only bring red cans, it will throw away a red cap.</p>
+<p>In lesson 5, three robot taxis all sound sure, and only your map knows which one tells the truth. In lesson 7, everything a tourist says rides past on a belt, and you save the important things before the robot forgets them.</p>
 <p>Two more lessons play in their own way. In lesson 3 you run through the street and choose the next word, with the real chances of Chip's small language model on the screen. In lesson 8 you check ten messages for a delivery robot: is it an order from the boss, or only text that somebody wrote?</p>
 <p>Between lessons, walk into the shops next to the terminals. They have ${AI_TIPS.length * 3} tips you can use with any AI tool today.</p>
 <table><thead><tr><th>Do this</th><th>Keyboard</th><th>Phone</th></tr></thead><tbody>
